@@ -2,7 +2,9 @@ import { html } from 'lit';
 import type { RegionId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
 import { HintReader } from '../game/hints';
+import { MEDALS } from '../game/scoring';
 import { Session } from '../game/session';
+import { reducedMotion } from '../lib/format';
 import { loadChoices, saveChoices, type Choices } from '../game/settings';
 import { WHOLE_MAP, type ViewBox } from '../lib/geo';
 import { viewAround } from '../map/map-view';
@@ -16,11 +18,14 @@ import type { StartRequest } from './ig-title';
 
 type Scene = 'title' | 'game';
 
+/** Time the slabs take to cover the screen (see .wipe in title.css). */
+const WIPE_MS = 480;
+
 /** Root: loads the data, keeps the player's choices, switches scenes, starts runs. */
 export class IgApp extends LightElement {
   static properties = {
     world: { state: true }, choices: { state: true }, scene: { state: true }, starting: { state: true },
-    dialog: { state: true }, failed: { state: true }, session: { state: true },
+    dialog: { state: true }, failed: { state: true }, session: { state: true }, wipe: { state: true },
   };
   declare world: World | null;
   declare choices: Choices;
@@ -29,17 +34,20 @@ export class IgApp extends LightElement {
   declare dialog: 'where' | 'licenses' | 'over' | null;
   declare failed: boolean;
   declare session: Session | null;
+  /** the slab wipe between title and game: covering, uncovering, or none */
+  declare wipe: 'in' | 'out' | '';
   private reader: HintReader | null = null;
 
   constructor() {
     super();
     this.world = null;
-    this.choices = { regions: new Set(), medal: 'gold' };
+    this.choices = { regions: new Set() };
     this.scene = 'title';
     this.starting = false;
     this.dialog = null;
     this.failed = false;
     this.session = null;
+    this.wipe = '';
   }
 
   connectedCallback() {
@@ -79,14 +87,19 @@ export class IgApp extends LightElement {
     const w = this.world!, pool = w.rows.filter(row => this.choices.regions.has(w.regionOfRow(row)));
     if (!pool.length || this.starting) return;
     this.last = req;
-    if (req.mode === 'game' && req.medal !== this.choices.medal) this.setChoices({ medal: req.medal });
     this.dialog = null;
     this.starting = true;
     this.session = new Session(w, this.reader!, pool, req.mode, Math.random, req.medal);
+    // the slabs cover the screen while the first photo loads, then sweep off the game
+    const ms = reducedMotion() ? 0 : WIPE_MS;
+    this.wipe = 'in';
+    const covered = new Promise(done => setTimeout(done, ms));
     await this.updateComplete;
-    await this.game.prepare(this.session, this.homeView());
+    await Promise.all([this.game.prepare(this.session, this.homeView()), covered]);
     this.starting = false;
     this.scene = 'game';
+    this.wipe = 'out';
+    setTimeout(() => { if (this.wipe === 'out') this.wipe = '' }, ms);
     await this.updateComplete;
     await this.game.newRound();
   }
@@ -109,7 +122,8 @@ export class IgApp extends LightElement {
         @change=${(e: CustomEvent<Set<RegionId>>) => this.setChoices({ regions: e.detail })} @close=${() => { this.dialog = null }}></ig-where>` : null}
       <ig-licenses ?open=${this.dialog === 'licenses'} @close=${() => { this.dialog = null }}></ig-licenses>
       <ig-game-over ?open=${this.dialog === 'over'} .rounds=${this.session?.rounds ?? 0} .medal=${this.session?.medal ?? 'gold'} .distances=${this.session?.distances ?? []}
-        @again=${() => this.start()} @home=${() => this.toTitle()}></ig-game-over>`;
+        @again=${() => this.start()} @home=${() => this.toTitle()}></ig-game-over>
+      <div class="wipe ${this.wipe}" aria-hidden="true"><i></i><i><b>${this.last.mode === 'learn' ? 'Study' : MEDALS[this.last.medal].name}</b></i></div>`;
   }
 }
 customElements.define('ig-app', IgApp);

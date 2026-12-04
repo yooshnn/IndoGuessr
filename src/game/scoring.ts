@@ -4,18 +4,17 @@ export const ROUND_MS = 15000;
 export const POINTS_MAX = 5000;
 
 /** Play mode level: how far outside the answer area a pin may land and still cost nothing.
- * Silver and Gold are the average miss that earns that GeoGuessr Explorer medal (an average round
- * of 3,000 and 4,500 points, score = 5000·e^(−10·d/D)) on a map the size of our locations
- * (D ≈ 4,030 km). Platinum is GeoGuessr's perfect score: anything outside the area costs. */
+ * Silver and Gold round the average miss that earns that GeoGuessr Explorer medal (an average
+ * round of 3,000 and 4,500 points, score = 5000·e^(−10·d/D)) on a map the size of our locations
+ * (D ≈ 4,030 km: 206 and 43 km). Platinum is GeoGuessr's perfect score: anything outside costs. */
 export type Medal = 'silver' | 'gold' | 'platinum';
 export const MEDALS: Record<Medal, { name: string; zeroKm: number }> = {
-  silver: { name: 'Silver', zeroKm: 206 },
-  gold: { name: 'Gold', zeroKm: 43 },
+  silver: { name: 'Silver', zeroKm: 200 },
+  gold: { name: 'Gold', zeroKm: 50 },
   platinum: { name: 'Platinum', zeroKm: 0 },
 };
 /** The medal's rule in a few words, for the title and GAME OVER. */
 export const medalRule = (m: Medal): string => MEDALS[m].zeroKm ? `±0 at ${MEDALS[m].zeroKm} km out` : 'Inside only';
-export const isMedal = (m: unknown): m is Medal => typeof m === 'string' && m in MEDALS;
 
 const HEAL_MAX = 1000, HIT_MAX = -2000;
 /** Platinum costs 1000 HP where Gold costs nothing, and something however close. */

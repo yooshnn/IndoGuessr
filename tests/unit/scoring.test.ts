@@ -11,16 +11,16 @@ describe('scoring', () => {
 
   it('costs nothing at the medal distance from the edge, 1000 HP per 10x farther', () => {
     expect(hpDelta(MEDALS.silver.zeroKm, false, 'silver')).toBe(0);
-    expect(hpDelta(43, false, 'gold')).toBe(0);
-    expect(hpDelta(430, false, 'gold')).toBe(-1000);
-    expect(hpDelta(4.3, false, 'gold')).toBe(1000);
+    expect(hpDelta(50, false, 'gold')).toBe(0);
+    expect(hpDelta(500, false, 'gold')).toBe(-1000);
+    expect(hpDelta(5, false, 'gold')).toBe(1000);
     expect(hpDelta(50000, false, 'gold')).toBe(-2000);
   });
 
   it('platinum always costs outside the area', () => {
     expect(hpDelta(0.01, false, 'platinum')).toBeLessThan(0);
     expect(hpDelta(1, false, 'platinum')).toBeLessThan(0);
-    expect(hpDelta(43, false, 'platinum')).toBe(-1000);
+    expect(hpDelta(50, false, 'platinum')).toBe(-1000);
     expect(hpDelta(5000, false, 'platinum')).toBe(-2000);
   });
 

@@ -8,8 +8,8 @@ Play: https://yooshnn.github.io/indoguessr/
 - **Play**: 6,000 HP (also the cap). Every sign has an answer area: the smallest unit it names (a
   district, or a village's district; the regency when it names only that). Always one area. A pin inside heals 1,000. Outside, the straight line from the pin to the spot counts only where it
   runs outside the area (the result draws that part dark, the part inside yellow): the medal
-  sets where that costs nothing — Silver 206 km, Gold 43 km (the average miss for that GeoGuessr
-  Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
+  sets where that costs nothing — Silver 200 km, Gold 50 km (about the average miss for that
+  GeoGuessr Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.

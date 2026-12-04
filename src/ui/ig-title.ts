@@ -46,7 +46,10 @@ export class IgTitle extends LightElement {
   }
 
   updated(changed: Map<string, unknown>) {
-    if (changed.has('active') && this.active) this.open = false;
+    if (changed.has('active') && this.active) {
+      this.open = false;
+      this.querySelectorAll('.picked').forEach(m => m.classList.remove('picked'));
+    }
   }
 
   private art() {
@@ -57,7 +60,7 @@ export class IgTitle extends LightElement {
     return svg`<path class="x" d=${w.geo.context}></path>${Object.entries(w.geo.islands).map(([k, d]) => svg`<path class=${on.has(k) ? 'i on' : 'i'} d=${d}></path>`)}`;
   }
 
-  private go(mode: Mode, medal: Medal = this.choices.medal) {
+  private go(mode: Mode, medal: Medal = 'gold') {
     this.emit<StartRequest>('start', { mode, medal });
   }
 
@@ -67,7 +70,7 @@ export class IgTitle extends LightElement {
     const note = !world || this.starting ? 'LOADING…' : choices.regions.size ? '' : 'PICK A REGION';
     const medal = (m: Medal, i: number) => html`
       <button class="medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready || !open} tabindex=${open ? 0 : -1}
-        aria-current=${choices.medal === m ? 'true' : 'false'} @click=${() => this.go('game', m)}>
+        @click=${(e: Event) => { (e.currentTarget as HTMLElement).classList.add('picked'); this.go('game', m) }}>
         <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${medalRule(m)}</span>
       </button>`;
     return html`
@@ -75,7 +78,7 @@ export class IgTitle extends LightElement {
         <div class="hero">
           <svg id="art" aria-hidden="true" viewBox="0 20 1400 690" preserveAspectRatio="xMidYMin meet">${this.art()}</svg>
           <button class="lic" @click=${() => this.emit('open-licenses')}>Sources &amp; licenses</button>
-          <h1>Indo<br>Guessr</h1>
+          <h1><span>Indo</span><span>Guessr</span></h1>
         </div>
         <button class="range" id="openWhere" aria-haspopup="dialog" @click=${() => this.emit('open-where')}>
           <span>Where</span><span id="whereSum">${whereSummary(world, choices.regions)}</span>
