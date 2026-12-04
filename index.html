@@ -498,7 +498,6 @@ function dropPin(cx,cy){
   const [x,y]=toMap(cx,cy);cur.pin=[x,y];
   svg.querySelectorAll('.pin.me').forEach(p=>p.remove());pinEl(x,y,'pin me');scalePins();
   const g=$('guess');g.disabled=false;g.textContent='GUESS';
-  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
 }
 
 // ---- timer ----
@@ -554,7 +553,7 @@ function setHP(v,instant){
 }
 function hitFX(delta){
   const fx=$('fx');fx.className='fx';void fx.offsetWidth;
-  if(delta<0){fx.className='fx hit';const g=$('game');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(delta<=-1500?[60,40,90]:40)}catch(e){}}
+  if(delta<0){fx.className='fx hit';const g=$('game');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');}
   else if(delta>0)fx.className='fx heal';
   const hp=$('hp').getBoundingClientRect(),gr=$('game').getBoundingClientRect(),f=document.createElement('span');
   f.className='float'+(delta>0?' up':'');f.textContent=(delta>0?'+':delta<0?'−':'±')+fmt(Math.abs(delta));
