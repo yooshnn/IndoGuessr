@@ -75,22 +75,23 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .hud{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
 .home{width:40px;height:40px;border-radius:50%;background:rgb(20 20 20/.55);display:grid;place-items:center;flex:none}
 .home svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.hp{flex:1;max-width:260px;margin:0 auto;height:34px;position:relative;background:var(--ink);border:3px solid #fff;border-radius:10px;box-shadow:0 4px 0 rgb(0 0 0/.45);overflow:hidden}
+.hp{flex:1;max-width:230px;margin:0 auto;height:40px;position:relative;background:rgb(20 20 20/.6);border:2px solid #fff;border-radius:999px;overflow:hidden;box-shadow:0 3px 10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hp .ghost,.hp .fill{position:absolute;inset:0;transform-origin:left}
-.hp .ghost{background:#fff;transition:transform .7s cubic-bezier(.3,.7,.2,1) .45s}
-.hp .fill{background:linear-gradient(#ff4a4a,var(--red) 55%,var(--deep));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.hp .seg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),var(--ink) calc(20% - 2px) 20%)}
-.hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font:400 17px/1 Anton,sans-serif;color:#fff;letter-spacing:.04em;text-shadow:0 2px 0 var(--ink)}
-.hp b small{font-size:12px;opacity:.8}
-.hp.heal .fill{background:linear-gradient(#ffe680,var(--yel))}
+.hp .ghost{background:rgb(255 255 255/.55);transition:transform .7s cubic-bezier(.3,.7,.2,1) .45s}
+.hp .fill{background:var(--red);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:400 20px/1 Anton,sans-serif;color:#fff;text-shadow:0 1px 0 var(--deep)}
+.hp b svg{width:18px;height:18px;fill:#fff;flex:none}
+.hp.heal .fill{background:var(--yel)}
+.hp.heal b{color:var(--ink);text-shadow:none}.hp.heal b svg{fill:var(--ink)}
 .hp.low{animation:lowpulse 1s ease-in-out infinite}
-@keyframes lowpulse{50%{box-shadow:0 0 0 4px var(--yel),0 4px 0 rgb(0 0 0/.45)}}
+@keyframes lowpulse{50%{box-shadow:0 0 0 4px var(--yel),0 3px 10px rgb(0 0 0/.3)}}
 .hp[hidden],.tm[hidden],.pill[hidden]{display:none}
-.tm{flex:none;position:relative;overflow:hidden;background:var(--ink);color:#fff;width:78px;height:40px;display:grid;place-items:center;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 0 rgb(0 0 0/.45)}
-.tm b{font:400 21px/1 Anton,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:-3px}
-.tm i{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yel);transform-origin:left}
+.tm{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;background:rgb(20 20 20/.6);border:2px solid #fff;border-radius:999px;color:#fff;box-shadow:0 3px 10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tm svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;flex:none}
+.tm b{font:400 20px/1 Anton,sans-serif}
 .tm.low{background:var(--red);animation:tick 1s ease-in-out infinite}
-.tm.low i{background:#fff}
+.mono .dg{display:inline-block;width:.56em;text-align:center}
+.mono .sp{display:inline-block;width:.3em;text-align:center}
 @keyframes tick{0%,100%{transform:scale(1)}10%{transform:scale(1.12)}}
 .pill{margin-left:auto;background:#fff;color:var(--red);font:400 17px/1 Anton,sans-serif;padding:9px 12px;border-radius:10px;box-shadow:0 4px 0 rgb(0 0 0/.45);white-space:nowrap}
 .cap{position:relative;z-index:3;padding:8px 16px 14px}
@@ -155,8 +156,8 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <img id="phImg" alt="Street View of the location">
     <div class="hud">
       <button class="home" id="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="5000"><i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i><i class="seg"></i><b><span id="hpTxt">5,000</span><small>HP</small></b></div>
-      <span class="tm" id="tm" hidden><b id="tmTxt">15:00</b><i id="tmBar"></i></span>
+      <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="5000"><i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">5,000</span></b></div>
+      <span class="tm" id="tm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b class="mono" id="tmTxt">15:00</b></span>
       <span class="pill" id="score" hidden>STUDY</span>
     </div>
     <div class="cap" id="cap">
@@ -366,6 +367,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const fmt=n=>Math.round(n).toLocaleString('en-US');
+const mono=t=>[...t].map(c=>`<span class="${/\d/.test(c)?'dg':'sp'}">${c}</span>`).join('');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let G,D,cur=null,mode='game',where='all',pool=[];
 const st={n:0,hp:HP_MAX,score:0,dists:[]};
@@ -507,8 +509,8 @@ function startTimer(){
   const tick=now=>{
     if(!cur||cur.answered)return;
     const left=Math.max(0,cur.deadline-now),low=left<=5000;
-    $('tmTxt').textContent=`${Math.floor(left/1000)}:${String(Math.floor(left%1000/10)).padStart(2,'0')}`;
-    $('tmBar').style.transform=`scaleX(${left/LIMIT})`;$('tm').classList.toggle('low',low);
+    $('tmTxt').innerHTML=mono(`${Math.floor(left/1000)}:${String(Math.floor(left%1000/10)).padStart(2,'0')}`);
+    $('tm').classList.toggle('low',low);
     if(left<=0){cur.auto=!!cur.pin;return finish()}
     tRaf=requestAnimationFrame(tick);
   };tRaf=requestAnimationFrame(tick);
@@ -546,7 +548,7 @@ function setHP(v,instant){
   $('hpFill').style.transform=`scaleX(${r})`;
   if(instant||r>=parseFloat(($('hpGhost').style.transform.match(/[\d.]+/)||[1])[0]))$('hpGhost').style.transform=`scaleX(${r})`;
   else requestAnimationFrame(()=>{$('hpGhost').style.transform=`scaleX(${r})`});
-  $('hpTxt').textContent=fmt(Math.max(0,v));hp.setAttribute('aria-valuenow',Math.max(0,v));
+  $('hpTxt').innerHTML=mono(fmt(Math.max(0,v)));hp.setAttribute('aria-valuenow',Math.max(0,v));
   hp.classList.toggle('low',v>0&&v<=1500);
 }
 function hitFX(delta){
