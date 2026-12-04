@@ -2,42 +2,42 @@ id	tier	pct	regions	names	top regions
 aceh	strong	100	aceh	247	aceh 100%
 bali	strong	100	bali	41	bali 100%
 madura	strong	100	jatim	31	jatim 100%
-nias	strong	100	sumut	123	sumut 100%
 batak	strong	99	sumut	436	sumut 99%, gorontalo 1%
 batak2	strong	99	sumut	267	sumut 99%, aceh 1%
-fatu	strong	99	timor	44	timor 99%, sulteng 1%, sumut 0%
+fatu	strong	99	timor	39	timor 99%, sulteng 1%
 oe	strong	99	timor	90	timor 99%, sultra 1%
-bonto	strong	98	sulsel	135	sulsel 98%, sumbawa 1%, sumut 1%
+nias	strong	98	sumut	124	sumut 98%, flores 2%
 sasak	strong	98	lombok+sumbawa	17	lombok 85%, sumbawa 14%, aceh 2%
-gor_du	strong	97	gorontalo	14	gorontalo 97%, sulteng 3%
 way	strong	97	lampung	82	lampung 97%, sumsel 3%, bengkulu 1%
+bonto	strong	96	sulsel	136	sulsel 96%, sumbawa 3%, sumut 1%
 bugis	strong	96	sulsel	94	sulsel 96%, sultra 2%, sulteng 1%, sumut 1%, sulbar 0%
 karo	strong	95	sumut	55	sumut 95%, sulsel 5%
 long	strong	94	kaltim	35	kaltim 94%, sulteng 5%, kalsel 1%
-sultra_lalo	strong	94	sultra	46	sultra 94%, sulteng 6%
 riam	strong	93	kalbar+kalteng+kalsel	21	kalbar 37%, kalteng 32%, kalsel 25%, sumut 7%
-wolo	strong	91	flores	53	flores 91%, sultra 7%, jateng 2%
+gor_du	strong	91	gorontalo	17	gorontalo 91%, sulut 4%, sulteng 3%, sulsel 1%, jatim 1%
 minang	strong	90	sumbar+riau	234	sumbar 81%, riau 10%, jambi 8%, bengkulu 1%, lombok 1%
-sunda	strong	90	jabar+banten	247	jabar 64%, banten 26%, jateng 6%, lampung 3%, diy 1%
-toraja	strong	90	sulsel	169	sulsel 90%, sulbar 3%, sultra 3%, sulteng 2%, banten 2%
+sunda	strong	90	jabar+banten	249	jabar 64%, banten 26%, jateng 6%, lampung 3%, diy 1%
 tumbang	strong	90	kalteng	54	kalteng 90%, babel 9%, kalbar 1%
+ci	strong	89	jabar+banten+jateng	1251	jabar 61%, banten 21%, jateng 6%, sulsel 3%, sumut 2%
 dbl	strong	89	sulsel	178	sulsel 89%, sulbar 6%, sumut 3%, jatim 1%, sultra 1%
 handil	strong	89	kalteng+kalsel+kaltim	36	kalteng 43%, kalsel 23%, kaltim 22%, jambi 11%
-golo	strong	88	flores	138	flores 88%, sulsel 8%, sultra 2%, jateng 1%, sulbar 1%
-gor_sound	strong	88	gorontalo	36	gorontalo 88%, sultra 9%, sulsel 2%, sumut 1%, jateng 0%
-ci	strong	87	jabar+banten	1168	jabar 64%, banten 23%, jateng 6%, sulsel 3%, babel 0%
-gor_mol	strong	86	gorontalo+sulut	45	gorontalo 55%, sulut 31%, sultra 8%, sulteng 6%
-sultra_lamo	strong	86	sultra	21	sultra 86%, kalbar 14%
+toraja	strong	89	sulsel	172	sulsel 89%, sulbar 3%, sultra 3%, sulteng 2%, banten 2%
+sultra_lalo	strong	88	sultra+sulteng	54	sultra 80%, sulteng 8%, sulut 4%, malut 4%, flores 3%
+golo	strong	87	flores	141	flores 87%, sulsel 8%, sultra 2%, lombok 1%, jateng 1%
+gor_mol	strong	87	gorontalo+sulut+sulteng	49	gorontalo 52%, sulut 30%, sultra 8%, sulteng 5%, timor 5%
 lampung	strong	85	lampung+bengkulu	147	lampung 76%, bengkulu 9%, sumsel 5%, riau 3%, sumba 2%
-wai	weak	84	flores+sumba	39	flores 44%, sumba 40%, lampung 14%, malut 2%
-sultra	weak	77	sultra	100	sultra 77%, sumbawa 9%, sulut 5%, sulteng 4%, flores 3%
-jawa_ng	weak	76	jatim+jateng	869	jatim 42%, jateng 34%, diy 6%, flores 3%, riau 2%
-kali	weak	72	jateng+jatim+jabar	410	jateng 37%, jatim 24%, jabar 10%, bali 4%, lampung 3%
+gor_sound	weak	84	gorontalo	37	gorontalo 84%, sultra 8%, bali 5%, sulsel 2%, sumut 1%
+wolo	weak	82	flores	57	flores 82%, sulut 10%, sultra 6%, jateng 2%
+wai	weak	80	flores+sumba	41	flores 42%, sumba 38%, lampung 13%, sulut 5%, malut 2%
+sultra	weak	77	sultra	103	sultra 77%, sumbawa 9%, sulut 5%, sulteng 4%, flores 3%
+jawa_ng	weak	76	jatim+jateng	872	jatim 42%, jateng 34%, diy 6%, flores 3%, riau 2%
+sultra_lamo	weak	73	sultra	27	sultra 73%, jatim 14%, kalbar 11%, jateng 1%
+kali	weak	69	jateng+jatim+jabar	422	jateng 36%, jatim 23%, jabar 10%, bali 4%, kalbar 4%
 w_lebak	weak	67	banten+jabar+jateng	50	banten 31%, jatim 18%, jabar 18%, jateng 18%, jambi 9%
-jawa_o	weak	66	jatim+jateng	2111	jatim 42%, jateng 24%, lampung 8%, diy 7%, sumsel 4%
+jawa_o	weak	66	jatim+jateng	2113	jatim 42%, jateng 24%, lampung 8%, diy 7%, sumsel 4%
 pematang	weak	63	sumut+riau+jambi	169	sumut 23%, riau 22%, jambi 18%, sumsel 7%, bengkulu 7%
 nanga	weak	61	kalbar	125	kalbar 61%, sumbawa 18%, flores 17%, kalteng 2%, sulteng 1%
-talang	weak	60	sumsel+bengkulu+sumbar	541	sumsel 26%, bengkulu 18%, sumbar 16%, jambi 14%, riau 11%
+talang	weak	60	sumsel+bengkulu+sumbar	547	sumsel 25%, bengkulu 18%, sumbar 16%, jambi 14%, riau 11%
 w_padang	weak	58	sumbar+bengkulu+sumut	307	sumbar 22%, bengkulu 19%, sumut 17%, babel 8%, riau 6%
 w_tinggi	weak	58	sumbar+sumut+jambi	91	sumbar 21%, sumut 20%, jambi 18%, bengkulu 8%, sumsel 7%
 w_hulu	weak	57	kalbar+kalteng+kalsel	144	kalbar 27%, kalteng 20%, riau 17%, sumut 14%, kalsel 11%

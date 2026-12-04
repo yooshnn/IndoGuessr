@@ -1,10 +1,26 @@
 # Pattern audit (2026-12-04)
 
 Every word of every kept pattern was checked against all the names it matched (village, district
-and regency names), split over four reviewers. Only matches of a *different word* were fixed;
-the same word turning up in another region is what the % already measures, so it stays.
+and regency names), split over four reviewers. The same word turning up in another region is what
+the % already measures, so it stays.
 
-Fixed (regex in tools/hints.py):
+Rule for fixes: hints must be mechanical. The player reads no Indonesian, so a hint is the letter
+rule they apply, and its % counts every name that rule catches. An exception is kept only when it is
+itself a letter rule, and then the hint shows it:
+
+| hint | exception shown |
+|---|---|
+| Hili- | Hilir 제외 |
+| Ng- | Ngg·Ngk 제외 |
+| Negara | 지명 맨 앞일 때 |
+| Lamo- | 붙여 쓴 것만 |
+| Lembang | 뒤에 이름이 이어질 때 |
+| cc · bb · pp | 단어 안 |
+
+Exceptions that need knowing the word (Cinta beside Ci-, Kalimantan beside Kali-, Golong beside
+Golo …) were tried and then taken back: a player cannot tell those apart, so they count.
+
+What the reviewers found (kept for reference; only the letter-rule rows above remain as exceptions):
 
 | pattern | wrongly matched | why |
 |---|---|---|
