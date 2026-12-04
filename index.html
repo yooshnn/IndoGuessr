@@ -402,9 +402,12 @@ const BANK={11:'Bank Aceh Syariah',12:'Bank Sumut',15:'Bank Jambi',16:'Bank Sums
  21:'Bank Riau Kepri Syariah',33:'Bank Jateng',35:'Bank Jatim',36:'Bank Banten',51:'BPD Bali',52:'Bank NTB Syariah',53:'Bank NTT',
  61:'Bank Kalbar',62:'Bank Kalteng',63:'Bank Kalsel',72:'Bank Sulteng',74:'Bank Sultra'};
 // what a village (and its head) is called; k = clue id when the word itself points to a region
-const UNITKO={gampong:'아체의 마을 명칭',nagari:'서수마트라의 마을 명칭',nagori:'시말룽운(북수마트라)의 마을 명칭',
- pekon:'람풍 서부의 마을 명칭',tiuh:'람풍 툴랑바왕바랏의 마을 명칭',kalurahan:'욕야카르타의 마을 명칭 (전국 공통 Kelurahan과 한 글자 차이)',
- lembang:'토라자(남술라웨시 북부)의 마을 명칭',bali:'발리의 전통 마을·촌장 명칭'};
+// village/district unit words fixed by regional law: the word alone names the region
+const UNITKO={gampong:['마을 (행정 명칭)',['aceh']],nagari:['마을 (행정 명칭)',['sumbar']],nagori:['시말룽운군의 마을 (행정 명칭)',['sumut']],
+ pekon:['람풍 서부의 마을 (행정 명칭)',['lampung']],tiuh:['툴랑바왕바랏군의 마을 (행정 명칭)',['lampung']],
+ kalurahan:['마을 (행정 명칭, 전국 공통 Kelurahan과 한 글자 차이)',['diy']],
+ lembang:['토라자의 마을 (행정 명칭)',['sulsel']],bali:['전통 마을 · 촌장 명칭',['bali']],kapanewon:['면 (행정 명칭)',['diy']]};
+const unitRow=(k,word)=>{const [ko,regs]=UNITKO[k];return {pid:'u_'+k,k:word,ko,regs,pct:100,hint:'마을을 부르는 말 (지역마다 다름)'}};
 function unitOf(q){
   const r=q.reg,u={v:'Desa',head:'Kepala Desa',kec:'Kec.',k:null};
   if(isKota(r))return {v:'Kelurahan',head:'Lurah',kec:'Kec.',k:null};
@@ -574,8 +577,8 @@ function cluesOf(q){
     if(s.kab&&!ab){}// the regency line already names the province
     else if(s.kab)c[0].ko+=` · ${s.prov} = ${P[0]}`;
     else c.push({k:s.prov,ko:ab?`${P[0]} 줄임말 → ${P[2]}`:`${P[2]} (도 이름)`,hint:ab?'도 이름 줄임말':'도 이름'})}
-  if(s.desa&&q.unit.k){c.push({k:q.unit.v+(q.unit.k==='bali'?' · Perbekel':''),ko:UNITKO[q.unit.k],hint:'마을을 부르는 말 (지역마다 다름)'})}
-  if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push({k:'Kapanewon',ko:'욕야카르타의 면 명칭',hint:'면을 부르는 말'});
+  if(s.desa&&q.unit.k)c.push(unitRow(q.unit.k,q.unit.v+(q.unit.k==='bali'?' · Perbekel':'')));
+  if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push(unitRow('kapanewon','Kapanewon'));
   // survey-based patterns: high-confidence ones explain the answer, the rest go to the tip
   q.tips=[];
   for(const [nm,r] of [[s.kab,q.kabRule],[s.desa,q.desaRule],[s.kec,q.kecRule]]){
@@ -590,7 +593,7 @@ function sizeName(){
   const fs=Math.min(w/(longest*.64),h*(words>6?.045:words>3?.055:words>2?.07:h<720?.08:.1),110);
   $('name').style.setProperty('--fs',Math.max(words>6?22:26,fs)+'px');
 }
-const chipHTML=c=>`<span class="chipk">${c.raw?c.k:c.pid?c.k.split(' · ').map(t=>/^[A-Za-z]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
+const chipHTML=c=>`<span class="chipk">${c.raw?c.k:c.pid?c.k.split(' · ').map(t=>/^[A-Za-z ]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
 // pattern rows: meaning, then the regions it points to (tap to see them on the map) and how often it holds there
 const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}">${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span><span class="pct">${c.pct}%</span>`;
 const rowHTML=c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span>${c.pid?regHTML(c):''}</div>`;
