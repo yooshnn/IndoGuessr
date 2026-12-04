@@ -200,10 +200,10 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
       if (!kabPatterns.some(p => p.re.test(w.toUpperCase()))) glosses.push({ kind: 'gloss', text: w, ko: m });
     }
   }
+  // the province is its own line: on the sign it is a separate name (Bank NTT, Kab. Kupang)
   if (s.province) {
     const short = s.province === prov.short;
-    if (s.regency) { if (short) facts[0].ko += ` · ${s.province} = ${prov.name}` }   // a full name is already on the regency line
-    else facts.push({ kind: 'fact', text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)` });
+    facts.push({ kind: 'fact', text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)` });
   }
 
   // village words fixed by regional law name the region outright
