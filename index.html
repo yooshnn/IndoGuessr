@@ -138,10 +138,21 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .verdict.no strong,.verdict.time strong{color:var(--ink)}
 .verdict span{font:400 clamp(22px,6vw,30px)/1 Anton,sans-serif;text-transform:uppercase}
 .res p{font:400 16px/1.9 'Gothic A1',system-ui,sans-serif;margin:4px 0}
-.sv{display:block;position:relative;margin-top:10px;height:clamp(90px,19dvh,180px);background:var(--deep);border:3px solid #fff;overflow:hidden}
-.sv[hidden]{display:none}
-.sv img{width:100%;height:100%;object-fit:cover;display:block}
-.sv span{position:absolute;right:6px;bottom:6px;background:var(--ink);color:#fff;font:400 14px/1 Anton,sans-serif;padding:5px 8px;letter-spacing:.03em}
+.photo{display:none;position:relative;flex:none;height:50dvh;background:var(--ink);overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;animation:phin .45s ease-out}
+@keyframes phin{from{opacity:0;transform:scale(1.06)}}
+.photo span{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font:400 15px/1 Anton,sans-serif;padding:7px 10px;letter-spacing:.03em}
+#game.ph .top{display:none}
+#game.ph .photo{display:block}
+#game.ph .mapw{position:absolute;z-index:3;left:10px;top:calc(50dvh - 10px);transform:translateY(-100%);width:min(46%,260px);aspect-ratio:16/10;flex:none;min-height:0;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+#game.ph .lbl{display:none}
+#game.ph .res{flex:1;max-height:none;display:flex;flex-direction:column}
+#game.ph .next{margin-top:auto}
+.rname{display:none;font:800 clamp(22px,6.5vw,30px)/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:-2px 0 2px}
+.rname b{color:#FFD43B}
+.rpre{font-size:.62em;opacity:.9}
+.rpre i{font-style:normal;background:#FFD43B;color:var(--ink);padding:0 3px}
+#game.ph .rname{display:block}
 .res .chipk{margin-right:6px}
 .res rt{color:#ffd0d0}
 .next{margin-top:12px;width:100%;background:#fff;color:var(--red);font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep)}
@@ -164,14 +175,15 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <div class="hint" id="hint" hidden></div>
     <div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
   </div>
+  <a class="photo" id="photo" target="_blank" rel="noopener"><img id="phImg" alt="Street View near the answer"><span>STREET VIEW ↗</span></a>
   <div class="mapw"><svg id="map" role="img" aria-label="Map of Indonesia" preserveAspectRatio="xMidYMid meet"></svg>
     <button class="guess" id="guess" hidden>GUESS</button>
     <div class="chips" id="chips"></div>
   </div>
   <section class="res" id="res" hidden aria-live="polite">
     <div class="verdict" id="verdict"></div>
+    <p class="rname" id="rname"></p>
     <div id="explain"></div>
-    <a class="sv" id="sv" hidden target="_blank" rel="noopener"><img id="svImg" alt=""><span>STREET VIEW ↗</span></a>
     <button class="next" id="next">NEXT</button>
   </section>
 </section>
@@ -423,8 +435,9 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function vbGet(){const v=$('map').viewBox.baseVal;return [v.x,v.y,v.width,v.height]}
 function vbSet(v){$('map').setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '))}
 function zoomTarget(v,px,py){
-  const f=$('map').dataset.view==='islands'?.55:.68,w=v[2]*f,h=v[3]*f;
-  const cx=v[0]+v[2]/2,cy=v[1]+v[3]/2,k=.75;
+  const inPh=$('game').classList.contains('ph'),isl=$('map').dataset.view==='islands';
+  const f=inPh?(isl?.45:.85):(isl?.55:.68),w=v[2]*f,h=v[3]*f;
+  const cx=v[0]+v[2]/2,cy=v[1]+v[3]/2,k=inPh?1:.75;
   return [cx+(px-cx)*k-w/2,cy+(py-cy)*k-h/2,w,h];
 }
 function animVB(from,to,ms,done){
@@ -523,7 +536,9 @@ function phaseRegions(isl){
 function newRound(){
   const type=range,isls=type==='focus'?[focusIsl]:Object.keys(ISL);
   cur=pickItem(isls);cur.type=type;cur.pre=templateFor(cur).replace('{k}',1+Math.floor(Math.random()*5));cur.answered=false;
-  $('res').hidden=true;$('chips').hidden=false;$('sv').hidden=true;
+  $('res').hidden=true;$('chips').hidden=false;
+  $('game').classList.remove('ph');$('map').setAttribute('preserveAspectRatio','xMidYMid meet');
+  preloadPhoto(cur.lat,cur.lon);
   renderQ();
   if(type==='focus'){phaseRegions(focusIsl);flash(ISL[focusIsl].toUpperCase()+'!')}
   else{phaseIslands();flash(type==='island'?'ISLAND!':'GO!')}
@@ -543,13 +558,22 @@ function pick(k){
 }
 function confirmGuess(){if(cur&&!cur.answered&&cur.sel)finish(cur.sel)}
 // nearest outdoor panorama within 3 km; hidden when there is none or images can't load
-function streetView(lat,lon){
-  const a=$('sv'),img=$('svImg');a.hidden=true;img.onload=img.onerror=null;img.removeAttribute('src');
+// preload the photo when the round starts; the result screen uses it only if it loaded
+let ph={state:'none',wait:null};
+function preloadPhoto(lat,lon){
+  const img=$('phImg');img.onload=img.onerror=null;img.removeAttribute('src');ph={state:'none',wait:null};
   if(lat==null||!SV_KEY)return;
-  const ll=`${lat},${lon}`,w=Math.min(640,Math.round(a.parentNode.clientWidth*1.5)||640);
-  img.onload=()=>{a.hidden=false};img.onerror=()=>{a.hidden=true};
-  img.src=`https://maps.googleapis.com/maps/api/streetview?size=${w}x${Math.round(w*.42)}&location=${ll}&radius=3000&source=outdoor&fov=90&pitch=0&return_error_code=true&key=${SV_KEY}`;
-  a.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll}`;
+  const W=Math.min(innerWidth,620),H=innerHeight*.5,w=640,h=Math.min(640,Math.round(w*H/W));
+  const ll=`${lat},${lon}`,mine=ph;mine.state='loading';
+  const done=st=>{if(ph!==mine)return;mine.state=st;if(mine.wait){const f=mine.wait;mine.wait=null;f()}};
+  img.onload=()=>done('ok');img.onerror=()=>done('fail');
+  img.src=`https://maps.googleapis.com/maps/api/streetview?size=${w}x${h}&location=${ll}&radius=3000&source=outdoor&fov=90&pitch=0&return_error_code=true&key=${SV_KEY}`;
+  $('photo').href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll}`;
+}
+function whenPhoto(cb){
+  if(ph.state!=='loading')return cb();
+  let fired=false;const go=()=>{if(!fired){fired=true;cb()}};
+  ph.wait=go;setTimeout(go,900);
 }
 function finish(k){
   cur.answered=true;stopTimer();$('guess').hidden=true;
@@ -561,8 +585,8 @@ function finish(k){
   if(cur.type==='all')drawMap({kind:'regions',isls:[...new Set(k?[tIsl,islOf(k)]:[tIsl])]});
   const svg=$('map');svg.classList.add('done');svg.querySelectorAll('.hov').forEach(p=>p.classList.remove('hov'));
   svg.querySelectorAll('.sel').forEach(p=>{if(p.dataset.k===target)p.classList.add('ok');else if(p.dataset.k===k)p.classList.add('bad');else p.classList.add('mute')});
-  reveal(target,k);
   renderQ();
+  $('rname').innerHTML=`<span class="rpre">${ruby(cur.pre,null,TEMPLATE_RULES.has(cur.rule?.id)||cur.region==='aceh')}</span> `+ruby(cur.name,cur.rule&&RX[cur.rule.id]);
   $('verdict').className='verdict '+res;
   $('verdict').innerHTML=`<strong>${res==='ok'?'YES!':res==='half'?'CLOSE!':res==='time'?'TIME!':'NOPE.'}</strong><span>${esc(ansName())}</span>`;
   const L=[];
@@ -581,9 +605,17 @@ function finish(k){
   if(cur.auto)L.push('시간 종료 · 선택한 답으로 확정');
   if(REGNOTE[cur.region])L.push(esc(REGNOTE[cur.region]));
   $('explain').innerHTML=L.map(x=>`<p>${x}</p>`).join('');
-  streetView(cur.lat,cur.lon);
-  $('chips').hidden=true;$('res').hidden=false;
-  $('next').focus({preventScroll:true});
+  $('chips').hidden=true;
+  const me=cur;
+  whenPhoto(()=>{
+    if(cur!==me)return;
+    const usePh=ph.state==='ok';
+    $('game').classList.toggle('ph',usePh);
+    if(usePh)$('map').setAttribute('preserveAspectRatio','xMidYMid slice');
+    $('res').hidden=false;
+    reveal(target,k);
+    $('next').focus({preventScroll:true});
+  });
 }
 
 function syncTitle(){
