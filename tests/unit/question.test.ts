@@ -11,7 +11,7 @@ describe('questions over every location', () => {
   it('lists a pattern exactly when its words are on the sign', () => {
     const reader2 = new HintReader(w);
     for (const q of all.slice(0, 3000)) {
-      const s = q.shown, names = [s.regency ? q.place.regency.name : null, s.district, s.village, ...s.near].filter((n): n is string => !!n);
+      const s = q.shown, names = [s.regency ? q.place.regency.name : null, s.district, s.village].filter((n): n is string => !!n);
       const expected = new Set(names.flatMap(n => reader2.patternsIn(n).map(p => `${p.regions}${p.pct}`)));
       const listed = new Set(q.clues.filter(c => c.words).map(c => `${c.regions}${c.pct}`));
       expect(listed).toEqual(expected);
@@ -29,8 +29,7 @@ describe('questions over every location', () => {
       const text = [...q.pre, ...q.main].map(x => x[0]).join(' ');
       return (s.regency && !text.includes(regency.name))
         || (s.district && s.district !== district.name)
-        || (s.village && !district.villages.includes(s.village))
-        || s.near.some(n => !district.near.some(c => w.districtName(c) === n));
+        || (s.village && !district.villages.includes(s.village));
     });
     expect(wrong.length).toBe(0);
   });

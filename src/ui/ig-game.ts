@@ -177,9 +177,13 @@ export class IgGame extends LightElement {
 
   /** Outlines of a question's answer area (path data, map units). */
   private async areaPaths(q: Question): Promise<string[]> {
-    const { kind, codes } = q.area;
-    const books = await Promise.all(codes.map(c => this.outlinesOf(c.slice(0, 2))));
-    return codes.map((c, i) => books[i][kind][c]).filter((d): d is string => !!d);
+    const { kind, code } = q.area, book = await this.outlinesOf(code.slice(0, 2)), d = book[kind][code];
+    if (!d) return [];
+    // simplified regency outlines drop some small islands (Derawan in Berau): add the spot's own
+    // district when the regency outline misses the spot
+    const own = book.kec[q.place.code];
+    if (kind === 'kab' && own && !measure(project(q.place.lng, q.place.lat), [d])?.inside) return [d, own];
+    return [d];
   }
 
   private outlinesOf(prov: string): Promise<Outlines> {

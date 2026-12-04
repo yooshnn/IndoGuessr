@@ -37,7 +37,7 @@ export interface Question {
   pre: Segment[];
   main: Segment[];
   /** what actually made it onto the sign */
-  shown: { regency: boolean; province: string | null; district: string | null; village: string | null; near: string[] };
+  shown: { regency: boolean; province: string | null; district: string | null; village: string | null };
   /** where a pin counts as right */
   area: Area;
   clues: Clue[];
@@ -70,8 +70,6 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
   const villages = reader.villagesOf(place);
   const kecAway = reader.pointsAway(kec, region);
   const kecPattern = !kecAway && !!reader.patternFor(kec, region);
-  const nearCodes = place.district.near.filter(c => !reader.pointsAway(world.districtName(c), region)).slice(0, 2);
-  const near = nearCodes.map(c => world.districtName(c));
 
   // which levels go on the sign
   let K = want.regency ?? chance(rng, P_REGENCY);
@@ -101,19 +99,18 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
       : `Provinsi ${province.name}`;
   }
 
-  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt, near });
+  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt });
   const txt = [...pre, ...main].map(s => s[0]).join(' ');
   const shown = {
     regency: K && txt.includes(kab),
     province: provShown && txt.includes(provShown.replace('Provinsi ', '')) ? provShown : null,
     district: C && txt.includes(kec) ? kec : null,
     village: desa && txt.includes(desa) ? desa : null,
-    near: txt.includes('Dapil') ? near : [],
   };
   // the answer area: the smallest unit the sign names (a village counts as its district)
   const area: Area = shown.district || shown.village
-    ? { kind: 'kec', codes: [place.code, ...(shown.near.length ? nearCodes : [])] }
-    : { kind: 'kab', codes: [place.code.slice(0, 5)] };
+    ? { kind: 'kec', code: place.code }
+    : { kind: 'kab', code: place.code.slice(0, 5) };
   const q: Question = { place, pre, main, shown, area, clues: [] };
   q.clues = cluesOf(world, reader, q);
   return q;
@@ -121,13 +118,13 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
 
 interface FrameInput {
   place: Place; unit: Unit; city: boolean; kab: string; kec: string;
-  K: boolean; C: boolean; desa: string | null; provTxt: string | null; near: string[];
+  K: boolean; C: boolean; desa: string | null; provTxt: string | null;
 }
 
 /** Picks a sign type that can show the chosen levels and lays the names out on it.
  * Returns the two lines and the province text as it appears on the sign. */
 function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
-  const { place, unit, city, kab, kec, K, C, desa, near } = f;
+  const { place, unit, city, kab, kec, K, C, desa } = f;
   const { province } = place;
   let provTxt = f.provTxt;
   const KK = city ? 'Kota' : 'Kab.', KF = city ? 'Kota' : 'Kabupaten';
@@ -174,11 +171,6 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
     [2, K && !desa && !C, () => [[[`Dirgahayu ke-${10 + n() * 7}`, false]], kabProv()]],
     [3, K && !desa, () => [[[pick(rng, W.SHOPS), false]], [[`${street()},`, false], ...address({ desa: true })]]],
     [2, K && city && !desa && !C && !provTxt, () => [[[pick(rng, W.BUSINESSES), false], [kab, true]], [[street(), false]]]],
-    // election banner: the electoral district lists neighbouring districts
-    [7, K && C && near.length > 0 && !desa && !provTxt, () => [
-      [['Calon Anggota DPRD', false], [`${KK} ${kab}`, true]],
-      [[`Dapil ${n()}:`, false], ...[kec, ...near].flatMap((k, i, a): Segment[] => [[unit.district, false], [k + (i < a.length - 1 ? ',' : ''), true]])],
-    ]],
     // regional bank: the province (or its short form) inside the bank's name
     [2, K && !!provTxt && !!province.bank && !desa && !C, () => {
       provTxt = province.short && province.bank.includes(province.short) ? province.short : province.name;
@@ -240,7 +232,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
     });
   }
 
-  const names = [s.regency ? kab : null, s.district, s.village, ...s.near].filter((n): n is string => !!n);
+  const names = [s.regency ? kab : null, s.district, s.village].filter((n): n is string => !!n);
   for (const p of world.patterns) {
     const marks: Mark[] = [], used = new Set<number>();
     for (const name of names) {

@@ -6,12 +6,11 @@ Indonesian placenames.
 Play: https://yooshnn.github.io/indoguessr/
 
 - **Play**: 6,000 HP (also the cap). Every sign has an answer area: the smallest unit it names (a
-  district, or a village's district; the regency when it names only that; all listed districts on an
-  election banner). A pin inside heals 1,000. Outside, the km to the area's edge counts: the medal
+  district, or a village's district; the regency when it names only that). Always one area. A pin inside heals 1,000. Outside, the km to the area's edge counts: the medal
   sets where that costs nothing — Silver 206 km, Gold 43 km (the average miss for that GeoGuessr
   Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
-  300 m, so a pin within 1 km of the edge counts as inside. 15 seconds per round.
+  300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.
 - **Where**: pick any set of regions to be asked about.
 
@@ -84,7 +83,7 @@ are national defaults and are not.
 ## How questions are made
 
 Each round is a real WorldGuessr Street View location. The sign text is a made-up frame (mosque board,
-village office, school, shop, bank, anniversary or election banner); the place names on it are the real
+village office, school, shop, bank or anniversary banner); the place names on it are the real
 village, district, regency and province of that location.
 
 How often each level of name appears follows a survey of 100 random game locations on Street View

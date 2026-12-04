@@ -1,11 +1,11 @@
 import { km, unproject, type Point } from '../lib/geo';
 
 /** The answer area: the smallest unit the sign names. A district (or a village, whose own outline
- * we do not have, so its district) gives district outlines; a regency alone gives the regency. An
- * election banner names several districts, so all of them count. Codes key public/data/bnd/. */
+ * we do not have, so its district) gives its district outline; a regency alone gives the regency.
+ * Always one area: signs never name two places of the same level. Codes key public/data/bnd/. */
 export interface Area {
   kind: 'kec' | 'kab';
-  codes: string[];
+  code: string;
 }
 
 /** Where a pin lies against the answer area. */
@@ -31,7 +31,7 @@ export function ringsOf(d: string): Ring[] {
   return rings;
 }
 
-/** Even-odd rule over all rings, so holes and islands both work. */
+/** Even-odd rule over one outline's rings, so holes and islands both work. */
 function inside(p: Point, rings: Ring[]): boolean {
   let odd = false;
   for (const r of rings) {
@@ -60,15 +60,16 @@ function nearestEdge(p: Point, rings: Ring[]): Point {
 }
 
 /** The outlines are simplified to about 300 m, so a few Street View spots on a coast road or a
- * border sit just outside their own area (all within 1 km in the data). A pin this close counts
- * as inside. */
-export const EDGE_SLACK_KM = 1;
+ * border sit just outside their own area (11 of 25,680 district and regency checks, all within
+ * 1.2 km). A pin this close counts as inside. */
+export const EDGE_SLACK_KM = 1.5;
 
-/** Measures a pin (map units) against the area's outlines (path data); null without outlines. */
+/** Measures a pin (map units) against the area's outlines (path data, one per outline: the area
+ * is their union); null without outlines. */
 export function measure(pin: Point, paths: string[]): Measure | null {
-  const rings = paths.flatMap(ringsOf);
+  const outlines = paths.map(ringsOf), rings = outlines.flat();
   if (!rings.length) return null;
-  if (inside(pin, rings)) return { inside: true, km: 0, nearest: pin };
+  if (outlines.some(o => inside(pin, o))) return { inside: true, km: 0, nearest: pin };
   const nearest = nearestEdge(pin, rings), d = km(unproject(...pin), unproject(...nearest));
   return d <= EDGE_SLACK_KM ? { inside: true, km: 0, nearest: pin } : { inside: false, km: d, nearest };
 }
