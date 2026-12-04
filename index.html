@@ -39,7 +39,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 #title .lic{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
 .modes{display:grid;grid-template-columns:1fr 1fr;border-bottom:5px solid var(--ink)}
 .modes button{padding:12px 14px;text-align:start;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;min-height:66px}
-.modes button small{display:block;font:700 13px Barlow,sans-serif;text-transform:none;opacity:.7;margin-top:4px}
 .modes button+button{border-left:5px solid var(--ink)}
 .modes [aria-pressed=true]{background:var(--ink);color:#fff}
 .range{display:flex;align-items:center;gap:10px;width:100%;border-bottom:3px solid var(--ink);padding:12px 14px;min-height:54px;text-align:start}
@@ -66,8 +65,8 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <h1>Indo<br>Guessr</h1>
   </div>
   <div class="modes" role="group" aria-label="Mode">
-    <button data-m="game" aria-pressed="true">Play<small>HP · 15 s</small></button>
-    <button data-m="learn" aria-pressed="false">Study<small>hints · no limit</small></button>
+    <button data-m="game" aria-pressed="true">Play</button>
+    <button data-m="learn" aria-pressed="false">Study</button>
   </div>
   <button class="range" id="openWhere" aria-haspopup="dialog"><span>Where</span><span id="whereSum">All Indonesia</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="start" id="start" disabled>LOADING…</button>
