@@ -218,6 +218,24 @@
    "names": 547
   },
   {
+   "id": "renah",
+   "lang": "잠비 말레이어",
+   "words": [
+    {
+     "text": "Renah",
+     "ko": "강가 단구",
+     "rx": "(?:^|[\\s-])RENAH\\b"
+    }
+   ],
+   "regions": [
+    "jambi",
+    "bengkulu"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 20
+  },
+  {
    "id": "pematang",
    "lang": "말레이어",
    "words": [

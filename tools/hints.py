@@ -35,6 +35,7 @@ PATTERNS = [  # id, language, words
                       word('Lhok', '만·깊은 곳'), word('Krueng', '강'), word('Cot', '언덕'), word('Meunasah', '마을 기도소')]),
     ('minang', '미낭어', [word('Koto', '마을'), word('Gadang', '큰'), word('Kampuang', '마을')]),
     ('talang', '남부 수마트라 말레이어', [word('Talang', '개간 마을'), word('Lubuk', '깊은 웅덩이'), word('Dusun', '마을')]),
+    ('renah', '잠비 말레이어', [word('Renah', '강가 단구')]),   # KBBI: a terrace a few metres high along a river
     ('pematang', '말레이어', [word('Pematang', '둔덕·논둑'), word('Tebing', '벼랑')]),
     ('way', '람풍어', [word('Way', '강')]),
     ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 · 지명 맨 앞일 때', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁')]),
