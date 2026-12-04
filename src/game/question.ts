@@ -171,6 +171,11 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
     [2, K && !desa && !C, () => [[[`Dirgahayu ke-${10 + n() * 7}`, false]], kabProv()]],
     [3, K && !desa, () => [[[pick(rng, W.SHOPS), false]], [[`${street()},`, false], ...address({ desa: true })]]],
     [2, K && city && !desa && !C && !provTxt, () => [[[pick(rng, W.BUSINESSES), false], [kab, true]], [[street(), false]]]],
+    // election banner for the regency council: the electoral district (Dapil) and the district in it
+    [4, K && C && !desa && !provTxt, () => [
+      [['Calon Anggota DPRD', false], [`${KK} ${kab}`, true]],
+      [[`Dapil ${n()}:`, false], [unit.district, false], [kec, true]],
+    ]],
     // regional bank: the province (or its short form) inside the bank's name
     [2, K && !!provTxt && !!province.bank && !desa && !C, () => {
       provTxt = province.short && province.bank.includes(province.short) ? province.short : province.name;

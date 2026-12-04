@@ -83,7 +83,7 @@ are national defaults and are not.
 ## How questions are made
 
 Each round is a real WorldGuessr Street View location. The sign text is a made-up frame (mosque board,
-village office, school, shop, bank or anniversary banner); the place names on it are the real
+village office, school, shop, bank, anniversary or election banner); the place names on it are the real
 village, district, regency and province of that location.
 
 How often each level of name appears follows a survey of 100 random game locations on Street View
