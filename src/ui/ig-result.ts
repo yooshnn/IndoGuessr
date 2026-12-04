@@ -109,7 +109,7 @@ export class IgResult extends LightElement {
             <div class="sg ${this.active?.startsWith('meta:') ? `pick${this.active.slice(5)}` : ''}"><span class="p">${segments(q.pre, true, q.clues)}</span> ${segments(q.main, true, q.clues)}</div>
             ${q.clues.length ? q.clues.map(c => {
               const i = c.kind === 'meta' ? this.metas.indexOf(c) : -1, key = `meta:${i}`, on = this.active === key;
-              return html`<div class=${i >= 0 ? `cl tap-row${on ? ' on' : ''}` : c.kind === 'gloss' ? 'cl gloss' : 'cl'} data-z=${i >= 0 ? key : nothing}>${chip(c, i)}<span>${c.ko}</span>${regionTag(c, x => world.regionName(x), on)}</div>`;
+              return html`<div class=${i >= 0 ? `cl tap-row${on ? ' on' : ''}` : c.kind === 'gloss' ? 'cl gloss' : 'cl'} data-z=${i >= 0 ? key : nothing}>${chip(c, i)}<span>${c.ko}</span>${regionTag(c, (x, island) => island ? world.islandName(x) : world.regionName(x), on)}</div>`;
             }) : html`<div class="cl"><span>지역 단서 없음</span></div>`}
           </div>
           <button class="next" id="next" @click=${() => this.emit('next')}>${r.over ? 'RESULTS' : 'NEXT'}</button>

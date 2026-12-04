@@ -4,7 +4,9 @@ patterns  Words (or sound features) from regional languages that show up in real
           district names. Each is scored on the districts that have Street View coverage,
           weighted by how many game locations each district holds, and grouped with up to three
           adjacent regions. Kept if the group holds at least 50% of the matches:
-          'strong' from 85%, 'weak' below. The full table, dropped ones included, goes to
+          'strong' from 85%, 'weak' below. A word spread over a whole language area (Malay Sungai
+          over Sumatra and Kalimantan) that no small group holds at 85% is counted by one whole island,
+          or by the Malay pair Sumatra + Kalimantan, if that holds 85%. The full table, dropped ones included, goes to
           research/patterns.tsv.
 units     Village words fixed by regional law (Nagari, Gampong ...). The word alone names the region.
 words     Common words in regency names, for reading a name as a description.
@@ -15,9 +17,10 @@ A pattern earns its place by a stated meaning (Way = river in Lampungese), a sta
 import itertools, json, re
 from collections import Counter
 
-from reference import ADJACENT, UNIT_REGENCIES, region_of
+from reference import ADJACENT, ISLANDS, REGIONS, UNIT_REGENCIES, region_of
 
 STRONG, KEEP, MAX_GROUP = .85, .50, 3
+ISLAND_OF = {r: v[2] for r, v in REGIONS.items()}
 
 W = r'(?:^|[\s-])'                       # start of a word inside a name
 def word(text, ko, rx=None):             # the word standing alone: "Way Kanan"
@@ -39,22 +42,22 @@ PATTERNS = [  # id, language, words
     ('pematang', '말레이어', [word('Pematang', '둔덕·논둑'), word('Tebing', '벼랑')]),
     ('way', '람풍어', [word('Way', '강')]),
     ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 · 지명 맨 앞일 때', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁')]),
-    ('ci', '순다어', [stem('Ci-', '물', r'(CI|TJI)[A-Z]')]),
+    ('ci', '순다어', [stem('Ci-', '물', r'(CI|TJI)(?=[A-Z])')]),
     ('sunda', '순다어', [stem('Bojong', '곶·돌출지', r'BOJONG'), stem('Ranca', '늪', r'RANCA'), stem('Curug', '폭포', r'CURUG'),
                        stem('Leuwi', '깊은 웅덩이', r'LEUWI'),
                        stem('Sirna-', '사라진', r'SIRNA')]),
-    ('jawa_ng', '자와어', [stem('Ng-', '비음 첫소리 · Ngg·Ngk 제외', r'NG(?![GK])[A-Z]'), stem('Tl- · Ml-', '자음 겹친 첫소리', r'(TL|ML)'),
+    ('jawa_ng', '자와어', [stem('Ng-', '비음 첫소리 · Ngg·Ngk 제외', r'NG(?![GK])(?=[A-Z])'), stem('Tl- · Ml-', '자음 겹친 첫소리', r'(TL|ML)'),
                          stem('Kedung', '깊은 웅덩이', r'KEDUNG')]),
     ('jawa_o', '자와어', [stem('Suko-', '기쁨', r'SUKO'), stem('Wono-', '숲', r'WONO'), stem('Mojo-', '마자나무 열매', r'MOJO'),
                         stem('Purwo-', '처음', r'PURWO'), ('-rejo · -harjo', '번영', r'(REJO|HARJO)\b')]),
-    ('kali', '자와어', [stem('Kali-', '강', r'KALI[A-Z]')]),
+    ('kali', '자와어', [stem('Kali-', '강', r'KALI(?=[A-Z])')]),
     ('madura', '마두라어', [word('Laok', '남'), word('Daja', '북')]),
     ('bali', '발리어', [word('Kelod', '바다 쪽'), word('Kaja', '산 쪽'), word('Kangin', '동'), word('Kauh', '서')]),
     ('sasak', '사삭어', [word('Dasan', '마을'), word('Lendang', '들판')]),
     ('golo', '망가라이어', [stem('Golo', '언덕', r'GOLO'), stem('Compang', '마을 돌제단', r'COMPANG'), stem('Wae', '물', r'WAE')]),
     ('wolo', '리오·엔데어', [stem('Wolo', '언덕', r'WOLO')]),
     ('wai', '숨바·플로레스 동부어', [stem('Wai', '물', r'WAI')]),
-    ('oe', '다완어 (티모르)', [stem('Oe-', '물', r'OE[A-Z]')]),
+    ('oe', '다완어 (티모르)', [stem('Oe-', '물', r'OE(?=[A-Z])')]),
     ('fatu', '다완어 (티모르)', [stem('Fatu-', '돌', r'FATU')]),
     ('nanga', '다약·이반어', [stem('Nanga', '강 합류점', r'NANGA')]),
     ('tumbang', '응아주 다약어', [word('Tumbang', '강 합류점')]),
@@ -73,7 +76,7 @@ PATTERNS = [  # id, language, words
     ('gor_du', '고론탈로 지명', [('Dula- · Dulo- · Dutu-', '첫소리', r'^DU(LA|LO|TU)')]),
     ('gor_mol', '고론탈로·북술라웨시 지명', [('Mol-', '첫소리', r'^MOL')]),
     ('sultra_lalo', '남동술라웨시 지명', [stem('Lalo-', '첫소리', r'LALO')]),
-    ('sultra_lamo', '남동술라웨시 지명', [stem('Lamo-', '첫소리 · 붙여 쓴 것만', r'LAMO[A-Z]')]),
+    ('sultra_lamo', '남동술라웨시 지명', [stem('Lamo-', '첫소리 · 붙여 쓴 것만', r'LAMO(?=[A-Z])')]),
     ('sultra', '톨라키·무나어', [stem('Puu-', '밑동·근원', r'PUU'), stem('Wawo-', '위쪽', r'WAWO')]),
 ]
 # everyday words; most are spread everywhere and get dropped by the score, which is the point
@@ -164,6 +167,21 @@ def best_group(weights):
     return best[min(z for z in best if best[z][0] >= peak - .08)]
 
 
+def best_islands(weights):
+    """Whole islands as a fallback for words spread over a language area: one island, or the
+    Malay pair Sumatra + Kalimantan (other pairs share no language). The first reaching STRONG."""
+    total = sum(weights.values())
+    by_island = Counter()
+    for r, w in weights.items():
+        by_island[ISLAND_OF[r]] += w
+    options = [(by_island[i] / total, (i,)) for i in ISLANDS]
+    best = max(options)
+    if best[0] >= STRONG:
+        return best
+    malay = (by_island['sumatra'] + by_island['kalimantan']) / total
+    return (malay, ('sumatra', 'kalimantan')) if malay >= STRONG else None
+
+
 def build(places, out_path, table_path):
     # every village and district name in a covered district, weighted so that each district
     # counts as much as the game locations in it
@@ -186,13 +204,20 @@ def build(places, out_path, table_path):
         if not n:
             continue
         share, group = best_group(weights)
+        islands = None
+        if share < STRONG:   # not narrow enough for a region hint: try whole islands
+            wide = best_islands(weights)
+            if wide:
+                share, islands = wide
+                group = tuple(r for r in REGIONS if ISLAND_OF[r] in islands and any(row[1] == r for row in rows))
         tier = 'strong' if share >= STRONG else 'weak' if share >= KEEP else 'dropped'
         total = sum(weights.values())
-        table.append((pid, tier, round(share * 100), '+'.join(group), n,
+        table.append((pid, tier, round(share * 100), '+'.join(islands or group), n,
                       ', '.join(f'{g} {v / total * 100:.0f}%' for g, v in weights.most_common(5))))
         if tier != 'dropped':
             patterns.append(dict(id=pid, lang=lang, words=[dict(text=t, ko=k, rx=r) for t, k, r in words],
-                                 regions=list(group), pct=round(share * 100), tier=tier, names=n))
+                                 regions=list(group), pct=round(share * 100), tier=tier, names=n,
+                                 **({'islands': list(islands)} if islands else {})))
 
     units = {}
     for uid, u in UNITS.items():

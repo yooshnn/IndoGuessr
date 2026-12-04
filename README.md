@@ -100,8 +100,10 @@ confirmed on Street View.
 
 Each pattern is scored on every village and district name in districts that have game locations,
 weighted so each district counts as much as the locations in it, and grouped with up to 3 adjacent
-regions (`tools/reference.py`). The smallest group holding at least 85% makes a strong hint (red badge);
-50–85% a weak one (grey badge); below 50% is dropped. `research/patterns.tsv` lists every pattern with
+regions (`tools/reference.py`). The smallest group holding at least 85% makes a strong hint (red badge).
+A word spread over a whole language area that no small group holds at 85% is counted by one whole
+island, or by the Malay pair Sumatra + Kalimantan (Sungai, Hulu, Teluk …), if that holds 85%.
+Otherwise 50–85% makes a weak hint (grey badge); below 50% is dropped. `research/patterns.tsv` lists every pattern with
 its top regions, dropped ones included. The result screen lists every hint a sign offers, most reliable
 first, and shows only the words that are on the sign. A hint is listed whenever its words are on the sign,
 also when this answer lies outside its regions: a 56% hint is wrong almost half the time.

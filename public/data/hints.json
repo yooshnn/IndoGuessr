@@ -209,13 +209,22 @@
     }
    ],
    "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
     "sumsel",
+    "babel",
     "bengkulu",
-    "sumbar"
+    "lampung"
    ],
-   "pct": 60,
-   "tier": "weak",
-   "names": 547
+   "pct": 97,
+   "tier": "strong",
+   "names": 547,
+   "islands": [
+    "sumatra"
+   ]
   },
   {
    "id": "renah",
@@ -251,13 +260,22 @@
     }
    ],
    "regions": [
+    "aceh",
     "sumut",
+    "sumbar",
     "riau",
-    "jambi"
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
    ],
-   "pct": 63,
-   "tier": "weak",
-   "names": 169
+   "pct": 87,
+   "tier": "strong",
+   "names": 169,
+   "islands": [
+    "sumatra"
+   ]
   },
   {
    "id": "way",
@@ -311,7 +329,7 @@
     {
      "text": "Ci-",
      "ko": "물",
-     "rx": "(?:^|[\\s-])(CI|TJI)[A-Z]"
+     "rx": "(?:^|[\\s-])(CI|TJI)(?=[A-Z])"
     }
    ],
    "regions": [
@@ -368,7 +386,7 @@
     {
      "text": "Ng-",
      "ko": "비음 첫소리 · Ngg·Ngk 제외",
-     "rx": "(?:^|[\\s-])NG(?![GK])[A-Z]"
+     "rx": "(?:^|[\\s-])NG(?![GK])(?=[A-Z])"
     },
     {
      "text": "Tl- · Ml-",
@@ -434,7 +452,7 @@
     {
      "text": "Kali-",
      "ko": "강",
-     "rx": "(?:^|[\\s-])KALI[A-Z]"
+     "rx": "(?:^|[\\s-])KALI(?=[A-Z])"
     }
    ],
    "regions": [
@@ -592,7 +610,7 @@
     {
      "text": "Oe-",
      "ko": "물",
-     "rx": "(?:^|[\\s-])OE[A-Z]"
+     "rx": "(?:^|[\\s-])OE(?=[A-Z])"
     }
    ],
    "regions": [
@@ -802,11 +820,19 @@
     }
    ],
    "regions": [
-    "gorontalo"
+    "sulut",
+    "gorontalo",
+    "sulteng",
+    "sulbar",
+    "sulsel",
+    "sultra"
    ],
-   "pct": 84,
-   "tier": "weak",
-   "names": 37
+   "pct": 93,
+   "tier": "strong",
+   "names": 37,
+   "islands": [
+    "sulawesi"
+   ]
   },
   {
    "id": "gor_du",
@@ -869,7 +895,7 @@
     {
      "text": "Lamo-",
      "ko": "첫소리 · 붙여 쓴 것만",
-     "rx": "(?:^|[\\s-])LAMO[A-Z]"
+     "rx": "(?:^|[\\s-])LAMO(?=[A-Z])"
     }
    ],
    "regions": [
@@ -895,11 +921,19 @@
     }
    ],
    "regions": [
+    "sulut",
+    "gorontalo",
+    "sulteng",
+    "sulbar",
+    "sulsel",
     "sultra"
    ],
-   "pct": 77,
-   "tier": "weak",
-   "names": 103
+   "pct": 87,
+   "tier": "strong",
+   "names": 103,
+   "islands": [
+    "sulawesi"
+   ]
   },
   {
    "id": "w_air",
@@ -912,13 +946,22 @@
     }
    ],
    "regions": [
-    "babel",
+    "aceh",
+    "sumut",
+    "sumbar",
     "riau",
-    "sumbar"
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
    ],
-   "pct": 56,
-   "tier": "weak",
-   "names": 239
+   "pct": 90,
+   "tier": "strong",
+   "names": 239,
+   "islands": [
+    "sumatra"
+   ]
   },
   {
    "id": "w_lebak",
@@ -933,11 +976,16 @@
    "regions": [
     "banten",
     "jabar",
-    "jateng"
+    "jateng",
+    "diy",
+    "jatim"
    ],
-   "pct": 67,
-   "tier": "weak",
-   "names": 50
+   "pct": 85,
+   "tier": "strong",
+   "names": 50,
+   "islands": [
+    "java"
+   ]
   },
   {
    "id": "w_padang",
@@ -950,13 +998,27 @@
     }
    ],
    "regions": [
+    "aceh",
+    "sumut",
     "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
     "bengkulu",
-    "sumut"
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
    ],
-   "pct": 58,
-   "tier": "weak",
-   "names": 307
+   "pct": 89,
+   "tier": "strong",
+   "names": 307,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
   },
   {
    "id": "w_tinggi",
@@ -969,13 +1031,22 @@
     }
    ],
    "regions": [
-    "sumbar",
+    "aceh",
     "sumut",
-    "jambi"
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
    ],
-   "pct": 58,
-   "tier": "weak",
-   "names": 91
+   "pct": 86,
+   "tier": "strong",
+   "names": 91,
+   "islands": [
+    "sumatra"
+   ]
   },
   {
    "id": "w_hulu",
@@ -988,13 +1059,27 @@
     }
    ],
    "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
     "kalbar",
     "kalteng",
-    "kalsel"
+    "kalsel",
+    "kaltim"
    ],
-   "pct": 57,
-   "tier": "weak",
-   "names": 144
+   "pct": 100,
+   "tier": "strong",
+   "names": 144,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
   },
   {
    "id": "w_hilir",
@@ -1007,13 +1092,93 @@
     }
    ],
    "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
     "kalbar",
     "kalteng",
-    "kalsel"
+    "kalsel",
+    "kaltim"
    ],
-   "pct": 56,
-   "tier": "weak",
-   "names": 171
+   "pct": 96,
+   "tier": "strong",
+   "names": 171,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_ulu",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Ulu",
+     "ko": "상류",
+     "rx": "(?:^|[\\s-])ULU\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 91,
+   "tier": "strong",
+   "names": 116,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_ilir",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Ilir",
+     "ko": "하류",
+     "rx": "(?:^|[\\s-])ILIR\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 96,
+   "tier": "strong",
+   "names": 122,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
   },
   {
    "id": "w_teluk",
@@ -1026,13 +1191,27 @@
     }
    ],
    "regions": [
-    "riau",
+    "aceh",
     "sumut",
-    "jambi"
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
    ],
-   "pct": 52,
-   "tier": "weak",
-   "names": 212
+   "pct": 95,
+   "tier": "strong",
+   "names": 212,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
   },
   {
    "id": "w_banyu",
@@ -1054,6 +1233,138 @@
    "names": 146
   },
   {
+   "id": "w_sungai",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Sungai",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])SUNGAI\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 697,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_muara",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Muara",
+     "ko": "강어귀",
+     "rx": "(?:^|[\\s-])MUARA\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 93,
+   "tier": "strong",
+   "names": 351,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_kuala",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Kuala",
+     "ko": "강어귀",
+     "rx": "(?:^|[\\s-])KUALA\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 96,
+   "tier": "strong",
+   "names": 89,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_simpang",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Simpang",
+     "ko": "갈림길",
+     "rx": "(?:^|[\\s-])SIMPANG\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 97,
+   "tier": "strong",
+   "names": 187,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
    "id": "w_bandar",
    "lang": "말레이어",
    "words": [
@@ -1064,12 +1375,121 @@
     }
    ],
    "regions": [
+    "aceh",
     "sumut",
-    "riau"
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
    ],
-   "pct": 53,
-   "tier": "weak",
-   "names": 128
+   "pct": 90,
+   "tier": "strong",
+   "names": 128,
+   "islands": [
+    "sumatra"
+   ]
+  },
+  {
+   "id": "w_pulau",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Pulau",
+     "ko": "섬",
+     "rx": "(?:^|[\\s-])PULAU\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 215,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_bukit",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Bukit",
+     "ko": "언덕",
+     "rx": "(?:^|[\\s-])BUKIT\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 85,
+   "tier": "strong",
+   "names": 207,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "w_danau",
+   "lang": "말레이어",
+   "words": [
+    {
+     "text": "Danau",
+     "ko": "호수",
+     "rx": "(?:^|[\\s-])DANAU\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 63,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
   },
   {
    "id": "w_watu",

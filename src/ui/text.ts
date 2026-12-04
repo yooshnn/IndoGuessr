@@ -80,9 +80,10 @@ export function chip(c: Clue, color = -1): TemplateResult {
   return html`<span class=${cls}>${body}</span>`;
 }
 
-/** Regions a meta points to, with how often it holds there. */
-export function regionTag(c: Clue, regionName: (r: string) => string, active: boolean): TemplateResult | null {
+/** Regions (or whole islands) a meta points to, with how often it holds there. */
+export function regionTag(c: Clue, name: (id: string, island: boolean) => string, active: boolean): TemplateResult | null {
   if (!c.regions) return null;
-  return html`<span class=${active ? 'rg on' : 'rg'}><span class="pct ${c.pct! < 85 ? 'lo' : ''}">${c.pct}%</span>${c.regions.map(regionName).join(' · ')}</span>`;
+  const where = c.islands ? c.islands.map(i => name(i, true)) : c.regions.map(r => name(r, false));
+  return html`<span class=${active ? 'rg on' : 'rg'}><span class="pct ${c.pct! < 85 ? 'lo' : ''}">${c.pct}%</span>${where.join(' · ')}</span>`;
 }
 

@@ -22,6 +22,8 @@ export interface Clue {
   /** metas: the regions it points to and how often it holds there */
   regions?: RegionId[];
   pct?: number;
+  /** metas counted by whole islands: shown by island names */
+  islands?: string[];
   /** metas: where on the sign it is */
   marks?: Mark[];
   /** true when text is a list of pattern words (read word by word) */
@@ -234,7 +236,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
     }
     if (!used.size) continue;
     const ws = p.words.filter((_, i) => used.has(i));
-    metas.push({ kind: 'meta', text: ws.map(w => w.text).join(' · '), ko: ws.map(w => w.ko).join(' · '), regions: p.regions, pct: p.pct, marks, words: true });
+    metas.push({ kind: 'meta', text: ws.map(w => w.text).join(' · '), ko: ws.map(w => w.ko).join(' · '), regions: p.regions, pct: p.pct, islands: p.islands, marks, words: true });
   }
   metas.sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0));
   return [...facts, ...metas, ...glosses];

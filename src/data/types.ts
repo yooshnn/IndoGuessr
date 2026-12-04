@@ -61,6 +61,8 @@ export interface Pattern {
   /** the smallest group of adjacent regions holding pct% of names with this pattern */
   regions: RegionId[];
   pct: number;
+  /** set when the hint is counted by whole islands (Sungai: Sumatra and Kalimantan) */
+  islands?: IslandId[];
   tier: 'strong' | 'weak';
   /** how many covered names carry it */
   names: number;
