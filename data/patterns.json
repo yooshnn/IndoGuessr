@@ -908,6 +908,32 @@
   "tier": "EXPL"
  },
  {
+  "id": "gor_sound",
+  "pat": "Hu… -o · -huwa · -hulawa",
+  "rx": "(?:^(?=.*HU)(?=.*O\\b)(?!.*[B-DF-HJ-NP-TV-Z]\\b))|(?:H[UO][WL]A)",
+  "ko": "b→h 바뀐 Hu + 끝소리 o, 자음으로 끝나는 단어 없음 · b→h 바뀐 Hu",
+  "lang": "고론탈로어 소리",
+  "words": [
+   [
+    "Hu… -o",
+    "b→h 바뀐 Hu + 끝소리 o, 자음으로 끝나는 단어 없음",
+    "^(?=.*HU)(?=.*O\\b)(?!.*[B-DF-HJ-NP-TV-Z]\\b)"
+   ],
+   [
+    "-huwa · -hulawa",
+    "b→h 바뀐 Hu",
+    "H[UO][WL]A"
+   ]
+  ],
+  "regions": [
+   "gorontalo"
+  ],
+  "pct": 73,
+  "n": 60,
+  "kec": 47,
+  "tier": "TIP"
+ },
+ {
   "id": "sultra",
   "pat": "Puu- · Wawo-",
   "rx": "(?:(?:^|[\\s-])PUU)|(?:(?:^|[\\s-])WAWO)",

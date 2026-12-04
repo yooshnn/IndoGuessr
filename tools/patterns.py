@@ -65,6 +65,9 @@ P = [  # id, language, words
  ('bugis','부기스어',[('Patt- · Matt- · Pall- · Lapp-','접두사 뒤 겹자음',r'^(PATT|MATT|PALL|LAPP)')]),
  ('dbl','부기스·마카사르어',[('cc · bb · pp','겹자음 (말레이어엔 없음)',r'(CC|BB|PP)')]),
  ('toraja','토라자어',[pre('Lembang','마을',r'LEMBANG'),pre('Rante','평지·의례장',r'RANTE')]),
+ # Gorontalo: no word ends in a consonant, final consonants gained -o, and b before u became h (Noorduyn; Usup)
+ ('gor_sound','고론탈로어 소리',[('Hu… -o','b→h 바뀐 Hu + 끝소리 o, 자음으로 끝나는 단어 없음',r'^(?=.*HU)(?=.*O\b)(?!.*[B-DF-HJ-NP-TV-Z]\b)'),
+   ('-huwa · -hulawa','b→h 바뀐 Hu',r'H[UO][WL]A')]),
  ('sultra','톨라키·무나어',[pre('Puu-','밑동·근원',r'PUU'),pre('Wawo-','위쪽',r'WAWO')]),
 ]
 G = [('Air','물·개울','말레이어'),('Lebak','저지대','순다·자와어'),('Padang','들판','말레이어'),('Tinggi','높은','말레이어'),
