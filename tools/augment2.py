@@ -35,7 +35,7 @@ for loc in D['locs']:
     if str(reg) not in kab_pat:
         ok, bad = classify(kab, region)
         if ok and not bad: kab_pat[str(reg)] = ok[0]
-D['pats'] = [dict(id=p['id'], pat=p['pat'], ko=p['ko'], regions=p['regions'], pct=p['pct'], tier=p['tier'], rx=p['rx'], n=p['n']) for p in pats]
+D['pats'] = [dict(id=p['id'], pat=p['pat'], ko=p['ko'], lang=p['lang'], words=p['words'], regions=p['regions'], pct=p['pct'], tier=p['tier'], rx=p['rx'], n=p['n']) for p in pats]
 D['kabRule'] = kab_pat
 D.pop('rules', None)
 json.dump(D, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -582,9 +582,12 @@ function cluesOf(q){
   // survey-based patterns: high-confidence ones explain the answer, the rest go to the tip
   PRX=PRX||D.pats.map(r=>new RegExp(r.rx));
   const names=[s.kab&&q.kab,s.kec,s.desa,...(q.txt.includes('Dapil')?q.nb:[])].filter(Boolean),seen=new Set(c.map(x=>x.pid));
-  for(const nm of names){const N=nm.toUpperCase();
-    D.pats.forEach((r,i)=>{if(seen.has(r.id)||!r.regions.includes(q.region)||!PRX[i].test(N))return;
-      seen.add(r.id);c.push({pid:r.id,k:r.pat,ko:r.ko,regs:r.regions,pct:r.pct,hint:r.ko})})}
+  // a pattern counts once; the row lists only the words this sign actually shows, each with its meaning
+  const NS=names.map(n=>n.toUpperCase());
+  D.pats.forEach((r,i)=>{if(seen.has(r.id)||!r.regions.includes(q.region)||!NS.some(N=>PRX[i].test(N)))return;
+    seen.add(r.id);
+    const ws=r.words.filter(w=>{const x=new RegExp(w[2]);return NS.some(N=>x.test(N))}),use=ws.length?ws:r.words;
+    c.push({pid:r.id,k:use.map(w=>w[0]).join(' · '),ko:`${use.map(w=>w[1]).join(' · ')} (${r.lang})`,regs:r.regions,pct:r.pct,hint:r.lang})});
   // sure facts (regency, province) stay on top; metas follow by how often they hold
   const top=c.filter(x=>x.pct==null),metas=c.filter(x=>x.pct!=null).sort((a,b)=>b.pct-a.pct);
   return [...top,...metas];

@@ -27,55 +27,58 @@ def connected(s):
             if y in s and y not in seen: seen.add(y); st.append(y)
     return len(seen) == len(s)
 W = r'(?:^|[\s-])'
-P = [  # id, pattern shown, regex, Korean meaning
- ('batak','Aek · Dolok · Huta · Lumban',W+r'(AEK|DOLOK|HUTA|LUMBAN)\b','바탁어 물·산·마을·마을'),
- ('batak2','Julu · Jae · Nauli · Janji',W+r'(JULU|JAE|NAULI|JANJI|TONGA|PAGARAN|PARDOMUAN)\b','바탁어 위·아래·좋은 등'),
- ('karo','Lau · Bah',W+r'(LAU|BAH)\b','카로·시말룽운어 물'),
- ('nias','Hili-',r'^HILI','니아스어 언덕(마을)'),
- ('aceh','Alue · Blang · Lhok · Krueng · Cot',W+r'(ALUE|BLANG|BUKET|SEUNEUBOK|LHOK|KRUENG|COT|MEUNASAH)\b','아체어 개울·들·만·강·언덕'),
- ('minang','Koto · Gadang · Jorong',W+r'(KOTO|GADANG|JORONG|KAMPUANG)\b','미낭어 마을·큰'),
- ('talang','Talang · Lubuk · Dusun',W+r'(TALANG|LUBUK|DUSUN)\b','남부 수마트라 말레이어 마을·웅덩이'),
- ('pematang','Pematang · Tebing',W+r'(PEMATANG|TEBING)\b','논둑·벼랑'),
- ('malayriver','Sungai · Muara · Kuala · Teluk',r'^(SUNGAI|MUARA|KUALA|TELUK)\b','강·강어귀·만 (말레이어)'),
- ('way','Way',W+r'WAY\b','람풍어 강'),
- ('lampung','Negara · Ratu · Gedung',W+r'(NEGARA|RATU|GEDUNG)\b','람풍 지명 단어'),
- ('ci','Ci-',r'^(CI|TJI)[A-Z]','순다어 물'),
- ('sunda','Bojong · Ranca · Curug · Leuwi · Sirna-',W+r'(BOJONG|RANCA|CURUG|LEUWI|SIRNA)','순다어 곶·늪·폭포·웅덩이'),
- ('jawa_ng','Ng- · Tl- · Ml- · Kedung-',r'^(NG[A-Z]|TL|ML|KEDUNG)','자와어 첫소리'),
- ('jawa_o','Suko- · Wono- · Mojo- · -rejo · -harjo',r'^(SUKO|WONO|MOJO|PURWO)|(REJO|HARJO)$','자와어 o 표기'),
- ('kali','Kali-',r'^KALI[A-Z]','자와어 강 (붙여 씀)'),
- ('madura','Laok · Daja',W+r'(LAOK|DAJA)\b','마두라어 남·북'),
- ('bali','Kelod · Kaja · Kangin · Kauh',W+r'(KELOD|KAJA|KANGIN|KAUH)\b','발리어 남·북·동·서'),
- ('sasak','Dasan · Lendang · Gubuk',W+r'(DASAN|LENDANG|GUBUK)\b','사삭어 마을·들'),
- ('bima','Doro · Rasa',W+r'(DORO|RASA)\b','비마어 산·마을'),
- ('golo','Golo · Compang · Wae',W+r'(GOLO|COMPANG|WAE)','망가라이어 언덕·마을·물'),
- ('wolo','Wolo-',W+r'WOLO','엔데어 언덕'),
- ('wai','Wai-',r'^WAI','숨바·플로레스 동부어 물'),
- ('oe','Oe-',W+r'OE[A-Z]','티모르어 물'),
- ('fatu','Fatu- · Fat-',W+r'FAT','티모르어 돌'),
- ('nanga','Nanga',W+r'NANGA','강 합류점'),
- ('tumbang','Tumbang',W+r'TUMBANG\b','다약어 강 합류점'),
- ('long','Long',r'^LONG\b','다약어 강'),
- ('riam','Riam',W+r'RIAM\b','급류'),
- ('handil','Handil · Anjir',W+r'(HANDIL|ANJIR)\b','반자르어 수로'),
- ('bonto','Bonto',W+r'BONTO','마카사르어 언덕'),
- ('bugis','Patt- · Matt- · Pall-',r'^(PATT|MATT|PALL|LAPP)','부기스어 접두'),
- ('dbl','cc · bb · pp',r'(CC|BB|PP)','부기스·마카사르어 겹자음'),
- ('toraja','Lembang · Rante',W+r'(LEMBANG|RANTE)','토라자어 마을·평지'),
- ('sultra','Puu- · Lalo- · Lamo- · Wawo-',W+r'(PUU|LALO|LAMO|WAWO)','톨라키·무나어 지명'),
- ('sulteng','Ogo- · Bulu-',r'^(OGO|BULU)','카일리어 지명'),
- ('gor','Mol- · Bulango',r'^(MOL|BULANGO|HULUDU)','고론탈로어 지명'),
- ('minahasa','Tomb- · Kinali',r'^(TOMB|KINALI|TUMALUNTUNG)','미나하사어 지명'),
- ('malut','Gam- · Soa',r'^(GAM[A-Z]|SOA\b)','북말루쿠어 마을'),
+# Every pattern is a word (or a sound feature) with a stated meaning in a regional language.
+# Each word: (shown, Korean meaning, regex). Default regex: the word standing alone.
+W = r'(?:^|[\s-])'
+def w(shown, ko, rx=None): return (shown, ko, rx or W + shown.upper() + r'\b')
+def pre(shown, ko, stem): return (shown, ko, W + stem)          # glued in front: Ci-, Hili-
+P = [  # id, language, words
+ ('batak','바탁어',[w('Aek','물'),w('Dolok','산'),w('Huta','마을'),w('Lumban','마을')]),
+ ('batak2','바탁어',[w('Julu','위쪽 (상류)'),w('Jae','아래쪽 (하류)'),w('Nauli','아름다운'),w('Tonga','가운데'),w('Pardomuan','만나는 곳')]),
+ ('karo','카로·시말룽운어',[w('Lau','물 (카로어)'),w('Bah','물 (시말룽운어)')]),
+ ('nias','니아스어',[('Hili-','언덕',r'^HILI')]),
+ ('aceh','아체어',[w('Alue','개울'),w('Blang','들판'),w('Buket','언덕'),w('Seuneubok','개간지'),w('Lhok','만·깊은 곳'),w('Krueng','강'),w('Cot','언덕'),w('Meunasah','마을 기도소')]),
+ ('minang','미낭어',[w('Koto','마을'),w('Gadang','큰'),w('Jorong','마을 (하위 단위)'),w('Kampuang','마을')]),
+ ('talang','남부 수마트라 말레이어',[w('Talang','개간 마을'),w('Lubuk','깊은 웅덩이'),w('Dusun','마을')]),
+ ('pematang','말레이어',[w('Pematang','둔덕·논둑'),w('Tebing','벼랑')]),
+ ('way','람풍어',[w('Way','강')]),
+ ('lampung','람풍 지명에 흔한 말',[w('Negara','나라'),w('Ratu','왕'),w('Gedung','건물·궁')]),
+ ('ci','순다어',[pre('Ci-','물 (cai)',r'(CI|TJI)[A-Z]')]),
+ ('sunda','순다어',[w('Bojong','곶·돌출지'),w('Ranca','늪'),w('Curug','폭포'),w('Leuwi','깊은 웅덩이'),pre('Sirna-','사라진',r'SIRNA')]),
+ ('jawa_ng','자와어',[pre('Ng-','비음 첫소리 (말레이어 지명엔 드묾)',r'NG[A-Z]'),pre('Tl- · Ml-','자음 연속 첫소리',r'(TL|ML)'),pre('Kedung','깊은 웅덩이',r'KEDUNG')]),
+ ('jawa_o','자와어',[pre('Suko-','기쁨',r'SUKO'),pre('Wono-','숲',r'WONO'),pre('Mojo-','마자 열매',r'MOJO'),pre('Purwo-','처음',r'PURWO'),('-rejo · -harjo','번영',r'(REJO|HARJO)\b')]),
+ ('kali','자와어',[pre('Kali-','강 (붙여 씀)',r'KALI[A-Z]')]),
+ ('madura','마두라어',[w('Laok','남'),w('Daja','북')]),
+ ('bali','발리어',[w('Kelod','바다 쪽 (남)'),w('Kaja','산 쪽 (북)'),w('Kangin','동'),w('Kauh','서')]),
+ ('sasak','사삭어',[w('Dasan','마을'),w('Lendang','들판'),w('Gubuk','작은 마을')]),
+ ('golo','망가라이어',[pre('Golo','언덕',r'GOLO'),pre('Compang','마을 돌제단',r'COMPANG'),pre('Wae','물',r'WAE')]),
+ ('wolo','리오·엔데어',[pre('Wolo','언덕',r'WOLO')]),
+ ('wai','숨바·플로레스 동부어',[pre('Wai','물',r'WAI')]),
+ ('oe','다완어 (티모르)',[pre('Oe-','물',r'OE[A-Z]')]),
+ ('fatu','다완어 (티모르)',[pre('Fatu-','돌',r'FAT')]),
+ ('nanga','다약·이반어',[pre('Nanga','강 합류점',r'NANGA')]),
+ ('tumbang','응아주 다약어',[w('Tumbang','강 합류점')]),
+ ('long','켄야·카얀어',[('Long','강',r'^LONG\b')]),
+ ('riam','다약어',[w('Riam','급류')]),
+ ('handil','반자르어',[w('Handil','수로'),w('Anjir','운하')]),
+ ('bonto','마카사르어',[pre('Bonto','언덕',r'BONTO')]),
+ ('bugis','부기스어',[('Patt- · Matt- · Pall- · Lapp-','접두사 뒤 겹자음',r'^(PATT|MATT|PALL|LAPP)')]),
+ ('dbl','부기스·마카사르어',[('cc · bb · pp','겹자음 (말레이어엔 없음)',r'(CC|BB|PP)')]),
+ ('toraja','토라자어',[pre('Lembang','마을',r'LEMBANG'),pre('Rante','평지·의례장',r'RANTE')]),
+ ('sultra','톨라키·무나어',[pre('Puu-','밑동·근원',r'PUU'),pre('Wawo-','위쪽',r'WAWO')]),
 ]
-G = [('Air','물'),('Lebak','저지대'),('Batu','돌'),('Baru','새'),('Bukit','언덕'),('Tanah','땅'),('Padang','들판'),('Gunung','산'),
-     ('Lama','옛'),('Raya','큰'),('Tinggi','높은'),('Mas','금'),('Danau','호수'),('Rawa','늪'),('Pulau','섬'),('Hulu','상류'),('Hilir','하류'),
-     ('Ulu','상류'),('Ilir','하류'),('Sungai','강'),('Muara','강어귀'),('Kuala','강어귀'),('Teluk','만'),('Simpang','갈림길'),
-     ('Labuhan','항구'),('Bandar','항구·시장'),('Pasir','모래'),('Banyu','물(자와어)'),('Watu','돌(자와·동부어)'),('Ujung','끝'),('Kampung','마을'),
-     ('Makmur','번영'),('Jaya','영광'),('Sari','정수'),('Mulya','고귀'),('Karang','산호·바위'),('Sumber','샘'),('Sido','되다(자와어)'),('Suka','좋아하다(순다어)')]
-P += [('w_' + w.lower(), w, r'(?:^|[\s-])' + w.upper(), m) for w, m in G]
+G = [('Air','물·개울','말레이어'),('Lebak','저지대','순다·자와어'),('Padang','들판','말레이어'),('Tinggi','높은','말레이어'),
+     ('Hulu','상류','말레이어'),('Hilir','하류','말레이어'),('Ulu','상류','말레이어'),('Ilir','하류','말레이어'),('Teluk','만','말레이어'),
+     ('Banyu','물','자와어'),('Sungai','강','말레이어'),('Muara','강어귀','말레이어'),('Kuala','강어귀','말레이어'),('Simpang','갈림길','말레이어'),
+     ('Bandar','항구','말레이어'),('Pulau','섬','말레이어'),('Bukit','언덕','말레이어'),('Danau','호수','말레이어'),('Rawa','늪','말레이어'),
+     ('Labuhan','항구','말레이어'),('Pasir','모래','말레이어'),('Watu','돌','자와·동부어'),('Ujung','끝','말레이어'),('Karang','산호·바위','말레이어'),
+     ('Sumber','샘','자와어'),('Suka','좋아하는','순다어')]
+GLUE = {'Lebak','Banyu','Sumber','Suka','Karang'}  # Javanese/Sundanese words often written joined: Lebakwangi
+P += [('w_' + x.lower(), lang, [pre(x, m, x.upper()) if x in GLUE else w(x, m)]) for x, m, lang in G]
 out = []
-for pid, pat, rx, ko in P:
+for pid, lang, words in P:
+    rx = '|'.join('(?:%s)' % x[2] for x in words); pat = ' · '.join(x[0] for x in words)
+    ko = ' · '.join(x[1] for x in words)
     R = re.compile(rx)
     c = Counter(); ks = set(); n = 0
     for name, g, w, k in rows:
@@ -94,6 +97,6 @@ for pid, pat, rx, ko in P:
         z = min(k for k in bests if bests[k][0] >= mx - .08)
     cov, s = bests[z]
     tier = 'EXPL' if cov >= .85 else 'TIP' if cov >= .5 else 'DROP'
-    out.append(dict(id=pid, pat=pat, rx=rx, ko=ko, regions=list(s), pct=round(cov * 100), n=n, kec=len(ks), tier=tier))
+    out.append(dict(id=pid, pat=pat, rx=rx, ko=ko, lang=lang, words=[[x[0], x[1], x[2]] for x in words], regions=list(s), pct=round(cov * 100), n=n, kec=len(ks), tier=tier))
     print(f"{tier:4s} {pid:10s} {cov*100:4.0f}%  {'+'.join(s):30s} n={n:4d} kec={len(ks):4d}  top: " + ', '.join(f'{g} {v/tot*100:.0f}%' for g, v in c.most_common(4)))
 json.dump(out, open('/home/claude/build/patterns.json', 'w'), ensure_ascii=False, indent=1)
