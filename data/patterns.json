@@ -1,0 +1,1111 @@
+[
+ {
+  "id": "batak",
+  "pat": "Aek · Dolok · Huta · Lumban",
+  "rx": "(?:^|[\\s-])(AEK|DOLOK|HUTA|LUMBAN)\\b",
+  "ko": "바탁어 물·산·마을·마을",
+  "regions": [
+   "sumut"
+  ],
+  "pct": 99,
+  "n": 436,
+  "kec": 132,
+  "tier": "EXPL"
+ },
+ {
+  "id": "batak2",
+  "pat": "Julu · Jae · Nauli · Janji",
+  "rx": "(?:^|[\\s-])(JULU|JAE|NAULI|JANJI|TONGA|PAGARAN|PARDOMUAN)\\b",
+  "ko": "바탁어 위·아래·좋은 등",
+  "regions": [
+   "sumut"
+  ],
+  "pct": 99,
+  "n": 318,
+  "kec": 98,
+  "tier": "EXPL"
+ },
+ {
+  "id": "karo",
+  "pat": "Lau · Bah",
+  "rx": "(?:^|[\\s-])(LAU|BAH)\\b",
+  "ko": "카로·시말룽운어 물",
+  "regions": [
+   "sumut"
+  ],
+  "pct": 95,
+  "n": 55,
+  "kec": 29,
+  "tier": "EXPL"
+ },
+ {
+  "id": "nias",
+  "pat": "Hili-",
+  "rx": "^HILI",
+  "ko": "니아스어 언덕(마을)",
+  "regions": [
+   "sumut"
+  ],
+  "pct": 77,
+  "n": 134,
+  "kec": 46,
+  "tier": "TIP"
+ },
+ {
+  "id": "aceh",
+  "pat": "Alue · Blang · Lhok · Krueng · Cot",
+  "rx": "(?:^|[\\s-])(ALUE|BLANG|BUKET|SEUNEUBOK|LHOK|KRUENG|COT|MEUNASAH)\\b",
+  "ko": "아체어 개울·들·만·강·언덕",
+  "regions": [
+   "aceh"
+  ],
+  "pct": 100,
+  "n": 247,
+  "kec": 27,
+  "tier": "EXPL"
+ },
+ {
+  "id": "minang",
+  "pat": "Koto · Gadang · Jorong",
+  "rx": "(?:^|[\\s-])(KOTO|GADANG|JORONG|KAMPUANG)\\b",
+  "ko": "미낭어 마을·큰",
+  "regions": [
+   "sumbar",
+   "riau"
+  ],
+  "pct": 88,
+  "n": 238,
+  "kec": 124,
+  "tier": "EXPL"
+ },
+ {
+  "id": "talang",
+  "pat": "Talang · Lubuk · Dusun",
+  "rx": "(?:^|[\\s-])(TALANG|LUBUK|DUSUN)\\b",
+  "ko": "남부 수마트라 말레이어 마을·웅덩이",
+  "regions": [
+   "sumsel",
+   "bengkulu",
+   "sumbar"
+  ],
+  "pct": 66,
+  "n": 546,
+  "kec": 309,
+  "tier": "TIP"
+ },
+ {
+  "id": "pematang",
+  "pat": "Pematang · Tebing",
+  "rx": "(?:^|[\\s-])(PEMATANG|TEBING)\\b",
+  "ko": "논둑·벼랑",
+  "regions": [
+   "sumut",
+   "riau",
+   "jambi"
+  ],
+  "pct": 63,
+  "n": 169,
+  "kec": 130,
+  "tier": "TIP"
+ },
+ {
+  "id": "malayriver",
+  "pat": "Sungai · Muara · Kuala · Teluk",
+  "rx": "^(SUNGAI|MUARA|KUALA|TELUK)\\b",
+  "ko": "강·강어귀·만 (말레이어)",
+  "regions": [
+   "riau",
+   "jambi",
+   "sumsel"
+  ],
+  "pct": 40,
+  "n": 1223,
+  "kec": 597,
+  "tier": "DROP"
+ },
+ {
+  "id": "way",
+  "pat": "Way",
+  "rx": "(?:^|[\\s-])WAY\\b",
+  "ko": "람풍어 강",
+  "regions": [
+   "lampung"
+  ],
+  "pct": 97,
+  "n": 82,
+  "kec": 57,
+  "tier": "EXPL"
+ },
+ {
+  "id": "lampung",
+  "pat": "Negara · Ratu · Gedung",
+  "rx": "(?:^|[\\s-])(NEGARA|RATU|GEDUNG)\\b",
+  "ko": "람풍 지명 단어",
+  "regions": [
+   "lampung",
+   "bengkulu",
+   "sumsel"
+  ],
+  "pct": 91,
+  "n": 170,
+  "kec": 86,
+  "tier": "EXPL"
+ },
+ {
+  "id": "ci",
+  "pat": "Ci-",
+  "rx": "^(CI|TJI)[A-Z]",
+  "ko": "순다어 물",
+  "regions": [
+   "jabar",
+   "banten"
+  ],
+  "pct": 85,
+  "n": 1214,
+  "kec": 500,
+  "tier": "EXPL"
+ },
+ {
+  "id": "sunda",
+  "pat": "Bojong · Ranca · Curug · Leuwi · Sirna-",
+  "rx": "(?:^|[\\s-])(BOJONG|RANCA|CURUG|LEUWI|SIRNA)",
+  "ko": "순다어 곶·늪·폭포·웅덩이",
+  "regions": [
+   "jabar",
+   "banten"
+  ],
+  "pct": 90,
+  "n": 249,
+  "kec": 173,
+  "tier": "EXPL"
+ },
+ {
+  "id": "jawa_ng",
+  "pat": "Ng- · Tl- · Ml- · Kedung-",
+  "rx": "^(NG[A-Z]|TL|ML|KEDUNG)",
+  "ko": "자와어 첫소리",
+  "regions": [
+   "jatim",
+   "jateng"
+  ],
+  "pct": 77,
+  "n": 850,
+  "kec": 519,
+  "tier": "TIP"
+ },
+ {
+  "id": "jawa_o",
+  "pat": "Suko- · Wono- · Mojo- · -rejo · -harjo",
+  "rx": "^(SUKO|WONO|MOJO|PURWO)|(REJO|HARJO)$",
+  "ko": "자와어 o 표기",
+  "regions": [
+   "jatim",
+   "jateng"
+  ],
+  "pct": 68,
+  "n": 2039,
+  "kec": 877,
+  "tier": "TIP"
+ },
+ {
+  "id": "kali",
+  "pat": "Kali-",
+  "rx": "^KALI[A-Z]",
+  "ko": "자와어 강 (붙여 씀)",
+  "regions": [
+   "jateng",
+   "jatim",
+   "jabar"
+  ],
+  "pct": 71,
+  "n": 410,
+  "kec": 280,
+  "tier": "TIP"
+ },
+ {
+  "id": "madura",
+  "pat": "Laok · Daja",
+  "rx": "(?:^|[\\s-])(LAOK|DAJA)\\b",
+  "ko": "마두라어 남·북",
+  "regions": [
+   "jatim"
+  ],
+  "pct": 100,
+  "n": 31,
+  "kec": 23,
+  "tier": "EXPL"
+ },
+ {
+  "id": "bali",
+  "pat": "Kelod · Kaja · Kangin · Kauh",
+  "rx": "(?:^|[\\s-])(KELOD|KAJA|KANGIN|KAUH)\\b",
+  "ko": "발리어 남·북·동·서",
+  "regions": [
+   "bali"
+  ],
+  "pct": 100,
+  "n": 41,
+  "kec": 18,
+  "tier": "EXPL"
+ },
+ {
+  "id": "sasak",
+  "pat": "Dasan · Lendang · Gubuk",
+  "rx": "(?:^|[\\s-])(DASAN|LENDANG|GUBUK)\\b",
+  "ko": "사삭어 마을·들",
+  "regions": [
+   "lombok",
+   "sumbawa"
+  ],
+  "pct": 98,
+  "n": 17,
+  "kec": 13,
+  "tier": "EXPL"
+ },
+ {
+  "id": "bima",
+  "pat": "Doro · Rasa",
+  "rx": "(?:^|[\\s-])(DORO|RASA)\\b",
+  "ko": "비마어 산·마을",
+  "regions": [
+   "sumbawa"
+  ],
+  "pct": 51,
+  "n": 8,
+  "kec": 7,
+  "tier": "DROP"
+ },
+ {
+  "id": "golo",
+  "pat": "Golo · Compang · Wae",
+  "rx": "(?:^|[\\s-])(GOLO|COMPANG|WAE)",
+  "ko": "망가라이어 언덕·마을·물",
+  "regions": [
+   "flores"
+  ],
+  "pct": 87,
+  "n": 141,
+  "kec": 46,
+  "tier": "EXPL"
+ },
+ {
+  "id": "wolo",
+  "pat": "Wolo-",
+  "rx": "(?:^|[\\s-])WOLO",
+  "ko": "엔데어 언덕",
+  "regions": [
+   "flores"
+  ],
+  "pct": 71,
+  "n": 27,
+  "kec": 12,
+  "tier": "TIP"
+ },
+ {
+  "id": "wai",
+  "pat": "Wai-",
+  "rx": "^WAI",
+  "ko": "숨바·플로레스 동부어 물",
+  "regions": [
+   "sumba",
+   "flores"
+  ],
+  "pct": 65,
+  "n": 33,
+  "kec": 21,
+  "tier": "TIP"
+ },
+ {
+  "id": "oe",
+  "pat": "Oe-",
+  "rx": "(?:^|[\\s-])OE[A-Z]",
+  "ko": "티모르어 물",
+  "regions": [
+   "timor"
+  ],
+  "pct": 99,
+  "n": 90,
+  "kec": 48,
+  "tier": "EXPL"
+ },
+ {
+  "id": "fatu",
+  "pat": "Fatu- · Fat-",
+  "rx": "(?:^|[\\s-])FAT",
+  "ko": "티모르어 돌",
+  "regions": [
+   "timor"
+  ],
+  "pct": 99,
+  "n": 44,
+  "kec": 36,
+  "tier": "EXPL"
+ },
+ {
+  "id": "nanga",
+  "pat": "Nanga",
+  "rx": "(?:^|[\\s-])NANGA",
+  "ko": "강 합류점",
+  "regions": [
+   "kalbar"
+  ],
+  "pct": 66,
+  "n": 120,
+  "kec": 47,
+  "tier": "TIP"
+ },
+ {
+  "id": "tumbang",
+  "pat": "Tumbang",
+  "rx": "(?:^|[\\s-])TUMBANG\\b",
+  "ko": "다약어 강 합류점",
+  "regions": [
+   "kalteng"
+  ],
+  "pct": 90,
+  "n": 54,
+  "kec": 23,
+  "tier": "EXPL"
+ },
+ {
+  "id": "long",
+  "pat": "Long",
+  "rx": "^LONG\\b",
+  "ko": "다약어 강",
+  "regions": [
+   "kaltim"
+  ],
+  "pct": 94,
+  "n": 27,
+  "kec": 13,
+  "tier": "EXPL"
+ },
+ {
+  "id": "riam",
+  "pat": "Riam",
+  "rx": "(?:^|[\\s-])RIAM\\b",
+  "ko": "급류",
+  "regions": [
+   "kalbar",
+   "kalteng",
+   "kalsel"
+  ],
+  "pct": 93,
+  "n": 21,
+  "kec": 18,
+  "tier": "EXPL"
+ },
+ {
+  "id": "handil",
+  "pat": "Handil · Anjir",
+  "rx": "(?:^|[\\s-])(HANDIL|ANJIR)\\b",
+  "ko": "반자르어 수로",
+  "regions": [
+   "kalteng",
+   "kalsel",
+   "kaltim"
+  ],
+  "pct": 89,
+  "n": 36,
+  "kec": 15,
+  "tier": "EXPL"
+ },
+ {
+  "id": "bonto",
+  "pat": "Bonto",
+  "rx": "(?:^|[\\s-])BONTO",
+  "ko": "마카사르어 언덕",
+  "regions": [
+   "sulsel"
+  ],
+  "pct": 96,
+  "n": 136,
+  "kec": 60,
+  "tier": "EXPL"
+ },
+ {
+  "id": "bugis",
+  "pat": "Patt- · Matt- · Pall-",
+  "rx": "^(PATT|MATT|PALL|LAPP)",
+  "ko": "부기스어 접두",
+  "regions": [
+   "sulsel"
+  ],
+  "pct": 96,
+  "n": 94,
+  "kec": 64,
+  "tier": "EXPL"
+ },
+ {
+  "id": "dbl",
+  "pat": "cc · bb · pp",
+  "rx": "(CC|BB|PP)",
+  "ko": "부기스·마카사르어 겹자음",
+  "regions": [
+   "sulsel"
+  ],
+  "pct": 89,
+  "n": 180,
+  "kec": 123,
+  "tier": "EXPL"
+ },
+ {
+  "id": "toraja",
+  "pat": "Lembang · Rante",
+  "rx": "(?:^|[\\s-])(LEMBANG|RANTE)",
+  "ko": "토라자어 마을·평지",
+  "regions": [
+   "sulsel",
+   "sulbar"
+  ],
+  "pct": 89,
+  "n": 183,
+  "kec": 55,
+  "tier": "EXPL"
+ },
+ {
+  "id": "sultra",
+  "pat": "Puu- · Lalo- · Lamo- · Wawo-",
+  "rx": "(?:^|[\\s-])(PUU|LALO|LAMO|WAWO)",
+  "ko": "톨라키·무나어 지명",
+  "regions": [
+   "sultra"
+  ],
+  "pct": 75,
+  "n": 187,
+  "kec": 101,
+  "tier": "TIP"
+ },
+ {
+  "id": "sulteng",
+  "pat": "Ogo- · Bulu-",
+  "rx": "^(OGO|BULU)",
+  "ko": "카일리어 지명",
+  "regions": [
+   "sulteng",
+   "sulsel"
+  ],
+  "pct": 36,
+  "n": 143,
+  "kec": 121,
+  "tier": "DROP"
+ },
+ {
+  "id": "gor",
+  "pat": "Mol- · Bulango",
+  "rx": "^(MOL|BULANGO|HULUDU)",
+  "ko": "고론탈로어 지명",
+  "regions": [
+   "gorontalo",
+   "sulut",
+   "sulteng"
+  ],
+  "pct": 88,
+  "n": 52,
+  "kec": 34,
+  "tier": "EXPL"
+ },
+ {
+  "id": "minahasa",
+  "pat": "Tomb- · Kinali",
+  "rx": "^(TOMB|KINALI|TUMALUNTUNG)",
+  "ko": "미나하사어 지명",
+  "regions": [
+   "sulut",
+   "sulteng",
+   "gorontalo"
+  ],
+  "pct": 50,
+  "n": 55,
+  "kec": 36,
+  "tier": "DROP"
+ },
+ {
+  "id": "malut",
+  "pat": "Gam- · Soa",
+  "rx": "^(GAM[A-Z]|SOA\\b)",
+  "ko": "북말루쿠어 마을",
+  "regions": [
+   "malut"
+  ],
+  "pct": 37,
+  "n": 74,
+  "kec": 51,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_air",
+  "pat": "Air",
+  "rx": "(?:^|[\\s-])AIR",
+  "ko": "물",
+  "regions": [
+   "sumsel",
+   "bengkulu",
+   "sumbar"
+  ],
+  "pct": 66,
+  "n": 250,
+  "kec": 173,
+  "tier": "TIP"
+ },
+ {
+  "id": "w_lebak",
+  "pat": "Lebak",
+  "rx": "(?:^|[\\s-])LEBAK",
+  "ko": "저지대",
+  "regions": [
+   "banten",
+   "jabar",
+   "jateng"
+  ],
+  "pct": 67,
+  "n": 50,
+  "kec": 42,
+  "tier": "TIP"
+ },
+ {
+  "id": "w_batu",
+  "pat": "Batu",
+  "rx": "(?:^|[\\s-])BATU",
+  "ko": "돌",
+  "regions": [
+   "riau",
+   "sumut"
+  ],
+  "pct": 16,
+  "n": 596,
+  "kec": 440,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_baru",
+  "pat": "Baru",
+  "rx": "(?:^|[\\s-])BARU",
+  "ko": "새",
+  "regions": [
+   "kalsel",
+   "kalteng"
+  ],
+  "pct": 17,
+  "n": 914,
+  "kec": 667,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_bukit",
+  "pat": "Bukit",
+  "rx": "(?:^|[\\s-])BUKIT",
+  "ko": "언덕",
+  "regions": [
+   "riau",
+   "sumsel",
+   "jambi"
+  ],
+  "pct": 37,
+  "n": 200,
+  "kec": 159,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_tanah",
+  "pat": "Tanah",
+  "rx": "(?:^|[\\s-])TANAH",
+  "ko": "땅",
+  "regions": [
+   "kaltim"
+  ],
+  "pct": 16,
+  "n": 127,
+  "kec": 103,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_padang",
+  "pat": "Padang",
+  "rx": "(?:^|[\\s-])PADANG",
+  "ko": "들판",
+  "regions": [
+   "sumbar",
+   "bengkulu",
+   "sumut"
+  ],
+  "pct": 54,
+  "n": 337,
+  "kec": 235,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_gunung",
+  "pat": "Gunung",
+  "rx": "(?:^|[\\s-])GUNUNG",
+  "ko": "산",
+  "regions": [
+   "lampung",
+   "sumsel"
+  ],
+  "pct": 25,
+  "n": 424,
+  "kec": 304,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_lama",
+  "pat": "Lama",
+  "rx": "(?:^|[\\s-])LAMA",
+  "ko": "옛",
+  "regions": [
+   "sumut"
+  ],
+  "pct": 15,
+  "n": 159,
+  "kec": 126,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_raya",
+  "pat": "Raya",
+  "rx": "(?:^|[\\s-])RAYA",
+  "ko": "큰",
+  "regions": [
+   "kalteng",
+   "kalbar",
+   "kalsel"
+  ],
+  "pct": 45,
+  "n": 259,
+  "kec": 204,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_tinggi",
+  "pat": "Tinggi",
+  "rx": "(?:^|[\\s-])TINGGI",
+  "ko": "높은",
+  "regions": [
+   "sumut",
+   "sumbar",
+   "jambi"
+  ],
+  "pct": 54,
+  "n": 98,
+  "kec": 82,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_mas",
+  "pat": "Mas",
+  "rx": "(?:^|[\\s-])MAS",
+  "ko": "금",
+  "regions": [
+   "lampung",
+   "sumsel"
+  ],
+  "pct": 23,
+  "n": 168,
+  "kec": 138,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_danau",
+  "pat": "Danau",
+  "rx": "(?:^|[\\s-])DANAU",
+  "ko": "호수",
+  "regions": [
+   "kalteng",
+   "kalsel"
+  ],
+  "pct": 37,
+  "n": 64,
+  "kec": 54,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_rawa",
+  "pat": "Rawa",
+  "rx": "(?:^|[\\s-])RAWA",
+  "ko": "늪",
+  "regions": [
+   "jambi",
+   "bengkulu",
+   "riau"
+  ],
+  "pct": 40,
+  "n": 97,
+  "kec": 78,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_pulau",
+  "pat": "Pulau",
+  "rx": "(?:^|[\\s-])PULAU",
+  "ko": "섬",
+  "regions": [
+   "riau",
+   "sumsel",
+   "jambi"
+  ],
+  "pct": 46,
+  "n": 214,
+  "kec": 149,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_hulu",
+  "pat": "Hulu",
+  "rx": "(?:^|[\\s-])HULU",
+  "ko": "상류",
+  "regions": [
+   "kalbar",
+   "kalteng",
+   "kalsel"
+  ],
+  "pct": 55,
+  "n": 154,
+  "kec": 129,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_hilir",
+  "pat": "Hilir",
+  "rx": "(?:^|[\\s-])HILIR",
+  "ko": "하류",
+  "regions": [
+   "kalbar",
+   "kalteng",
+   "kalsel"
+  ],
+  "pct": 55,
+  "n": 172,
+  "kec": 137,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_ulu",
+  "pat": "Ulu",
+  "rx": "(?:^|[\\s-])ULU",
+  "ko": "상류",
+  "regions": [
+   "kaltim"
+  ],
+  "pct": 26,
+  "n": 149,
+  "kec": 121,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_ilir",
+  "pat": "Ilir",
+  "rx": "(?:^|[\\s-])ILIR",
+  "ko": "하류",
+  "regions": [
+   "sumsel",
+   "lampung",
+   "jambi"
+  ],
+  "pct": 48,
+  "n": 119,
+  "kec": 106,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_sungai",
+  "pat": "Sungai",
+  "rx": "(?:^|[\\s-])SUNGAI",
+  "ko": "강",
+  "regions": [
+   "riau",
+   "sumbar",
+   "jambi"
+  ],
+  "pct": 43,
+  "n": 700,
+  "kec": 371,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_muara",
+  "pat": "Muara",
+  "rx": "(?:^|[\\s-])MUARA",
+  "ko": "강어귀",
+  "regions": [
+   "sumsel",
+   "jambi",
+   "riau"
+  ],
+  "pct": 37,
+  "n": 340,
+  "kec": 216,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_kuala",
+  "pat": "Kuala",
+  "rx": "(?:^|[\\s-])KUALA",
+  "ko": "강어귀",
+  "regions": [
+   "kalbar",
+   "kalteng"
+  ],
+  "pct": 45,
+  "n": 93,
+  "kec": 75,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_teluk",
+  "pat": "Teluk",
+  "rx": "(?:^|[\\s-])TELUK",
+  "ko": "만",
+  "regions": [
+   "riau",
+   "sumut",
+   "jambi"
+  ],
+  "pct": 53,
+  "n": 217,
+  "kec": 154,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_lubuk",
+  "pat": "Lubuk",
+  "rx": "(?:^|[\\s-])LUBUK",
+  "ko": "웅덩이",
+  "regions": [
+   "sumsel",
+   "sumbar",
+   "bengkulu"
+  ],
+  "pct": 66,
+  "n": 279,
+  "kec": 187,
+  "tier": "TIP"
+ },
+ {
+  "id": "w_simpang",
+  "pat": "Simpang",
+  "rx": "(?:^|[\\s-])SIMPANG",
+  "ko": "갈림길",
+  "regions": [
+   "sumsel",
+   "riau",
+   "jambi"
+  ],
+  "pct": 52,
+  "n": 190,
+  "kec": 146,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_labuhan",
+  "pat": "Labuhan",
+  "rx": "(?:^|[\\s-])LABUHAN",
+  "ko": "항구",
+  "regions": [
+   "lampung"
+  ],
+  "pct": 31,
+  "n": 61,
+  "kec": 35,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_bandar",
+  "pat": "Bandar",
+  "rx": "(?:^|[\\s-])BANDAR",
+  "ko": "항구·시장",
+  "regions": [
+   "sumut",
+   "riau"
+  ],
+  "pct": 49,
+  "n": 142,
+  "kec": 98,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_pasir",
+  "pat": "Pasir",
+  "rx": "(?:^|[\\s-])PASIR",
+  "ko": "모래",
+  "regions": [
+   "jabar",
+   "banten"
+  ],
+  "pct": 27,
+  "n": 214,
+  "kec": 160,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_banyu",
+  "pat": "Banyu",
+  "rx": "(?:^|[\\s-])BANYU",
+  "ko": "물(자와어)",
+  "regions": [
+   "jatim",
+   "jateng",
+   "bali"
+  ],
+  "pct": 54,
+  "n": 146,
+  "kec": 117,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_watu",
+  "pat": "Watu",
+  "rx": "(?:^|[\\s-])WATU",
+  "ko": "돌(자와·동부어)",
+  "regions": [
+   "sultra",
+   "sulteng"
+  ],
+  "pct": 42,
+  "n": 129,
+  "kec": 106,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_ujung",
+  "pat": "Ujung",
+  "rx": "(?:^|[\\s-])UJUNG",
+  "ko": "끝",
+  "regions": [
+   "sumut",
+   "riau"
+  ],
+  "pct": 33,
+  "n": 121,
+  "kec": 93,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_kampung",
+  "pat": "Kampung",
+  "rx": "(?:^|[\\s-])KAMPUNG",
+  "ko": "마을",
+  "regions": [
+   "sumut",
+   "riau",
+   "sumbar"
+  ],
+  "pct": 41,
+  "n": 179,
+  "kec": 137,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_makmur",
+  "pat": "Makmur",
+  "rx": "(?:^|[\\s-])MAKMUR",
+  "ko": "번영",
+  "regions": [
+   "riau"
+  ],
+  "pct": 18,
+  "n": 234,
+  "kec": 180,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_jaya",
+  "pat": "Jaya",
+  "rx": "(?:^|[\\s-])JAYA",
+  "ko": "영광",
+  "regions": [
+   "lampung",
+   "sumsel"
+  ],
+  "pct": 33,
+  "n": 903,
+  "kec": 560,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_sari",
+  "pat": "Sari",
+  "rx": "(?:^|[\\s-])SARI",
+  "ko": "정수",
+  "regions": [
+   "lampung",
+   "sumsel"
+  ],
+  "pct": 21,
+  "n": 468,
+  "kec": 361,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_mulya",
+  "pat": "Mulya",
+  "rx": "(?:^|[\\s-])MULYA",
+  "ko": "고귀",
+  "regions": [
+   "lampung",
+   "sumsel",
+   "bengkulu"
+  ],
+  "pct": 47,
+  "n": 197,
+  "kec": 151,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_karang",
+  "pat": "Karang",
+  "rx": "(?:^|[\\s-])KARANG",
+  "ko": "산호·바위",
+  "regions": [
+   "jateng",
+   "jatim",
+   "jabar"
+  ],
+  "pct": 49,
+  "n": 850,
+  "kec": 605,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_sumber",
+  "pat": "Sumber",
+  "rx": "(?:^|[\\s-])SUMBER",
+  "ko": "샘",
+  "regions": [
+   "jatim"
+  ],
+  "pct": 38,
+  "n": 497,
+  "kec": 377,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_sido",
+  "pat": "Sido",
+  "rx": "(?:^|[\\s-])SIDO",
+  "ko": "되다(자와어)",
+  "regions": [
+   "jatim",
+   "jateng"
+  ],
+  "pct": 35,
+  "n": 423,
+  "kec": 312,
+  "tier": "DROP"
+ },
+ {
+  "id": "w_suka",
+  "pat": "Suka",
+  "rx": "(?:^|[\\s-])SUKA",
+  "ko": "좋아하다(순다어)",
+  "regions": [
+   "jabar",
+   "lampung",
+   "banten"
+  ],
+  "pct": 46,
+  "n": 935,
+  "kec": 569,
+  "tier": "DROP"
+ }
+]
