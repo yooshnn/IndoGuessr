@@ -398,7 +398,7 @@ const BANK={11:'Bank Aceh Syariah',12:'Bank Sumut',15:'Bank Jambi',16:'Bank Sums
  61:'Bank Kalbar',62:'Bank Kalteng',63:'Bank Kalsel',72:'Bank Sulteng',74:'Bank Sultra'};
 // what a village (and its head) is called; k = clue id when the word itself points to a region
 const UNITKO={gampong:'아체의 마을 명칭',nagari:'서수마트라의 마을 명칭',nagori:'시말룽운(북수마트라)의 마을 명칭',
- pekon:'람풍 서부의 마을 명칭',tiuh:'람풍 툴랑바왕바랏의 마을 명칭',kalurahan:'욕야카르타의 마을 명칭',
+ pekon:'람풍 서부의 마을 명칭',tiuh:'람풍 툴랑바왕바랏의 마을 명칭',kalurahan:'욕야카르타의 마을 명칭 (전국 공통 Kelurahan과 한 글자 차이)',
  lembang:'토라자(남술라웨시 북부)의 마을 명칭',bali:'발리의 전통 마을·촌장 명칭'};
 function unitOf(q){
   const r=q.reg,u={v:'Desa',head:'Kepala Desa',kec:'Kec.',k:null};
@@ -428,11 +428,12 @@ const TIPS=['<b>khas X</b> = "X식". 가게 위치와 무관.',
  '모스크 안내판 아랫줄에 마을~군 주소가 흔히 적힘.',
  '<b>Kp.</b> = Kampung, <b>Dsn.</b> = Dusun. 뒤에 오는 말이 지명.',
  '실제 간판 글자는 대부분 작음. 확대해야 읽힘.',
- '<b>Kelurahan</b> = 도시의 동. 시내 또는 군청 소재지 근처.',
+ '<b>Kelurahan</b> = 도시의 동. 전국 공통이라 지역 단서 아님. 도심이라는 뜻만 있음.',
  'Jl. Sudirman · Diponegoro 등 영웅 이름 길은 전국 공통.',
  '지역 은행 이름에 도가 들어감: <b>Bank Jateng</b> · <b>Bank Sumut</b> · <b>Bank NTT</b>.',
  '가게 이름 끝의 도시명(<b>Bengkel Jaya Kendari</b>)은 대개 소재지. "khas X"는 예외.',
  '마을 명칭: <b>Gampong</b> 아체 · <b>Nagari</b> 서수마트라 · <b>Pekon</b> 람풍 · <b>Kalurahan</b> 욕야카르타.',
+ '<b>Kalurahan</b>(Ka-)은 욕야카르타 전용, <b>Kelurahan</b>(Ke-)은 전국 도시의 동. 한 글자 차이.',
  '<b>Kota Bogor</b>와 <b>Kab. Bogor</b>처럼 같은 이름의 시·군이 따로 있음. 서로 인접.',
  '조사한 실제 위치 100곳 중 63곳은 읽을 글자 없음.'];
 const REGNOTE={riau:'리아우 제도 포함',sumsel:'방카 블리퉁 포함',jabar:'자카르타 포함',kaltim:'북칼리만탄 포함'};
@@ -502,19 +503,20 @@ function makeQ(L){
   const KK=kind==='k'?'Kab.':'Kota',KF=kind==='k'?'Kabupaten':'Kota';
   const sKab=(long)=>[[`${long?KF:KK} ${kab}`,true]];
   const sProv=()=>provTxt?[[provTxt,true]]:[];
-  const sDesa=()=>desa?[[u.v,!!u.k],[desa,false,desaRule&&RX[desaRule.id]]]:[];
+  const sDesa=bare=>desa?[...(bare?[]:[[u.v,!!u.k]]),[desa,false,desaRule&&RX[desaRule.id]]]:[];
   const sKec=()=>C?[[u.kec,u.kec==='Kapanewon'],[kec,false,q.kecRule&&RX[q.kecRule.id]]]:[];
   const kabProv=()=>{const a=sKab(true);if(provTxt){a[0]=[a[0][0]+',',true];a.push(...sProv())}return a};
   const addr=(skip={})=>{const out=[];const push=s=>{if(!s.length)return;if(out.length)out[out.length-1][0]+=',';out.push(...s)};
-    if(!skip.desa)push(sDesa());if(!skip.kec)push(sKec());if(K&&!skip.kab)push(sKab());if(!skip.prov)push(sProv());return out};
+    if(!skip.desa)push(sDesa(skip.unit));if(!skip.kec)push(sKec());if(K&&!skip.kab)push(sKab());if(!skip.prov)push(sProv());return out};
   const n=()=>1+Math.floor(Math.random()*9);
   // frames: [weight, usable?, build -> [pre segments, main segments]]
   const worship=()=>rel==='H'?`Pura ${rnd(['Desa','Puseh','Dalem','Segara'])}`:rel==='K'||(rel==='X'&&chance(.3))?`Gereja Katolik ${rnd(SAINT)}`
     :rel==='P'||(rel==='X'&&chance(.5))?`Gereja ${rnd(CHURCH)}`:`${rnd(['Masjid','Masjid Jami\'','Musholla'])} ${rnd(MOSQ)}`;
   const F=[
     [4,()=>desa||C||K,()=>[[[worship()]],addr()]],
-    [3,()=>desa,()=>[[[`Kantor ${u.head}`,u.k==='bali'||u.k==='nagari'||u.k==='gampong']],addr()]],
-    [2,()=>desa||C,()=>[[[rnd([`SD Negeri ${n()}`,`SD Inpres ${n()}`,`SMP Negeri ${n()}`,`MI ${rnd(MOSQ)}`,'Posyandu',`Balai ${u.v==='Desa Adat'?'Desa':u.v}`])]],addr()]],
+    [3,()=>desa,()=>{const bare=u.head.endsWith(u.v);return [[[`Kantor ${u.head}`,!!u.k&&(bare||u.k==='bali'||u.k==='gampong')]],addr({unit:bare})]}],
+    [2,()=>desa||C,()=>{const h=rnd([`SD Negeri ${n()}`,`SD Inpres ${n()}`,`SMP Negeri ${n()}`,`MI ${rnd(MOSQ)}`,'Posyandu',...(desa?[`Balai ${u.v==='Desa Adat'?'Desa':u.v}`]:[])]);
+      const bal=h.startsWith('Balai');return [[[h,bal&&!!u.k]],addr({unit:bal})]}],
     [3,()=>C&&!desa,()=>[[[rnd(['Kantor Camat','UPTD Puskesmas','Polsek','KUA Kecamatan','Koramil'])]],(()=>{const rest=addr({desa:1,kec:1});return [[kec+(rest.length?',':''),false,q.kecRule&&RX[q.kecRule.id]],...rest]})()]],
     [3,()=>K&&!desa&&!C,()=>[[[rnd(kind==='k'?['Pemerintah','Dinas Pendidikan','Selamat Datang di','RSUD','Dinas Kesehatan']:['Pemerintah','Selamat Datang di','RSUD','Dinas Pendidikan'])]],kabProv()]],
     [2,()=>K&&!desa&&!C,()=>[[[`Dirgahayu ke-${10+n()*7}`]],kabProv()]],
