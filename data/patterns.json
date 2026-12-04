@@ -955,6 +955,72 @@
   "tier": "EXPL"
  },
  {
+  "id": "gor_mol",
+  "pat": "Mol-",
+  "rx": "(?:^MOL)",
+  "ko": "고론탈로·북술라웨시 지명에 몰린 첫소리",
+  "lang": "고론탈로·북술라웨시 지명",
+  "words": [
+   [
+    "Mol-",
+    "고론탈로·북술라웨시 지명에 몰린 첫소리",
+    "^MOL"
+   ]
+  ],
+  "regions": [
+   "gorontalo",
+   "sulut",
+   "sulteng"
+  ],
+  "pct": 87,
+  "n": 48,
+  "kec": 31,
+  "tier": "EXPL"
+ },
+ {
+  "id": "sultra_lalo",
+  "pat": "Lalo-",
+  "rx": "(?:(?:^|[\\s-])LALO)",
+  "ko": "남동술라웨시 지명에 몰린 첫소리",
+  "lang": "남동술라웨시 지명",
+  "words": [
+   [
+    "Lalo-",
+    "남동술라웨시 지명에 몰린 첫소리",
+    "(?:^|[\\s-])LALO"
+   ]
+  ],
+  "regions": [
+   "sultra",
+   "sulteng"
+  ],
+  "pct": 88,
+  "n": 54,
+  "kec": 41,
+  "tier": "EXPL"
+ },
+ {
+  "id": "sultra_lamo",
+  "pat": "Lamo-",
+  "rx": "(?:(?:^|[\\s-])LAMO)",
+  "ko": "남동술라웨시 지명에 몰린 첫소리",
+  "lang": "남동술라웨시 지명",
+  "words": [
+   [
+    "Lamo-",
+    "남동술라웨시 지명에 몰린 첫소리",
+    "(?:^|[\\s-])LAMO"
+   ]
+  ],
+  "regions": [
+   "sultra"
+  ],
+  "pct": 53,
+  "n": 36,
+  "kec": 32,
+  "tier": "TIP"
+ },
+ {
   "id": "sultra",
   "pat": "Puu- · Wawo-",
   "rx": "(?:(?:^|[\\s-])PUU)|(?:(?:^|[\\s-])WAWO)",
