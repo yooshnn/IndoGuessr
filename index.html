@@ -519,10 +519,11 @@ function makeQ(L){
     [3,()=>K&&!desa&&!C,()=>[[[rnd(kind==='k'?['Pemerintah','Dinas Pendidikan','Selamat Datang di','RSUD','Dinas Kesehatan']:['Pemerintah','Selamat Datang di','RSUD','Dinas Pendidikan'])]],kabProv()]],
     [2,()=>K&&!desa&&!C,()=>[[[`Dirgahayu ke-${10+n()*7}`]],kabProv()]],
     [3,()=>K&&!desa,()=>[[[rnd(SHOP)]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()},`],...addr({desa:1})]]],
-    [2,()=>K&&kind==='c'&&!desa&&!C&&!provTxt,()=>[[[`${rnd(BIZ)} ${kab}`,true]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()}`]]]],
-    [7,()=>K&&C&&nb.length&&!desa&&!provTxt,()=>[[[`Calon Anggota DPRD ${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...nb].flatMap((k,i,a)=>[[u.kec],[k+(i<a.length-1?',':''),false,i===0&&q.kecRule&&RX[q.kecRule.id]]])]]],
-    [2,()=>K&&provTxt&&BANK[pc]&&!desa&&!C,()=>{q.parts.prov=P[1]&&BANK[pc].includes(P[1])?P[1]:P[0];return [[[BANK[pc],true]],[['Kantor Cabang'],[kab,true]]]}],
-    [1,()=>K&&provTxt&&P[1]&&!desa&&!C,()=>{q.parts.prov=P[1];return [[[`${P[1]} ${rnd(['Motor','Cell','Printing','Mandiri'])}`,true]],[...sKab()]]}],
+    [2,()=>K&&kind==='c'&&!desa&&!C&&!provTxt,()=>[[[rnd(BIZ)],[kab,true]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()}`]]]],
+    [7,()=>K&&C&&nb.length&&!desa&&!provTxt,()=>[[['Calon Anggota DPRD'],[`${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...nb].flatMap((k,i,a)=>[[u.kec],[k+(i<a.length-1?',':''),false,i===0&&q.kecRule&&RX[q.kecRule.id]]])]]],
+    [2,()=>K&&provTxt&&BANK[pc]&&!desa&&!C,()=>{q.parts.prov=P[1]&&BANK[pc].includes(P[1])?P[1]:P[0];const bw=BANK[pc].split(' '),pw=q.parts.prov.split(' ');const at=bw.findIndex((w,i)=>pw.every((x,j)=>bw[i+j]===x));
+      return [[[bw.slice(0,at).join(' ')],[q.parts.prov,true],...(bw.length>at+pw.length?[[bw.slice(at+pw.length).join(' ')]]:[])],[['Kantor Cabang'],[kab,true]]]}],
+    [1,()=>K&&provTxt&&P[1]&&!desa&&!C,()=>{q.parts.prov=P[1];return [[[P[1],true],[rnd(['Motor','Cell','Printing','Mandiri'])]],[...sKab()]]}],
   ].filter(f=>f[1]());
   let tot=F.reduce((a,f)=>a+f[0],0),r=Math.random()*tot,fr=F[0];
   for(const f of F){if((r-=f[0])<0){fr=f;break}}
