@@ -6,6 +6,7 @@ batak	strong	99	sumut	436	sumut 99%, gorontalo 1%
 batak2	strong	99	sumut	267	sumut 99%, aceh 1%
 oe	strong	99	timor	90	timor 99%, sultra 1%
 fatu	strong	98	timor	47	timor 98%, sulteng 1%, flores 1%, sumut 0%
+nias	strong	98	sumut	124	sumut 98%, flores 2%
 sasak	strong	98	lombok+sumbawa	17	lombok 85%, sumbawa 14%, aceh 2%
 way	strong	97	lampung	82	lampung 97%, sumsel 3%, bengkulu 1%
 bonto	strong	96	sulsel	136	sulsel 96%, sumbawa 3%, sumut 1%
@@ -27,9 +28,8 @@ gor_mol	strong	87	gorontalo+sulut+sulteng	49	gorontalo 52%, sulut 30%, sultra 8%
 sunda	strong	86	jabar+banten	106	jabar 56%, banten 29%, jateng 7%, lampung 6%, diy 1%
 wolo	weak	82	flores	57	flores 82%, sulut 10%, sultra 6%, jateng 2%
 wai	weak	80	flores+sumba	41	flores 42%, sumba 38%, lampung 13%, sulut 5%, malut 2%
-nias	weak	77	sumut	134	sumut 77%, kalbar 13%, sumbar 5%, kalsel 2%, flores 2%
+gor_sound	weak	77	gorontalo	51	gorontalo 77%, sultra 9%, bali 4%, sumut 4%, sumba 3%
 sultra	weak	77	sultra	103	sultra 77%, sumbawa 9%, sulut 5%, sulteng 4%, flores 3%
-gor_sound	weak	73	gorontalo	60	gorontalo 73%, sultra 8%, sumut 5%, bali 4%, sumba 2%
 jawa_ng	weak	72	jatim+jateng	895	jatim 40%, jateng 32%, flores 7%, diy 5%, sumba 2%
 kali	weak	69	jateng+jatim+jabar	422	jateng 36%, jatim 23%, jabar 10%, bali 4%, kalbar 4%
 w_lebak	weak	67	banten+jabar+jateng	50	banten 31%, jatim 18%, jabar 18%, jateng 18%, jambi 9%

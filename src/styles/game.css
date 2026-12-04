@@ -85,3 +85,11 @@
 .float{position:absolute;z-index:9;font:400 34px/1 Anton,sans-serif;color:#fff;text-shadow:0 3px 0 var(--ink),0 0 12px rgb(0 0 0/.4);pointer-events:none;animation:float 1.4s ease-out forwards}
 .float.up{color:var(--yel)}
 @keyframes float{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.2)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+/* metas on a sign: each hint's letters get its colour (same colour as its chip in the list) */
+.m{color:var(--ink);font-style:normal}
+.m0{background:#FDE6BD}.m1{background:#CDEFE3}.m2{background:#E3E1FA}.m3{background:#FADBCF}.m4{background:#D6E6F7}
+.chipk.c0{background:#B9822E;color:#fff}.chipk.c1{background:#3C9E80;color:#fff}.chipk.c2{background:#7F77DD;color:#fff}.chipk.c3{background:#D85A30;color:#fff}.chipk.c4{background:#378ADD;color:#fff}
+/* the tapped hint's letters deepen */
+.pick0 .m[data-c="0"]{background:#FAC775}.pick1 .m[data-c="1"]{background:#9FE1CB}.pick2 .m[data-c="2"]{background:#CECBF6}
+.pick3 .m[data-c="3"]{background:#F5C4B3}.pick4 .m[data-c="4"]{background:#B5D4F4}.pick5 .m[data-c="5"]{background:#FAC775}
+.pick6 .m[data-c="6"]{background:#9FE1CB}.pick7 .m[data-c="7"]{background:#CECBF6}

@@ -12,8 +12,8 @@ describe('questions over every location', () => {
     const reader2 = new HintReader(w);
     for (const q of all.slice(0, 3000)) {
       const s = q.shown, names = [s.regency ? q.place.regency.name : null, s.district, s.village, ...s.near].filter((n): n is string => !!n);
-      const expected = new Set(names.flatMap(n => reader2.patternsIn(n).map(p => p.lang + p.pct)));
-      const listed = new Set(q.clues.filter(c => c.words).map(c => c.hint + c.pct));
+      const expected = new Set(names.flatMap(n => reader2.patternsIn(n).map(p => `${p.regions}${p.pct}`)));
+      const listed = new Set(q.clues.filter(c => c.words).map(c => `${c.regions}${c.pct}`));
       expect(listed).toEqual(expected);
     }
   });
@@ -41,10 +41,26 @@ describe('questions over every location', () => {
     expect(share(q => q.clues.some(c => c.pct != null))).toBeGreaterThan(.25);
   });
 
-  it('lists hints most reliable first, after the sure facts', () => {
+  it('lists facts, then metas most reliable first, then word meanings', () => {
+    const rank = { fact: 0, meta: 1, gloss: 2 };
     for (const q of all) {
-      const pcts = q.clues.map(c => c.pct ?? Infinity);
+      const order = q.clues.map(c => rank[c.kind]);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      const pcts = q.clues.filter(c => c.kind === 'meta').map(c => c.pct!);
       expect(pcts).toEqual([...pcts].sort((a, b) => b - a));
+    }
+  });
+
+  it('marks every meta where it is on the sign', () => {
+    for (const q of all) {
+      const text = [...q.pre, ...q.main].map(x => x[0]).join(' ');
+      for (const c of q.clues.filter(c => c.kind === 'meta')) {
+        expect(c.marks!.length).toBeGreaterThan(0);
+        for (const m of c.marks!) {
+          expect(text).toContain(m.in);
+          expect(m.end).toBeGreaterThan(m.start);
+        }
+      }
     }
   });
 });

@@ -38,12 +38,12 @@
    "words": [
     {
      "text": "Julu",
-     "ko": "위쪽 (상류)",
+     "ko": "위쪽",
      "rx": "(?:^|[\\s-])JULU\\b"
     },
     {
      "text": "Jae",
-     "ko": "아래쪽 (하류)",
+     "ko": "아래쪽",
      "rx": "(?:^|[\\s-])JAE\\b"
     },
     {
@@ -75,12 +75,12 @@
    "words": [
     {
      "text": "Lau",
-     "ko": "물 (카로어)",
+     "ko": "물",
      "rx": "(?:^|[\\s-])LAU\\b"
     },
     {
      "text": "Bah",
-     "ko": "물 (시말룽운어)",
+     "ko": "물",
      "rx": "(?:^|[\\s-])BAH\\b"
     }
    ],
@@ -98,15 +98,15 @@
     {
      "text": "Hili-",
      "ko": "언덕",
-     "rx": "^HILI"
+     "rx": "^HILI(?!R)"
     }
    ],
    "regions": [
     "sumut"
    ],
-   "pct": 77,
-   "tier": "weak",
-   "names": 134
+   "pct": 98,
+   "tier": "strong",
+   "names": 124
   },
   {
    "id": "aceh",
@@ -176,7 +176,7 @@
     },
     {
      "text": "Jorong",
-     "ko": "마을 (하위 단위)",
+     "ko": "마을",
      "rx": "(?:^|[\\s-])JORONG\\b"
     },
     {
@@ -298,7 +298,7 @@
    "words": [
     {
      "text": "Ci-",
-     "ko": "물 (cai)",
+     "ko": "물",
      "rx": "(?:^|[\\s-])(CI|TJI)[A-Z]"
     }
    ],
@@ -355,12 +355,12 @@
    "words": [
     {
      "text": "Ng-",
-     "ko": "비음 첫소리 (말레이어 지명엔 드묾)",
+     "ko": "비음 첫소리",
      "rx": "(?:^|[\\s-])NG[A-Z]"
     },
     {
      "text": "Tl- · Ml-",
-     "ko": "자음 연속 첫소리",
+     "ko": "자음 겹친 첫소리",
      "rx": "(?:^|[\\s-])(TL|ML)"
     },
     {
@@ -421,7 +421,7 @@
    "words": [
     {
      "text": "Kali-",
-     "ko": "강 (붙여 씀)",
+     "ko": "강",
      "rx": "(?:^|[\\s-])KALI[A-Z]"
     }
    ],
@@ -462,12 +462,12 @@
    "words": [
     {
      "text": "Kelod",
-     "ko": "바다 쪽 (남)",
+     "ko": "바다 쪽",
      "rx": "(?:^|[\\s-])KELOD\\b"
     },
     {
      "text": "Kaja",
-     "ko": "산 쪽 (북)",
+     "ko": "산 쪽",
      "rx": "(?:^|[\\s-])KAJA\\b"
     },
     {
@@ -729,7 +729,7 @@
    "words": [
     {
      "text": "Patt- · Matt- · Pall- · Lapp-",
-     "ko": "접두사 뒤 겹자음",
+     "ko": "겹자음 접두사",
      "rx": "^(PATT|MATT|PALL|LAPP)"
     }
    ],
@@ -746,7 +746,7 @@
    "words": [
     {
      "text": "cc · bb · pp",
-     "ko": "겹자음 (말레이어엔 없음)",
+     "ko": "겹자음",
      "rx": "(CC|BB|PP)"
     }
    ],
@@ -785,22 +785,22 @@
    "lang": "고론탈로어 소리",
    "words": [
     {
-     "text": "Hu… -o",
-     "ko": "b→h 바뀐 Hu + 끝소리 o, 자음으로 끝나는 단어 없음",
-     "rx": "^(?=.*HU)(?=.*O\\b)(?!.*[B-DF-HJ-NP-TV-Z]\\b)"
+     "text": "Hu…o",
+     "ko": "Hu가 들어가고 o로 끝남",
+     "rx": "\\b[A-Z]*HU[A-Z]*O\\b"
     },
     {
      "text": "-huwa · -hulawa",
-     "ko": "b→h 바뀐 Hu",
+     "ko": "Hu 소리",
      "rx": "H[UO][WL]A"
     }
    ],
    "regions": [
     "gorontalo"
    ],
-   "pct": 73,
+   "pct": 77,
    "tier": "weak",
-   "names": 60
+   "names": 51
   },
   {
    "id": "gor_du",
@@ -808,7 +808,7 @@
    "words": [
     {
      "text": "Dula- · Dulo- · Dutu-",
-     "ko": "고론탈로 지명에 몰린 첫소리",
+     "ko": "첫소리",
      "rx": "^DU(LA|LO|TU)"
     }
    ],
@@ -825,7 +825,7 @@
    "words": [
     {
      "text": "Mol-",
-     "ko": "고론탈로·북술라웨시 지명에 몰린 첫소리",
+     "ko": "첫소리",
      "rx": "^MOL"
     }
    ],
@@ -844,7 +844,7 @@
    "words": [
     {
      "text": "Lalo-",
-     "ko": "남동술라웨시 지명에 몰린 첫소리",
+     "ko": "첫소리",
      "rx": "(?:^|[\\s-])LALO"
     }
    ],
@@ -862,7 +862,7 @@
    "words": [
     {
      "text": "Lamo-",
-     "ko": "남동술라웨시 지명에 몰린 첫소리",
+     "ko": "첫소리",
      "rx": "(?:^|[\\s-])LAMO"
     }
    ],
@@ -1100,7 +1100,7 @@
    "head": "Keuchik",
    "district": "Kec.",
    "head_clue": true,
-   "ko": "마을 (행정 명칭)",
+   "ko": "마을 명칭",
    "regions": [
     "aceh"
    ]
@@ -1109,7 +1109,7 @@
    "village": "Nagari",
    "head": "Wali Nagari",
    "district": "Kec.",
-   "ko": "마을 (행정 명칭)",
+   "ko": "마을 명칭",
    "regions": [
     "sumbar"
    ]
@@ -1118,7 +1118,7 @@
    "village": "Nagori",
    "head": "Pangulu",
    "district": "Kec.",
-   "ko": "시말룽운군의 마을 (행정 명칭)",
+   "ko": "마을 명칭 (시말룽운군)",
    "regions": [
     "sumut"
    ]
@@ -1127,7 +1127,7 @@
    "village": "Pekon",
    "head": "Kepala Pekon",
    "district": "Kec.",
-   "ko": "람풍 서부의 마을 (행정 명칭)",
+   "ko": "마을 명칭 (람풍 서부)",
    "regions": [
     "lampung"
    ]
@@ -1136,7 +1136,7 @@
    "village": "Tiuh",
    "head": "Kepala Tiuh",
    "district": "Kec.",
-   "ko": "툴랑바왕바랏군의 마을 (행정 명칭)",
+   "ko": "마을 명칭 (툴랑바왕바랏군)",
    "regions": [
     "lampung"
    ]
@@ -1145,8 +1145,8 @@
    "village": "Kalurahan",
    "head": "Lurah",
    "district": "Kapanewon",
-   "ko": "마을 (행정 명칭, 전국 공통 Kelurahan과 한 글자 차이)",
-   "district_ko": "면 (행정 명칭)",
+   "ko": "마을 명칭 (Kelurahan 아님)",
+   "district_ko": "면 명칭",
    "regions": [
     "diy"
    ]
@@ -1155,7 +1155,7 @@
    "village": "Lembang",
    "head": "Kepala Lembang",
    "district": "Kec.",
-   "ko": "토라자의 마을 (행정 명칭)",
+   "ko": "마을 명칭 (토라자)",
    "regions": [
     "sulsel"
    ]

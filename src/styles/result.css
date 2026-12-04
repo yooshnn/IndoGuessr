@@ -29,13 +29,16 @@
 .card{color:var(--ink);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 6px;margin:0 -6px}
 .card .sg{font:800 clamp(14px,3.9vw,17px)/1.45 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:3px;margin-bottom:4px}
 .card .sg .p{font-size:.7em;color:#555}
-.card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
-.card .sg i{font-style:normal;background:var(--yel);padding:0 2px}
+.card .sg i{font-style:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .card .sg rt{color:var(--red);font-size:8.5px}
 /* a clue reads as one sentence: chip, meaning, regions flow inline and wrap anywhere */
 .card .cl{font:700 13.5px/1.7 'Gothic A1',system-ui,sans-serif;padding:1px 0}
 .card .cl .chipk{font-size:15px;padding:2px 6px;background:var(--ink);color:#fff;margin-right:7px}
 .card .cl .chipk rt{color:#ffd0d0}
+.card .cl .chipk.c0{background:#B9822E}.card .cl .chipk.c1{background:#3C9E80}.card .cl .chipk.c2{background:#7F77DD}.card .cl .chipk.c3{background:#D85A30}.card .cl .chipk.c4{background:#378ADD}
+.card .cl .chipk.gl{background:#d4d2cc;color:var(--ink)}.card .cl .chipk.gl rt{color:#777}
+.card .cl.gloss{font-weight:400;color:#555}
+.card .tap-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card rt{color:var(--red)}
 .card .rg{position:relative;margin-left:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px}
 .card .rg.on{background:#ffe48a}

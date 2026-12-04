@@ -241,7 +241,7 @@ export class IgGame extends LightElement {
     const q = this.q!;
     if (!this.learn || this.result) return null;
     return html`<div class="hint" id="hint">${q.clues.length
-      ? q.clues.map(c => html`<span>${chip(c)} ${c.hint}</span>`)
+      ? q.clues.map(c => html`<span>${chip(c, c.kind === 'meta' ? q.clues.filter(x => x.kind === 'meta').indexOf(c) : -1)} ${c.ko}</span>`)
       : html`<span>지명 패턴 없음 · 감으로</span>`}</div>`;
   }
 
@@ -263,7 +263,7 @@ export class IgGame extends LightElement {
             <span class="pill" id="score" ?hidden=${!learn}>${s && s.rounds ? `AVG ${fmt(s.average)}` : 'STUDY'}</span>
           </div>
           <div class="cap" id="cap">
-            <div class="sign"><p class="pre" id="pre">${q ? segments(q.pre, on) : null}</p><p class="name" id="name">${q ? segments(q.main, on) : null}</p></div>
+            <div class="sign"><p class="pre" id="pre">${q ? segments(q.pre, on, q.clues) : null}</p><p class="name" id="name">${q ? segments(q.main, on, q.clues) : null}</p></div>
             ${q ? this.hintBar() : null}
           </div>
           ${q ? html`<a class="open" id="photoLink" target="_blank" rel="noopener" href=${streetViewLink(q.place.pano, q.place.heading)}>STREET VIEW ↗</a>` : null}

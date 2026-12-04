@@ -4,20 +4,26 @@ import { chance, digit, pick, type Rng } from '../lib/random';
 import type { HintReader } from './hints';
 import * as W from './sign';
 
-/** A piece of sign text; highlighted pieces are place names (shown after answering / in study). */
+/** A piece of sign text and whether it is a place name. Names are marked after answering and in
+ * study mode; village words like Nagari are hints, coloured from the clue list instead. */
 export type Segment = [text: string, highlight: boolean];
+
+/** Where a clue sits on the sign: characters [start, end) of a word or name that is on it. */
+export interface Mark { in: string; start: number; end: number }
 
 /** A line on the result card or in the study hint bar. */
 export interface Clue {
+  /** fact: the regency or province itself; meta: a hint with regions and a %; gloss: a word's meaning */
+  kind: 'fact' | 'meta' | 'gloss';
   /** what the sign says (a name, a word, a sound feature) */
   text: string;
-  /** what it means, in Korean */
+  /** what it is or means, in Korean */
   ko: string;
-  /** short form for the study hint bar */
-  hint: string;
-  /** set for hints that point to regions: the regions and how often the hint holds there */
+  /** metas: the regions it points to and how often it holds there */
   regions?: RegionId[];
   pct?: number;
+  /** metas: where on the sign it is */
+  marks?: Mark[];
   /** true when text is a list of pattern words (read word by word) */
   words?: boolean;
 }
@@ -76,7 +82,7 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
       : `Provinsi ${province.name}`;
   }
 
-  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt, near, localWord });
+  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt, near });
   const txt = [...pre, ...main].map(s => s[0]).join(' ');
   const shown = {
     regency: K && txt.includes(kab),
@@ -92,20 +98,20 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
 
 interface FrameInput {
   place: Place; unit: Unit; city: boolean; kab: string; kec: string;
-  K: boolean; C: boolean; desa: string | null; provTxt: string | null; near: string[]; localWord: boolean;
+  K: boolean; C: boolean; desa: string | null; provTxt: string | null; near: string[];
 }
 
 /** Picks a sign type that can show the chosen levels and lays the names out on it.
  * Returns the two lines and the province text as it appears on the sign. */
 function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
-  const { place, unit, city, kab, kec, K, C, desa, near, localWord } = f;
+  const { place, unit, city, kab, kec, K, C, desa, near } = f;
   const { province } = place;
   let provTxt = f.provTxt;
   const KK = city ? 'Kota' : 'Kab.', KF = city ? 'Kota' : 'Kabupaten';
   const sKab = (long = false): Segment[] => [[`${long ? KF : KK} ${kab}`, true]];
   const sProv = (): Segment[] => provTxt ? [[provTxt, true]] : [];
-  const sDesa = (bare = false): Segment[] => desa ? [...(bare ? [] : [[unit.village, localWord] as Segment]), [desa, true]] : [];
-  const sKec = (): Segment[] => C ? [[unit.district, !!unit.district_ko], [kec, true]] : [];
+  const sDesa = (bare = false): Segment[] => desa ? [...(bare ? [] : [[unit.village, false] as Segment]), [desa, true]] : [];
+  const sKec = (): Segment[] => C ? [[unit.district, false], [kec, true]] : [];
   const kabProv = (): Segment[] => {
     const a = sKab(true);
     if (provTxt) { a[0] = [a[0][0] + ',', true]; a.push(...sProv()) }
@@ -129,13 +135,13 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
     [4, !!(desa || C || K), () => [[[W.worshipPlace(rng, place.regency.religion), false]], address()]],
     [3, !!desa, () => {
       const bare = unit.head.endsWith(unit.village);   // "Wali Nagari" already says the village word
-      return [[[`Kantor ${unit.head}`, localWord && (bare || !!unit.head_clue)]], address({ unit: bare })];
+      return [[[`Kantor ${unit.head}`, false]], address({ unit: bare })];
     }],
     [2, !!(desa || C), () => {
       const h = pick(rng, [`SD Negeri ${n()}`, `SD Inpres ${n()}`, `SMP Negeri ${n()}`, `MI ${pick(rng, W.MOSQUES)}`, 'Posyandu',
         ...(desa ? [`Balai ${unit.hall || unit.village}`] : [])]);
       const hall = h.startsWith('Balai');
-      return [[[h, hall && localWord]], address({ unit: hall })];
+      return [[[h, false]], address({ unit: hall })];
     }],
     [3, C && !desa, () => {
       const rest = address({ desa: true, kec: true });
@@ -173,43 +179,63 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
   return [pre, main, provTxt];
 }
 
-/** What the sign tells you: sure facts (regency, province) first, then village words and
- * name patterns, most reliable first. Patterns list only the words this sign shows. A pattern is
- * listed whenever its words are on the sign, also when this answer lies outside its regions:
+/** What the sign tells you: facts (regency, province), then metas most reliable first, then the
+ * meanings of words in the regency name. Patterns list only the words this sign shows. A pattern
+ * is listed whenever its words are on the sign, also when this answer lies outside its regions:
  * a 56% hint is wrong almost half the time, and seeing that is part of learning it. */
 export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
   const { place, shown: s } = q;
   const { province: prov, unit } = place;
   const city = place.regency.kind === 'kota', kab = place.regency.name;
-  const facts: Clue[] = [], metas: Clue[] = [];
+  const facts: Clue[] = [], metas: Clue[] = [], glosses: Clue[] = [];
+  const signText = [...q.pre, ...q.main].map(x => x[0]).join(' ');
 
   if (s.regency) {
-    const kabPatterns = reader.patternsIn(kab), kind = city ? '시' : '군';
-    // words a pattern row explains are not glossed again on the regency line
-    const read = reader.glossOf(kab).filter(([w]) => !kabPatterns.some(p => p.re.test(w.toUpperCase())));
-    const gloss = read.length ? ` · ${read.map(([w, m]) => `${w}=${m}`).join(', ')}` : '';
-    facts.push({ text: `${city ? 'Kota' : 'Kab.'} ${kab}`, ko: `${prov.ko}의 ${kind}${gloss}`, hint: `${kind} 이름${gloss}` });
+    facts.push({ kind: 'fact', text: `${city ? 'Kota' : 'Kab.'} ${kab}`, ko: `${prov.ko}의 ${city ? '시' : '군'}` });
+    // words a pattern row explains are not glossed again
+    const kabPatterns = reader.patternsIn(kab);
+    for (const [w, m] of reader.glossOf(kab)) {
+      if (!kabPatterns.some(p => p.re.test(w.toUpperCase()))) glosses.push({ kind: 'gloss', text: w, ko: m });
+    }
   }
   if (s.province) {
     const short = s.province === prov.short;
     if (s.regency) { if (short) facts[0].ko += ` · ${s.province} = ${prov.name}` }   // a full name is already on the regency line
-    else facts.push({ text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)`, hint: short ? '도 이름 줄임말' : '도 이름' });
+    else facts.push({ kind: 'fact', text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)` });
   }
 
   // village words fixed by regional law name the region outright
-  const unitClue = (text: string, ko = ''): Clue => ({ text, ko, hint: '마을을 부르는 말 (지역마다 다름)', regions: unit.regions, pct: 100 });
-  if (s.village && unit.regions) metas.push(unitClue(unit.label || unit.village, unit.ko));
-  else if (s.district && unit.district_ko && unit.regions) metas.push(unitClue(unit.district, unit.district_ko));
-
-  const names = [s.regency ? kab : null, s.district, s.village, ...s.near].filter((n): n is string => !!n).map(n => n.toUpperCase());
-  for (const p of world.patterns) {
-    if (!names.some(n => p.re.test(n))) continue;
-    const ws = p.words.filter((_, i) => names.some(n => p.wordRes[i].test(n)));
-    metas.push({
-      text: ws.map(w => w.text).join(' · '), ko: `${ws.map(w => w.ko).join(' · ')} (${p.lang})`, hint: p.lang,
-      regions: p.regions, pct: p.pct, words: true,
+  const whole = (w: string): Mark[] => signText.includes(w) ? [{ in: w, start: 0, end: w.length }] : [];
+  if (unit.regions && (s.village || (s.district && unit.district_ko))) {
+    const forVillage = !!s.village;
+    const words = forVillage ? [unit.village, ...(unit.head_clue ? [unit.head] : [])] : [unit.district];
+    const marks = words.flatMap(whole);
+    // only when the word is on this sign ("Balai Desa" in Bali shows neither Desa Adat nor Perbekel)
+    if (marks.length) metas.push({
+      kind: 'meta', text: forVillage ? unit.label || unit.village : unit.district, ko: (forVillage ? unit.ko : unit.district_ko) ?? '',
+      regions: unit.regions, pct: 100, marks,
     });
   }
+
+  const names = [s.regency ? kab : null, s.district, s.village, ...s.near].filter((n): n is string => !!n);
+  for (const p of world.patterns) {
+    const marks: Mark[] = [], used = new Set<number>();
+    for (const name of names) {
+      const upper = name.toUpperCase();
+      p.wordRes.forEach((re, i) => {
+        for (const m of upper.matchAll(new RegExp(re.source, 'g'))) {
+          used.add(i);
+          const lead = /^[\s-]/.test(m[0]) ? 1 : 0;   // patterns may start at a space or hyphen before the word
+          const start = m.index! + lead, end = m.index! + m[0].length;
+          marks.push(end > start ? { in: name, start, end } : { in: name, start: 0, end: name.length });
+          if (!m[0].length) break;
+        }
+      });
+    }
+    if (!used.size) continue;
+    const ws = p.words.filter((_, i) => used.has(i));
+    metas.push({ kind: 'meta', text: ws.map(w => w.text).join(' · '), ko: ws.map(w => w.ko).join(' · '), regions: p.regions, pct: p.pct, marks, words: true });
+  }
   metas.sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0));
-  return [...facts, ...metas];
+  return [...facts, ...metas, ...glosses];
 }

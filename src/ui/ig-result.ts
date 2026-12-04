@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import type { World } from '../data/world';
 import type { Question } from '../game/question';
 import { HP_MAX, POINTS_MAX } from '../game/scoring';
@@ -36,15 +36,20 @@ export class IgResult extends LightElement {
     if (changed.has('q')) this.active = null;
   }
 
+  /** Taps on "where it was" names and on meta rows: outline on the map; the same tap again zooms back. */
   private tap(e: Event) {
-    const t = (e.target as Element).closest<HTMLElement>('.tap');
+    const t = (e.target as Element).closest<HTMLElement>('[data-z]');
     if (!t) return;
     const z = t.dataset.z!;
     if (this.active === z) { this.active = null; this.emit<ZoomTarget>('zoom', null); return }
     this.active = z;
-    this.emit<ZoomTarget>('zoom', z.startsWith('regs:') ? { kind: 'regions', regions: z.slice(5).split(',') }
-      : { kind: z === 'prov' ? 'region' : z === 'kab' ? 'regency' : 'district' } as ZoomTarget);
+    if (z.startsWith('meta:')) {
+      const c = this.metas[Number(z.slice(5))];
+      this.emit<ZoomTarget>('zoom', { kind: 'regions', regions: c.regions! });
+    } else this.emit<ZoomTarget>('zoom', { kind: z === 'prov' ? 'region' : z === 'kab' ? 'regency' : 'district' } as ZoomTarget);
   }
+
+  private get metas() { return this.q?.clues.filter(c => c.kind === 'meta') ?? [] }
 
   private bars() {
     const { result: r, learn } = this;
@@ -107,9 +112,11 @@ export class IgResult extends LightElement {
         </div>
         <div class="sheet">
           <div class="card" id="clue">
-            <div class="sg"><span class="p">${segments(q.pre, true)}</span> ${segments(q.main, true)}</div>
-            ${q.clues.length ? q.clues.map(c => html`<div class="cl">${chip(c)}<span>${c.ko}</span>${regionTag(c, x => world.regionName(x), this.active)}</div>`)
-              : html`<div class="cl"><span>지역 단서 없음</span></div>`}
+            <div class="sg ${this.active?.startsWith('meta:') ? `pick${this.active.slice(5)}` : ''}"><span class="p">${segments(q.pre, true, q.clues)}</span> ${segments(q.main, true, q.clues)}</div>
+            ${q.clues.length ? q.clues.map(c => {
+              const i = c.kind === 'meta' ? this.metas.indexOf(c) : -1, key = `meta:${i}`, on = this.active === key;
+              return html`<div class=${i >= 0 ? `cl tap-row${on ? ' on' : ''}` : c.kind === 'gloss' ? 'cl gloss' : 'cl'} data-z=${i >= 0 ? key : nothing}>${chip(c, i)}<span>${c.ko}</span>${regionTag(c, x => world.regionName(x), on)}</div>`;
+            }) : html`<div class="cl"><span>지역 단서 없음</span></div>`}
           </div>
           <button class="next" id="next" @click=${() => this.emit('next')}>${r.over ? 'RESULTS' : 'NEXT'}</button>
         </div>
