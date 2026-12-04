@@ -1,30 +1,18 @@
 import { html, svg } from 'lit';
+import type { IslandId } from '../data/types';
 import type { World } from '../data/world';
-import type { Choices } from '../game/settings';
-import { MEDALS, medalRule, type Medal } from '../game/scoring';
+import { MEDALS, type Medal } from '../game/scoring';
 import type { Mode } from '../game/session';
+import type { Choices } from '../game/settings';
 import { LightElement } from './base';
+import { TitleMap } from './title-map';
 
-/** Picked areas in words: whole islands by name, single regions otherwise. */
-export function whereSummary(world: World | null, regions: Set<string>): string {
-  if (!world) return '';
-  if (regions.size === world.regionIds.length) return 'All Indonesia';
-  if (!regions.size) return 'Nothing picked';
-  const names: string[] = [];
-  for (const i of world.islandIds) {
-    const rs = world.regionsOn(i), on = rs.filter(r => regions.has(r));
-    if (on.length === rs.length) names.push(world.islandName(i));
-    else names.push(...on.map(r => world.regionName(r)));
-  }
-  return names.length <= 3 ? names.join(' · ') : `${regions.size} of ${world.regionIds.length} areas`;
-}
-
-/** What START asks for: study, or play at a medal. */
+/** What a start asks for: study, or play at a medal. */
 export interface StartRequest { mode: Mode; medal: Medal }
 
-/** Title scene. PLAY and STUDY each open their choices in place, pushing the other out: PLAY the
- * medals, STUDY a single start slab. Tapping the open one again closes it.
- * Events: open-where, open-licenses, start (detail: StartRequest). */
+/** Title scene. The map is the area picker: tap an island to play only there, tap it again for all
+ * of Indonesia; drag to look around. PLAY opens the medals in place; STUDY starts right away.
+ * Events: pick (detail: island or null), open-licenses, start (detail: StartRequest). */
 export class IgTitle extends LightElement {
   static properties = {
     world: { attribute: false }, choices: { attribute: false }, starting: { type: Boolean }, active: { type: Boolean },
@@ -35,73 +23,75 @@ export class IgTitle extends LightElement {
   declare starting: boolean;
   /** the scene is on screen */
   declare active: boolean;
-  /** which mode's choices are showing */
-  declare open: Mode | null;
+  /** the medals are showing */
+  declare open: boolean;
+  private map: TitleMap | null = null;
 
   constructor() {
     super();
     this.world = null;
     this.starting = false;
     this.active = true;
-    this.open = null;
+    this.open = false;
   }
 
   updated(changed: Map<string, unknown>) {
     if (changed.has('active') && this.active) {
-      this.open = null;
+      this.open = false;
       this.querySelectorAll('.picked').forEach(m => m.classList.remove('picked'));
     }
+    const svgEl = this.querySelector<SVGSVGElement>('#art');
+    if (this.world && svgEl && !this.map) {
+      this.map = new TitleMap(svgEl, this.world.geo.bbox);
+      this.map.onTap = i => this.emit<IslandId | null>('pick', this.choices.island === i ? null : i);
+      this.camera(0);
+    } else if (this.map && (changed.has('choices') || changed.has('open'))) this.camera();
+  }
+
+  /** The picked island fills the view; otherwise the medals look at Sumatra and Java, or home. */
+  private camera(ms = 700) {
+    const m = this.map!, i = this.choices.island;
+    m.goTo(i ? m.around([i]) : this.open ? m.around(['sumatra', 'java']) : m.around([]), ms);
   }
 
   private art() {
     const w = this.world;
     if (!w) return null;
-    const all = this.choices.regions.size === w.regionIds.length;
-    const on = new Set(all ? [] : [...this.choices.regions].map(r => w.islandOf(r)));
-    return svg`<path class="x" d=${w.geo.context}></path>${Object.entries(w.geo.islands).map(([k, d]) => svg`<path class=${on.has(k) ? 'i on' : 'i'} d=${d}></path>`)}`;
+    const pick = this.choices.island, g = w.geo;
+    return svg`<path class="x" d=${g.context}></path><path class="x" d=${g.other_land}></path>
+      ${Object.values(g.islands).map(d => svg`<path class="isl" d=${d}></path>`)}
+      ${Object.entries(g.regions).map(([r, d]) => svg`<path class=${pick && w.islandOf(r) !== pick ? 'rg off' : 'rg'} d=${d}></path>`)}`;
   }
 
-  private go(mode: Mode, medal: Medal = 'gold') {
+  private go(e: Event, mode: Mode, medal: Medal = 'gold') {
+    (e.currentTarget as HTMLElement).classList.add('picked');
     this.emit<StartRequest>('start', { mode, medal });
   }
 
   render() {
     const { world, choices, open } = this;
-    const ready = !!world && !this.starting && choices.regions.size > 0;
-    const note = !world || this.starting ? 'LOADING…' : choices.regions.size ? '' : 'PICK A REGION';
-    const pick = (e: Event) => (e.currentTarget as HTMLElement).classList.add('picked');
-    const shows = (m: Mode | null) => m === open;
-    /** a fold grows or collapses with its content; off folds take no focus */
+    const ready = !!world && !this.starting;
+    const where = choices.island && world ? world.islandName(choices.island) : 'All Indonesia';
     const fold = (on: boolean, body: unknown, cls = '') => html`<div class="fold ${cls} ${on ? 'on' : ''}" ?inert=${!on}><div>${body}</div></div>`;
-    const modeSlab = (m: Mode, label: string) => html`
-      <button class="slab mode ${m}" id=${m === 'game' ? 'play' : 'study'} ?disabled=${!ready} aria-expanded=${shows(m)}
-        @click=${() => { this.open = shows(m) ? null : m }}>
-        <b>${label}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>`;
+    const chevron = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const medal = (m: Medal, i: number) => html`
-      <button class="slab medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready} @click=${(e: Event) => { pick(e); this.go('game', m) }}>
-        <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${medalRule(m)}</span>
+      <button class="slab medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready} @click=${(e: Event) => this.go(e, 'game', m)}>
+        <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${MEDALS[m].who}</span>
       </button>`;
     return html`
       <section class="scene" id="title" ?hidden=${!this.active}>
         <div class="hero">
-          <svg id="art" aria-hidden="true" viewBox="0 20 1400 690" preserveAspectRatio="xMidYMin meet">${this.art()}</svg>
+          <svg id="art" viewBox="330 60 820 560" preserveAspectRatio="xMidYMin meet" aria-label="Tap an island to play only there">${this.art()}</svg>
+          <p class="tag" id="whereTag">${where}</p>
           <button class="lic" @click=${() => this.emit('open-licenses')}>Sources &amp; licenses</button>
           <h1><span>Indo</span><span>Guessr</span></h1>
         </div>
-        <button class="range" id="openWhere" aria-haspopup="dialog" @click=${() => this.emit('open-where')}>
-          <span>Where</span><span id="whereSum">${whereSummary(world, choices.regions)}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-        <div class="launch" data-open=${open ?? ''}>
-          ${fold(open !== 'learn', modeSlab('game', 'Play'))}
-          ${fold(open === 'game', html`<div role="group" aria-label="Medal">${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>`, 'choices')}
-          ${fold(open !== 'game', modeSlab('learn', 'Study'))}
-          ${fold(open === 'learn', html`
-            <button class="slab go" id="studyGo" style="--i:0" ?disabled=${!ready} @click=${(e: Event) => { pick(e); this.go('learn') }}>
-              <b>Start</b><span>No HP · no timer · clues shown</span>
-            </button>`, 'choices')}
-          ${note ? html`<p class="note" id="note">${note}</p>` : null}
+        <div class="launch">
+          <button class="slab mode play ${open ? 'sel' : ''}" id="play" ?disabled=${!ready} aria-expanded=${open}
+            @click=${() => { this.open = !open }}><b>Play</b>${chevron}</button>
+          ${fold(open, html`<div role="group" aria-label="Medal">${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>`, 'choices')}
+          ${fold(!open, html`<button class="slab mode study" id="study" ?disabled=${!ready} @click=${(e: Event) => this.go(e, 'learn')}><b>Study</b>${chevron}</button>`)}
+          ${!world || this.starting ? html`<p class="note" id="note">LOADING…</p>` : null}
         </div>
       </section>`;
   }

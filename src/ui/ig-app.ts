@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import type { RegionId } from '../data/types';
+import type { IslandId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
 import { HintReader } from '../game/hints';
 import { MEDALS } from '../game/scoring';
@@ -32,7 +32,7 @@ export class IgApp extends LightElement {
   declare choices: Choices;
   declare scene: Scene;
   declare starting: boolean;
-  declare dialog: 'where' | 'licenses' | 'over' | null;
+  declare dialog: 'licenses' | 'over' | null;
   declare failed: boolean;
   declare session: Session | null;
   /** the slab wipe between title and game: covering, uncovering, or none */
@@ -42,7 +42,7 @@ export class IgApp extends LightElement {
   constructor() {
     super();
     this.world = null;
-    this.choices = { regions: new Set() };
+    this.choices = { island: null };
     this.scene = 'title';
     this.starting = false;
     this.dialog = null;
@@ -55,7 +55,7 @@ export class IgApp extends LightElement {
     super.connectedCallback();
     loadWorld().then(w => {
       this.reader = new HintReader(w);
-      this.choices = loadChoices(w.regionIds);
+      this.choices = loadChoices(w.islandIds);
       this.world = w;
     }).catch(err => { console.error(err); this.failed = true });
     addEventListener('keydown', this.onKey);
@@ -75,17 +75,16 @@ export class IgApp extends LightElement {
 
   /** The map view a run starts from: the picked islands, or all of Indonesia. */
   private homeView(): ViewBox {
-    const w = this.world!, picked = this.choices.regions;
-    if (picked.size === w.regionIds.length) return [...WHOLE_MAP];
-    const islands = new Set([...picked].map(r => w.islandOf(r)));
-    return viewAround([...islands].map(i => w.geo.bbox[i]).filter(Boolean));
+    const w = this.world!, island = this.choices.island;
+    return island ? viewAround([w.geo.bbox[island]]) : [...WHOLE_MAP];
   }
 
   /** AGAIN repeats the last run's mode and medal. */
   private last: StartRequest = { mode: 'game', medal: 'gold' };
 
   private async start(req: StartRequest = this.last) {
-    const w = this.world!, pool = w.rows.filter(row => this.choices.regions.has(w.regionOfRow(row)));
+    const w = this.world!, island = this.choices.island;
+    const pool = island ? w.rows.filter(row => w.islandOf(w.regionOfRow(row)) === island) : w.rows;
     if (!pool.length || this.starting) return;
     this.last = req;
     this.dialog = null;
@@ -116,11 +115,9 @@ export class IgApp extends LightElement {
     if (this.failed) return html`<section class="scene" id="title"><div class="launch"><p class="note">COULD NOT LOAD</p></div></section>`;
     return html`
       <ig-title .world=${w} .choices=${this.choices} ?starting=${this.starting} ?active=${this.scene === 'title'}
-        @open-where=${() => { this.dialog = 'where' }} @open-licenses=${() => { this.dialog = 'licenses' }}
+        @pick=${(e: CustomEvent<IslandId | null>) => this.setChoices({ island: e.detail })} @open-licenses=${() => { this.dialog = 'licenses' }}
         @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)}></ig-title>
       ${w ? html`<ig-game .world=${w} ?active=${this.scene === 'game'} @home=${() => this.toTitle()} @over=${() => { this.dialog = 'over' }}></ig-game>` : null}
-      ${w ? html`<ig-where .world=${w} .regions=${this.choices.regions} ?open=${this.dialog === 'where'}
-        @change=${(e: CustomEvent<Set<RegionId>>) => this.setChoices({ regions: e.detail })} @close=${() => { this.dialog = null }}></ig-where>` : null}
       <ig-licenses ?open=${this.dialog === 'licenses'} @close=${() => { this.dialog = null }}></ig-licenses>
       <ig-game-over ?open=${this.dialog === 'over'} .rounds=${this.session?.rounds ?? 0} .medal=${this.session?.medal ?? 'gold'} .distances=${this.session?.distances ?? []}
         @again=${() => this.start()} @home=${() => this.toTitle()}></ig-game-over>

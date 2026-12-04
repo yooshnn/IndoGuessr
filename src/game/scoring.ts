@@ -8,13 +8,12 @@ export const POINTS_MAX = 5000;
  * round of 3,000 and 4,500 points, score = 5000·e^(−10·d/D)) on a map the size of our locations
  * (D ≈ 4,030 km: 206 and 43 km). Platinum is GeoGuessr's perfect score: anything outside costs. */
 export type Medal = 'silver' | 'gold' | 'platinum';
-export const MEDALS: Record<Medal, { name: string; zeroKm: number }> = {
-  silver: { name: 'Silver', zeroKm: 200 },
-  gold: { name: 'Gold', zeroKm: 50 },
-  platinum: { name: 'Platinum', zeroKm: 0 },
+/** `who` is who the medal is for, as the title shows it. */
+export const MEDALS: Record<Medal, { name: string; zeroKm: number; who: string }> = {
+  silver: { name: 'Silver', zeroKm: 200, who: 'Beginner' },
+  gold: { name: 'Gold', zeroKm: 50, who: 'Tourist' },
+  platinum: { name: 'Platinum', zeroKm: 0, who: 'Indonesian' },
 };
-/** The medal's rule in a few words, for the title and GAME OVER. */
-export const medalRule = (m: Medal): string => MEDALS[m].zeroKm ? `±0 at ${MEDALS[m].zeroKm} km out` : 'Inside only';
 
 const HEAL_MAX = 1000, HIT_MAX = -2000;
 /** Platinum costs 1000 HP where Gold costs nothing, and something however close. */

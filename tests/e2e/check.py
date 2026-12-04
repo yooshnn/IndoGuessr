@@ -47,17 +47,31 @@ async def guess(pg):
 async def study(p, dist, w, h, shots):
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
-    # area picker: pick Java only, then everything again
-    await pg.click('#openWhere')
-    await pg.click('.wbtns button:nth-child(2)')   # NONE
-    if not await pg.locator('#note').count() or await pg.locator('#note').text_content() != 'PICK A REGION' \
-            or not await pg.locator('#play[disabled]').count():
-        problems.append('NONE did not empty the picker')
-    await pg.click('.wbtns button:nth-child(1)')
-    await pg.click('#closeWhere')
+    # the title map picks the area: tap Java for Java only, tap it again for everything
+    await pg.wait_for_timeout(900)
+    java = await pg.evaluate("()=>{const s=document.getElementById('art');const p=new DOMPoint(650,540).matrixTransform(s.getScreenCTM());return [p.x,p.y]}")
+    await pg.mouse.click(*java)
+    await pg.wait_for_timeout(800)
+    if (await pg.locator('#whereTag').text_content()).strip() != 'Java':
+        problems.append('tapping Java did not pick it')
+    if shots:
+        await pg.screenshot(path=f'{shots}/title_java_{w}x{h}.png')
+    java = await pg.evaluate("()=>{const s=document.getElementById('art');const p=new DOMPoint(650,540).matrixTransform(s.getScreenCTM());return [p.x,p.y]}")
+    await pg.mouse.click(*java)
+    await pg.wait_for_timeout(800)
+    if (await pg.locator('#whereTag').text_content()).strip() != 'All Indonesia':
+        problems.append('tapping Java again did not go back to all')
+    # dragging the map past its edge pulls back
+    await pg.mouse.move(w / 2, 200)
+    await pg.mouse.down()
+    for x in range(int(w / 2), int(w / 2) + 600, 20):
+        await pg.mouse.move(x, 200)
+    await pg.mouse.up()
+    await pg.wait_for_timeout(700)
+    vb = await pg.evaluate("()=>document.getElementById('art').getAttribute('viewBox').split(' ').map(Number)")
+    if vb[0] < -21:
+        problems.append(f'map did not spring back after dragging past the edge ({vb[0]:.0f})')
     await pg.click('#study')
-    await pg.wait_for_timeout(500)
-    await pg.click('#studyGo')
     await pg.wait_for_selector('#guess:not([hidden])')
     # the game scene must actually show: the map's middle is not covered by a dark layer
     await pg.wait_for_timeout(900)

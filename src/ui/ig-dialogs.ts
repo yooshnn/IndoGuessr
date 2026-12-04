@@ -1,56 +1,6 @@
 import { html } from 'lit';
-import type { World } from '../data/world';
 import { LightElement } from './base';
 
-/** Area picker: whole islands or single regions. Events: change (detail: Set of region ids), close. */
-export class IgWhere extends LightElement {
-  static properties = { world: { attribute: false }, regions: { attribute: false }, open: { type: Boolean } };
-  declare world: World;
-  declare regions: Set<string>;
-  declare open: boolean;
-
-  constructor() { super(); this.open = false }
-
-  private set(next: Set<string>) { this.emit('change', next) }
-
-  private toggleIsland(i: string) {
-    const rs = this.world.regionsOn(i), all = rs.every(r => this.regions.has(r)), next = new Set(this.regions);
-    rs.forEach(r => all ? next.delete(r) : next.add(r));
-    this.set(next);
-  }
-
-  private toggleRegion(r: string) {
-    const next = new Set(this.regions);
-    next.has(r) ? next.delete(r) : next.add(r);
-    this.set(next);
-  }
-
-  updated(changed: Map<string, unknown>) {
-    if (changed.has('open') && this.open) this.querySelector<HTMLElement>('#closeWhere')?.focus({ preventScroll: true });
-  }
-
-  render() {
-    if (!this.world) return null;
-    const w = this.world, close = () => this.emit('close');
-    return html`
-      <div class="ov" id="whereOv" ?hidden=${!this.open} @click=${(e: Event) => e.target === e.currentTarget && close()}>
-        <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="whereH">
-          <h2 id="whereH">Where</h2>
-          <div id="wgrid">${w.islandIds.map(i => {
-            const rs = w.regionsOn(i), c = rs.filter(r => this.regions.has(r)).length;
-            const state = c === rs.length ? 'true' : c ? 'mixed' : 'false';
-            return html`<div class="wg">
-              <button class="wi" aria-pressed=${state} @click=${() => this.toggleIsland(i)}><i>${c === rs.length ? '✓' : c ? '–' : ''}</i>${w.islandName(i)}</button>
-              ${rs.length > 1 ? html`<div class="isles">${rs.map(r => html`<button data-r=${r} aria-pressed=${this.regions.has(r)} @click=${() => this.toggleRegion(r)}>${w.regionName(r)}</button>`)}</div>` : null}
-            </div>`;
-          })}</div>
-          <div class="wbtns"><button @click=${() => this.set(new Set(w.regionIds))}>ALL</button><button @click=${() => this.set(new Set())}>NONE</button></div>
-          <button class="dclose" id="closeWhere" @click=${close}>DONE</button>
-        </div>
-      </div>`;
-  }
-}
-customElements.define('ig-where', IgWhere);
 
 /** Sources and licenses. Event: close. */
 export class IgLicenses extends LightElement {

@@ -13,7 +13,8 @@ Play: https://yooshnn.github.io/indoguessr/
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.
-- **Where**: pick any set of regions to be asked about.
+- **Where**: the title map is the picker. Tap an island to be asked only there, tap it again for all
+  of Indonesia; drag the map to look around. Land without Street View coverage is drawn darker.
 
 ## Layout
 

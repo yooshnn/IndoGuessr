@@ -1,29 +1,18 @@
-import type { RegionId } from '../data/types';
+import type { IslandId } from '../data/types';
 
-/** What the player picked on the title screen, kept between visits. */
-export interface Choices { regions: Set<RegionId> }
+/** What the player picked on the title screen, kept between visits: one island, or all (null). */
+export interface Choices { island: IslandId | null }
 
-const KEY_REGIONS = 'ig-sel';
-// Bangka Belitung was part of South Sumatra until it became its own region
-const KEY_BABEL = 'ig-babel';
+const KEY_ISLAND = 'ig-isl';
 
-export function loadChoices(all: RegionId[]): Choices {
-  const choices: Choices = { regions: new Set(all) };
+export function loadChoices(islands: IslandId[]): Choices {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY_REGIONS) || 'null');
-    if (Array.isArray(saved)) {
-      choices.regions = new Set(saved.filter((r): r is string => typeof r === 'string' && all.includes(r)));
-      if (!localStorage.getItem(KEY_BABEL)) {
-        if (choices.regions.has('sumsel')) choices.regions.add('babel');
-        localStorage.setItem(KEY_BABEL, '1');
-      }
-    }
+    const saved = localStorage.getItem(KEY_ISLAND);
+    if (saved && islands.includes(saved)) return { island: saved };
   } catch { /* storage off: defaults */ }
-  return choices;
+  return { island: null };
 }
 
 export function saveChoices(c: Choices): void {
-  try {
-    localStorage.setItem(KEY_REGIONS, JSON.stringify([...c.regions]));
-  } catch { /* storage off */ }
+  try { localStorage.setItem(KEY_ISLAND, c.island ?? '') } catch { /* storage off */ }
 }

@@ -1,6 +1,16 @@
 /* Title scene: hero map, area picker button, PLAY (opens the medals in place) and STUDY */
 #title .hero{flex:1;min-height:190px;background:var(--red);color:#fff;position:relative;isolation:isolate;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-#title .hero svg{position:absolute;inset:8% -6% 22% -6%;width:112%;height:70%;z-index:0}
+/* the island map fills the hero above the slab: drag it, tap an island to play only there */
+#title .hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:grab}
+#title .hero svg.drag{cursor:grabbing}
+#title .hero .x{fill:var(--deep)}
+/* an island not picked: one black shape with a red outline, no inner borders */
+#title .hero .isl{fill:var(--ink);stroke:var(--red);stroke-width:1.4;vector-effect:non-scaling-stroke}
+/* picked (or all): white regions with their borders */
+#title .hero .rg{fill:#fff;stroke:#e8a9ab;stroke-width:.8;vector-effect:non-scaling-stroke;transition:opacity .25s}
+#title .hero .rg.off{opacity:0}
+#title .tag{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));left:14px;padding:9px 18px;color:#fff;font:400 18px/1 Anton,sans-serif;text-transform:uppercase;transform:rotate(-3deg);isolation:isolate;pointer-events:none}
+#title .tag::before{content:'';position:absolute;inset:0;background:var(--ink);transform:skewX(-14deg);z-index:-1;box-shadow:5px 5px 0 var(--deep)}
 /* a black slab slashes across the hero behind the title as the scene opens */
 #title .hero::before{content:'';position:absolute;left:-30%;right:-30%;bottom:4%;height:44%;background:var(--ink);z-index:1;transform:rotate(-11deg);pointer-events:none;animation:slash .5s cubic-bezier(.7,0,.2,1) .1s both}
 @keyframes slash{from{transform:translateX(-140%) rotate(-11deg)}}
@@ -8,29 +18,13 @@
 #title h1 span+span{animation-delay:.08s}
 @keyframes inlet{from{transform:translateX(-120%) skewX(-25deg)}}
 #title h1{transform:rotate(-3deg)}
-#title:has(.launch:not([data-open=""])) h1{animation:jolt .32s ease-out}
+#title:has(.slab.play.sel) h1{animation:jolt .32s ease-out}
 @keyframes jolt{35%{transform:translateX(10px) skewX(-12deg) rotate(-4deg)}}
-#title .hero .i{fill:#fff}#title .hero .x{fill:var(--deep)}#title .hero .on{fill:var(--ink)}
-#title h1{position:relative;z-index:2;transform-origin:left bottom;transition:transform .3s;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
-#title .lic{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
-.range{display:flex;align-items:center;gap:10px;width:100%;border-bottom:3px solid var(--ink);padding:12px 14px;min-height:54px;text-align:start}
-.range>span:first-child{font:400 17px/1 Anton,sans-serif;text-transform:uppercase}
-.range #whereSum{flex:1;font:400 17px/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);text-align:end}
-.range svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wg{border-top:2px solid #eee;padding:10px 0 8px}
-.wg:first-of-type{border-top:0}
-.wi{font:400 20px/1 Anton,sans-serif;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:32px}
-.wi i{width:20px;height:20px;border:3px solid var(--ink);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px}
-.wi[aria-pressed=true] i{background:var(--red);border-color:var(--red);color:#fff}
-.wi[aria-pressed=mixed] i{background:#ffd6d6;border-color:var(--red)}
-.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.wbtns button{border:3px solid var(--ink);font:400 18px Anton,sans-serif;padding:9px;border-radius:10px}
-.isles{display:flex;flex-wrap:wrap;gap:6px}
-.isles button{border:3px solid var(--ink);border-radius:999px;padding:6px 13px;font:400 16px Anton,sans-serif;text-transform:uppercase;min-height:40px}
-.isles button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#title h1{position:relative;z-index:3;pointer-events:none;transform-origin:left bottom;transition:transform .3s;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
+#title .lic{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
 
-/* the launch panel: tilted slabs on a red halftone. PLAY and STUDY each open their choices in place
-   and push the other one out to the right; a fold grows and collapses with its slab. */
+/* the launch panel: tilted black slabs on a red halftone. PLAY opens the medals in place and pushes
+   STUDY out to the right; a fold grows and collapses with its slab. The open slab turns white. */
 .launch{flex:none;background:var(--red) radial-gradient(rgb(0 0 0/.2) 1.3px,transparent 1.7px) 0 0/9px 9px;border-top:5px solid var(--ink);padding:4px 0 calc(16px + env(safe-area-inset-bottom));overflow:hidden}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.3,0,.2,1)}
 .fold.on{grid-template-rows:1fr}
@@ -47,19 +41,15 @@
 .slab.mode b{font-size:46px;letter-spacing:.03em}
 .slab.mode svg{width:30px;height:30px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 .slab.mode[aria-expanded=true] svg{transform:rotate(90deg)}
-.slab.game{--r:-2.5deg;--x:10px}
-.slab.learn{--r:1.8deg;--x:28px;color:var(--ink)}
-.slab.learn::before{background:#fff;box-shadow:7px 7px 0 var(--ink)}
+.slab.play{--r:-2.5deg;--x:10px}
+.slab.study{--r:1.8deg;--x:28px}
+.slab.sel{color:var(--ink)}.slab.sel::before{background:#fff;box-shadow:7px 7px 0 var(--ink)}
 .slab.medal:nth-of-type(1){--r:-1.5deg;--x:30px}.slab.medal:nth-of-type(2){--r:1.2deg;--x:42px}.slab.medal:nth-of-type(3){--r:-1deg;--x:34px}
-.slab.go{--r:-1.5deg;--x:40px}
-.slab.go b{font-size:34px}
 /* picked (and hovered, where there is hover): the slab flips to white */
 .slab.picked,.slab:focus-visible{color:var(--ink)}
 .slab.picked::before,.slab:focus-visible::before{background:#fff;box-shadow:7px 7px 0 var(--ink)}
-.slab.learn.picked,.slab.learn:focus-visible{color:#fff}.slab.learn.picked::before,.slab.learn:focus-visible::before{background:var(--ink)}
 .slab:focus-visible{outline:0}
-@media (hover:hover){.slab:not(:disabled):hover{color:var(--ink)}.slab:not(:disabled):hover::before{background:#fff;box-shadow:7px 7px 0 var(--ink)}
-  .slab.learn:not(:disabled):hover{color:#fff}.slab.learn:not(:disabled):hover::before{background:var(--ink)}}
+@media (hover:hover){.slab:not(:disabled):hover{color:var(--ink)}.slab:not(:disabled):hover::before{background:#fff;box-shadow:7px 7px 0 var(--ink)}}
 .slab.picked{animation:pick .3s ease-out forwards}
 @keyframes pick{40%{transform:scale(1.1) rotate(-4deg)}100%{transform:scale(1.04) rotate(-3deg)}}
 /* medals: the disc and the name in the medal's own bright colour */
