@@ -418,7 +418,8 @@ const WORDS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',T
  Pesisir:'해안',Pantai:'해변',Laut:'바다',Tanah:'땅',Gunung:'산',Bukit:'언덕',Batu:'돌',Air:'물',Banyu:'물(자와어)',Danau:'호수',
  Lebak:'저지대',Padang:'들판',Rawa:'늪',Kota:'도시',Baru:'새',Lama:'옛',Raya:'큰',Besar:'큰',Kecil:'작은',Tinggi:'높은',Mas:'금',
  'Lima Puluh':'50',Seribu:'천(1000)',Tiga:'3',Dua:'2'};
-// names shared by several regencies: an island, river or region; one name covers a whole cluster
+// names shared by several regencies: an island, river or region; one name covers a whole cluster.
+// Used on regency names only: the same word in a district name elsewhere (Way Serdang in Lampung) would mislead.
 const ANCHOR={Aceh:'아체(도)',Lampung:'람풍(도)',Bengkulu:'븡쿨루(도)',Lombok:'롬복섬',Sumbawa:'숨바와섬',Sumba:'숨바섬',Flores:'플로레스섬',
  Timor:'티모르섬',Nias:'니아스섬',Bangka:'방카섬',Belitung:'블리퉁섬',Halmahera:'할마헤라섬',Buton:'부톤섬',Muna:'무나섬',Selayar:'슬라야르섬',
  Bintan:'빈탄섬',Karimun:'카리문섬',Lingga:'링가 제도',Natuna:'나투나 제도',Anambas:'아남바스 제도',Simeulue:'시믈루에섬(아체)',Mentawai:'믄타와이 제도(서수마트라)',
@@ -428,15 +429,15 @@ const ANCHOR={Aceh:'아체(도)',Lampung:'람풍(도)',Bengkulu:'븡쿨루(도)'
  Komering:'코므링강(남수마트라)',Indragiri:'인드라기리강(리아우)',Rokan:'로칸강(리아우)',Kampar:'캄파르강(리아우)','Batang Hari':'바탕하리강(잠비)',
  Konawe:'코나웨(남동 술라웨시)',Kolaka:'콜라카(남동 술라웨시)',Mamuju:'마무주(서술라웨시)',Manggarai:'망가라이(플로레스 서부)',
  Pasaman:'파사만(서수마트라)',Solok:'솔록(서수마트라)',Gayo:'가요 고원(아체)',Kotawaringin:'코타와링인(중부 칼리만탄)'};
-function glossOf(name){
+function glossOf(name,anchors){
   const w=name.split(/[\s-]+/),out=[];
   for(let i=0;i<w.length;i++){
     const two=w[i]+' '+(w[i+1]||'');
-    if(ANCHOR[two]){out.push(`${two}=${ANCHOR[two]}`);i++;continue}
-    if(ANCHOR[w[i]]){out.push(`${w[i]}=${ANCHOR[w[i]]}`);continue}
-    if(WORDS[two]){out.push(`${two}=${WORDS[two]}`);i++;continue}
-    if(WORDS[w[i]])out.push(`${w[i]}=${WORDS[w[i]]}`);
-    else{const m=['Banyu','Batu','Kota','Gunung','Tanah','Padang','Sungai','Muara','Kuala','Tanjung'].find(k=>w[i].startsWith(k)&&w[i].length>k.length+2);if(m)out.push(`${m}=${WORDS[m]}`)}
+    if(anchors&&ANCHOR[two]){out.push([two,ANCHOR[two]]);i++;continue}
+    if(anchors&&ANCHOR[w[i]]){out.push([w[i],ANCHOR[w[i]]]);continue}
+    if(WORDS[two]){out.push([two,WORDS[two]]);i++;continue}
+    if(WORDS[w[i]])out.push([w[i],WORDS[w[i]]]);
+    else{const m=['Banyu','Batu','Kota','Gunung','Tanah','Padang','Sungai','Muara','Kuala','Tanjung'].find(k=>w[i].startsWith(k)&&w[i].length>k.length+2);if(m)out.push([m,WORDS[m]])}
   }
   return out;
 }
@@ -554,12 +555,15 @@ function makeQ(L){
   q.shown={kab:txt.includes(kab)&&K,prov:q.parts.prov&&txt.includes(q.parts.prov.replace('Provinsi ',''))?q.parts.prov:null,
     desa:desa&&txt.includes(desa)?desa:null,kec:C&&txt.includes(kec)?kec:null};
   q.clues=cluesOf(q);
+  const seen=new Set();q.gloss=[];
+  [q.shown.kab&&kab,q.shown.kec&&kec,q.shown.desa&&desa,...(txt.includes('Dapil')?nb:[])].filter(Boolean)
+    .forEach(nm=>glossOf(nm,nm===kab).forEach(([w,m])=>{if(!seen.has(w)){seen.add(w);q.gloss.push([w,m])}}));
   return q;
 }
 function cluesOf(q){
   const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
-  if(s.kab){const g=glossOf(q.kab),r=q.kabRule,kk=q.kind==='k'?'군':'시';
-    const bits=[...(g.length?[g.join(', ')]:[]),...(r?[`${r.pat.replace(/ · /g,'/')}: ${r.meaning}`]:[])];
+  if(s.kab){const r=q.kabRule,kk=q.kind==='k'?'군':'시';
+    const bits=r?[`${r.pat.replace(/ · /g,'/')}: ${r.meaning}`]:[];
     c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${kk}`+(bits.length?` · ${bits.join(' · ')}`:''),hint:`${kk} 이름`+(bits.length?` · ${bits.join(' · ')}`:'')})}
   if(s.prov){const ab=s.prov===P[1];
     if(s.kab&&!ab){}// the regency line already names the province
@@ -773,7 +777,8 @@ function finish(){
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
   const clue=cur.clues.length?cur.clues.slice(0,3).map(c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span></div>`).join('')
     :`<div class="cl"><span>지역 단서 없음</span></div>`;
-  $('clue').innerHTML=sign+clue+`<div class="tip"><b>TIP</b> ${rnd(TIPS)}</div>`;
+  const tip=cur.gloss.length?cur.gloss.map(([w,m])=>`<b>${esc(w)}</b> ${esc(m)}`).join(' · '):rnd(TIPS);
+  $('clue').innerHTML=sign+clue+`<div class="tip"><b>TIP</b> ${tip}</div>`;
   const dead=!learn()&&st.hp<=0;$('next').textContent=dead?'RESULTS':'NEXT';
   $('res').hidden=false;
   fitRes();
@@ -814,12 +819,12 @@ function finish(){
   });
   $('next').focus({preventScroll:true});
 }
-// keep the result panel on one screen: drop the tip, then tighten the card, then the third clue
+// keep the result panel on one screen: tighten the card, then show two clues, then drop the tip
 function fitRes(){
   const r=$('res'),c=$('clue');if(r.hidden)return;
   c.classList.remove('tight','notip','two');
   const over=()=>r.scrollHeight-r.clientHeight>1;
-  for(const k of ['notip','tight','two']){if(!over())break;c.classList.add(k)}
+  for(const k of ['tight','two','notip']){if(!over())break;c.classList.add(k)}
 }
 addEventListener('resize',()=>{if(cur&&cur.answered)fitRes()});
 // tap a place name on the result: outline that area and zoom to it with room around it
