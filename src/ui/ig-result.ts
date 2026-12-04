@@ -4,7 +4,7 @@ import type { Question } from '../game/question';
 import type { RoundResult } from '../game/session';
 import { countUp, fmt, reducedMotion } from '../lib/format';
 
-const COUNT_MS = 500, POP_MS = 260;
+const COUNT_MS = 500, RUN_MS = 380, POP_MS = 200;
 import { LightElement } from './base';
 import { chip, regionTag, ruby, segments } from './text';
 
@@ -60,7 +60,13 @@ export class IgResult extends LightElement {
     if (r.km == null) km.textContent = 'TIME';
     else countUp(km, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), ms, fmt);
     await new Promise(done => setTimeout(done, ms));
+    // the distance converts: the chip stamps in and its number runs up to the damage, then punches
+    const value = this.learn ? r.points : Math.abs(r.delta);
+    const sign = this.learn ? '' : r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±', unit = this.learn ? ' PTS' : '';
     chip.classList.add('shown');
+    countUp(chip, value, reducedMotion() ? 0 : RUN_MS, v => `${sign}${fmt(v)}${unit}`);
+    await new Promise(done => setTimeout(done, reducedMotion() ? 0 : RUN_MS));
+    chip.classList.add('punch');
     await new Promise(done => setTimeout(done, reducedMotion() ? 0 : POP_MS));
     return chip;
   }

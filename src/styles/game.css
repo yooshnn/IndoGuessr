@@ -90,3 +90,6 @@
 .pick0 .m[data-c="0"]{background:#FAC775}.pick1 .m[data-c="1"]{background:#9FE1CB}.pick2 .m[data-c="2"]{background:#CECBF6}
 .pick3 .m[data-c="3"]{background:#F5C4B3}.pick4 .m[data-c="4"]{background:#B5D4F4}.pick5 .m[data-c="5"]{background:#FAC775}
 .pick6 .m[data-c="6"]{background:#9FE1CB}.pick7 .m[data-c="7"]{background:#CECBF6}
+/* the HP bar takes the damage chip */
+.hp.hit{animation:hphit .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hphit{0%{transform:scale(1)}30%{transform:scale(1.18,.86)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}

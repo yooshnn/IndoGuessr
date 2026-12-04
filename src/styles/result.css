@@ -11,7 +11,10 @@
 .dmg.up{background:var(--yel);color:var(--ink)}
 /* hidden until the distance has counted up, then stamped in */
 .dmg:not(.shown){visibility:hidden}
-.dmg.shown{animation:slam .26s ease-out both}
+.dmg.shown{animation:slam .26s ease-out both;font-variant-numeric:tabular-nums}
+/* the number has run up to the damage: one hard beat before it flies */
+.dmg.punch{animation:punch .2s ease-out both}
+@keyframes punch{0%{transform:scale(1) rotate(-3deg)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(1.15) rotate(-3deg)}}
 /* the copy that flies to the HP bar */
 .dmg.flying{position:fixed;z-index:30;margin:0;pointer-events:none;will-change:transform}
 .where{border-top:2px solid rgb(255 255 255/.35);padding-top:8px}

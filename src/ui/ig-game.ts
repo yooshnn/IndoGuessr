@@ -218,6 +218,7 @@ export class IgGame extends LightElement {
       game.classList.remove('shake'); void game.offsetWidth; game.classList.add('shake');
     } else if (delta > 0) fx.className = 'fx heal';
     hp.classList.toggle('heal', delta > 0);
+    hp.classList.remove('hit'); void hp.offsetWidth; hp.classList.add('hit');
   }
 
   /** Sends a copy of `from` in an arc onto `to`. */
@@ -236,7 +237,8 @@ export class IgGame extends LightElement {
       { transform: `translate(${dx * .35}px,${dy * .35 - 50}px) scale(1.3)`, offset: .4 },
       { transform: `translate(${dx}px,${dy}px) scale(.7)` },
     ], { duration: 560, easing: 'cubic-bezier(.45,0,.8,.6)' });
-    return flight.finished.then(() => { copy.remove(); from.style.visibility = '' });
+    // the chip is spent on the hit: it does not come back to the result
+    return flight.finished.then(() => copy.remove());
   }
 
   private flash(text: string) {
