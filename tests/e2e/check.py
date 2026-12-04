@@ -76,7 +76,9 @@ async def study(p, dist, w, h, shots):
         if not zoomed and await pg.locator('#clue .rg').count():
             if shots:
                 await pg.screenshot(path=f'{shots}/result_{w}x{h}.png')
-            await pg.click('#clue .rg')
+            # a tag can wrap over two lines; tap its first line, as a finger would
+            r = await pg.evaluate("()=>{const b=document.querySelector('#clue .rg').getClientRects()[0];return [b.x+b.width/2,b.y+b.height/2]}")
+            await pg.mouse.click(*r)
             await pg.wait_for_timeout(900)
             if not await pg.locator('#map .hl').count():
                 problems.append('region tag did not outline anything')
