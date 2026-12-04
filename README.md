@@ -91,6 +91,12 @@ direction signs were not seen and are not used.
 A village name that carries a pattern counted for another region is never put on a sign; a district
 name like that appears only next to its regency name. So a sign never teaches the wrong place.
 
+Study mode uses those shares throughout. Play mode gets harder round by round (`src/game/difficulty.ts`):
+the share of signs with a meta and the share with the regency name both start at 100%, ease down along
+S-curves (meta first, centred on round 12; regency later, centred on round 21) to 50% at round 30, then
+lose 1% a round to 0% at round 80. Each round decides both, then draws places until a sign fits. A sign
+with no regency name and no meta still carries a district or village name found in one region only.
+
 ## How hints are scored
 
 A pattern is a word from a regional language with a stated meaning (Way = river in Lampungese), a sound

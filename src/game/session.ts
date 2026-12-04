@@ -1,9 +1,10 @@
 import type { LocationRow } from '../data/types';
 import type { World } from '../data/world';
 import { km, unproject, type Point } from '../lib/geo';
-import { pick, type Rng } from '../lib/random';
+import { chance, pick, type Rng } from '../lib/random';
+import { difficulty } from './difficulty';
 import type { HintReader } from './hints';
-import { makeQuestion, type Question } from './question';
+import { makeQuestion, type Question, type Want } from './question';
 import { HP_MAX, HP_TIMEOUT, hpDelta, points } from './scoring';
 
 export type Mode = 'game' | 'learn';
@@ -20,6 +21,9 @@ export interface RoundResult {
   /** play mode and HP ran out */
   over: boolean;
 }
+
+const TRIES = 40;
+const hasMeta = (q: Question): boolean => q.clues.some(c => c.kind === 'meta');
 
 /** One run from START to GAME OVER (or HOME). No DOM in here. */
 export class Session {
@@ -38,8 +42,22 @@ export class Session {
   get learn(): boolean { return this.mode === 'learn' }
   get average(): number { return this.rounds ? this.score / this.rounds : 0 }
 
+  /** Study mode follows the survey shares. Play mode follows the difficulty curve: it decides
+   * whether this sign has a meta and the regency name, then draws places until one fits. A pool
+   * that cannot give such a sign (one region with no metas) gets the closest one. */
   nextQuestion(): Question {
-    return makeQuestion(this.world, this.reader, pick(this.rng, this.pool), this.rng);
+    const ask = () => makeQuestion(this.world, this.reader, pick(this.rng, this.pool), this.rng, want);
+    let want: Want = {};
+    if (this.learn) return ask();
+    const d = difficulty(this.rounds + 1);
+    want = { meta: chance(this.rng, d.meta), regency: chance(this.rng, d.regency) };
+    let best: Question | null = null, bestFit = -1;
+    for (let i = 0; i < TRIES && bestFit < 3; i++) {
+      const q = ask();
+      const fit = (hasMeta(q) === want.meta ? 2 : 0) + (q.shown.regency === want.regency ? 1 : 0);
+      if (fit > bestFit) [best, bestFit] = [q, fit];
+    }
+    return best!;
   }
 
   /** Scores a guess. pin is in map units, or null when time ran out. */

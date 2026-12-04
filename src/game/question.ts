@@ -50,7 +50,15 @@ const P_PROVINCE = .33;
 const P_SHORT_PROVINCE = .5;
 const P_PATTERN_VILLAGE = .7;
 
-export function makeQuestion(world: World, reader: HintReader, row: LocationRow, rng: Rng): Question {
+/** What play mode asks of a sign. Unset fields follow the survey shares above. */
+export interface Want {
+  /** show the regency name */
+  regency?: boolean;
+  /** pick a village name with a meta (true) or a plain one (false) */
+  meta?: boolean;
+}
+
+export function makeQuestion(world: World, reader: HintReader, row: LocationRow, rng: Rng, want: Want = {}): Question {
   const place = world.placeAt(row);
   const { region, regency, unit, province, provinceCode } = place;
   const city = regency.kind === 'kota';
@@ -62,18 +70,23 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
   const near = place.district.near.map(c => world.districtName(c)).filter(n => !reader.pointsAway(n, region)).slice(0, 2);
 
   // which levels go on the sign
-  let K = chance(rng, P_REGENCY);
+  let K = want.regency ?? chance(rng, P_REGENCY);
   const D = chance(rng, K ? P_VILLAGE.withRegency : P_VILLAGE.without) || (localWord && chance(rng, P_VILLAGE.localWord));
   let C = !kecAway && chance(rng, K ? P_DISTRICT.withRegency : P_DISTRICT.without);
   let desa: string | null = null, desaPattern = false;
   if (D) {
-    const p = villages.pattern.length && chance(rng, P_PATTERN_VILLAGE) ? pick(rng, villages.pattern) : null;
+    const pPattern = want.meta == null ? P_PATTERN_VILLAGE : want.meta ? 1 : 0;
+    const p = villages.pattern.length && chance(rng, pPattern) ? pick(rng, villages.pattern) : null;
     if (p) [desa, desaPattern] = [p.name, true];
     else if (villages.plain.length) desa = pick(rng, villages.plain);
     else if (villages.pattern.length) [desa, desaPattern] = [pick(rng, villages.pattern).name, true];
   }
-  // without the regency, a sign needs something else that points somewhere
-  if (!K && !(desaPattern || (C && kecPattern) || (desa && localWord))) K = true;
+  // without the regency, a sign needs something else that points somewhere. When play mode
+  // asks for no regency, a name found in one region only is enough: that is the memorising part.
+  const alone = want.regency === false;
+  const points = desaPattern || (C && kecPattern) || (desa && localWord)
+    || (alone && ((C && reader.inOneRegion(kec)) || (!!desa && reader.inOneRegion(desa))));
+  if (!K && !points) K = true;
   // a district name that points away only goes next to its regency name
   if (kecAway && K) C = chance(rng, P_DISTRICT.pointsAway);
   if (!K && !desa && !C) K = true;

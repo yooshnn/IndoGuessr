@@ -24,6 +24,21 @@ export class HintReader {
     return this.patternsIn(name).some(p => !p.regions.includes(region));
   }
 
+  private regionsByName: Map<string, Set<RegionId>> | null = null;
+
+  /** A village or district name found in one region only says where it is on its own. */
+  inOneRegion(name: string): boolean {
+    if (!this.regionsByName) {
+      const m = new Map<string, Set<RegionId>>(), { districts, regencies } = this.world.places;
+      for (const d of Object.values(districts)) {
+        const r = regencies[d.regency].region;
+        for (const n of [d.name, ...d.villages]) (m.get(n) ?? m.set(n, new Set()).get(n)!).add(r);
+      }
+      this.regionsByName = m;
+    }
+    return (this.regionsByName.get(name)?.size ?? 0) === 1;
+  }
+
   /** A district's villages, split once: names with a pattern of their own region, and plain names. */
   villagesOf(place: Place): Villages {
     let v = this.villageCache.get(place.code);
