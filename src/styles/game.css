@@ -39,7 +39,7 @@
 #game.ph .name{font-size:calc(var(--fs,64px)*.72)}
 .pre rt,.name rt{color:#ffd0d0}
 #game.ph .pre rt,#game.ph .name rt{color:#c9f2d9}
-.name rt{font-size:max(13px,.24em)}
+.name rt{font-size:max(12px,.22em)}
 .cap b,.cap i{font-style:normal;font-weight:inherit;color:var(--yel)}
 .pre i{background:var(--yel);color:var(--ink);padding:0 3px}
 .hint{margin-top:8px;background:var(--ink);color:#fff;padding:7px 11px;font:400 15px/1.6 'Gothic A1',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}

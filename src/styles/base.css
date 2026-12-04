@@ -11,7 +11,7 @@ body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);background:var(-
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ruby{ruby-position:over}
-rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;text-transform:none}
+rt{font:500 max(10px,.36em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;text-transform:none}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;max-width:620px;margin:0 auto;background:var(--white)}
 .scene[hidden]{display:none}
 @keyframes rise{from{transform:translateY(60%);opacity:0}}

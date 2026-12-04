@@ -31,14 +31,14 @@
 .card .sg .p{font-size:.7em;color:#555}
 .card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
 .card .sg i{font-style:normal;background:var(--yel);padding:0 2px}
-.card .sg rt{color:var(--red);font-size:9px}
+.card .sg rt{color:var(--red);font-size:8.5px}
 .card .cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;font:700 13.5px/1.55 'Gothic A1',system-ui,sans-serif}
 .card .cl .chipk{font-size:15px;padding:2px 6px;background:var(--ink);color:#fff}
 .card .cl .chipk rt{color:#ffd0d0}
 .card rt{color:var(--red)}
 .card .rg{position:relative;margin:3px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px}
 .card .rg.on{background:#ffe48a}
-.pct{position:absolute;left:-3px;top:-10px;font:800 8px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:6px;padding:1px 3px;pointer-events:none;z-index:1}
+.pct{position:absolute;left:-3px;top:-10px;font:600 7.5px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:6px;padding:1px 3px;pointer-events:none;z-index:1}
 .pct.lo{background:#888}
 .card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
 .card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
