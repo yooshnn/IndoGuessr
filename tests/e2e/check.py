@@ -47,20 +47,24 @@ async def guess(pg):
 async def study(p, dist, w, h, shots):
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
-    # the title map picks the area: tap Java for Java only, tap it again for everything
+    # the where tag opens the island list: pick Java, then All Indonesia again
     await pg.wait_for_timeout(900)
-    java = await pg.evaluate("()=>{const s=document.getElementById('art');const p=new DOMPoint(650,540).matrixTransform(s.getScreenCTM());return [p.x,p.y]}")
-    await pg.mouse.click(*java)
+    await pg.click('#whereTag')
+    await pg.wait_for_timeout(400)
+    if shots:
+        await pg.screenshot(path=f'{shots}/where_menu_{w}x{h}.png')
+    await pg.click('.menu [data-island="java"]')
     await pg.wait_for_timeout(800)
     if (await pg.locator('#whereTag').text_content()).strip() != 'Java':
-        problems.append('tapping Java did not pick it')
+        problems.append('picking Java from the list did not pick it')
     if shots:
         await pg.screenshot(path=f'{shots}/title_java_{w}x{h}.png')
-    java = await pg.evaluate("()=>{const s=document.getElementById('art');const p=new DOMPoint(650,540).matrixTransform(s.getScreenCTM());return [p.x,p.y]}")
-    await pg.mouse.click(*java)
+    await pg.click('#whereTag')
+    await pg.wait_for_timeout(400)
+    await pg.click('.menu [data-island=""]')
     await pg.wait_for_timeout(800)
     if (await pg.locator('#whereTag').text_content()).strip() != 'All Indonesia':
-        problems.append('tapping Java again did not go back to all')
+        problems.append('All Indonesia did not go back to all')
     # dragging the map past its edge pulls back
     await pg.mouse.move(w / 2, 200)
     await pg.mouse.down()

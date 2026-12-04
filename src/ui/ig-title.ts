@@ -10,13 +10,14 @@ import { TitleMap } from './title-map';
 /** What a start asks for: study, or play at a medal. */
 export interface StartRequest { mode: Mode; medal: Medal }
 
-/** Title scene. The map is the area picker: tap an island to play only there, tap it again for all
- * of Indonesia; drag to look around. PLAY opens the medals in place; STUDY starts right away.
+/** Title scene. The tag at the top left opens the island list (All Indonesia first); picking one
+ * moves the camera there. The map can also be tapped (an island, or the picked one again for all)
+ * and dragged. PLAY opens the medals in place; STUDY starts right away.
  * Events: pick (detail: island or null), open-licenses, start (detail: StartRequest). */
 export class IgTitle extends LightElement {
   static properties = {
     world: { attribute: false }, choices: { attribute: false }, starting: { type: Boolean }, active: { type: Boolean },
-    open: { state: true },
+    open: { state: true }, menu: { state: true },
   };
   declare world: World | null;
   declare choices: Choices;
@@ -25,6 +26,8 @@ export class IgTitle extends LightElement {
   declare active: boolean;
   /** the medals are showing */
   declare open: boolean;
+  /** the island list is showing */
+  declare menu: boolean;
   private map: TitleMap | null = null;
 
   constructor() {
@@ -33,11 +36,18 @@ export class IgTitle extends LightElement {
     this.starting = false;
     this.active = true;
     this.open = false;
+    this.menu = false;
+  }
+
+  private pick(island: IslandId | null) {
+    this.menu = false;
+    if (island !== this.choices.island) this.emit<IslandId | null>('pick', island);
   }
 
   updated(changed: Map<string, unknown>) {
     if (changed.has('active') && this.active) {
       this.open = false;
+      this.menu = false;
       this.querySelectorAll('.picked').forEach(m => m.classList.remove('picked'));
     }
     const svgEl = this.querySelector<SVGSVGElement>('#art');
@@ -82,7 +92,15 @@ export class IgTitle extends LightElement {
       <section class="scene" id="title" ?hidden=${!this.active}>
         <div class="hero">
           <svg id="art" viewBox="330 60 820 560" preserveAspectRatio="xMidYMin meet" aria-label="Tap an island to play only there">${this.art()}</svg>
-          <p class="tag" id="whereTag">${where}</p>
+          <button class="tag" id="whereTag" aria-expanded=${this.menu} ?disabled=${!world} @click=${() => { this.menu = !this.menu }}>
+            ${where}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          ${this.menu ? html`<button class="shade" aria-label="Close" @click=${() => { this.menu = false }}></button>` : null}
+          <div class="menu ${this.menu ? 'on' : ''}" role="listbox" aria-label="Where" ?inert=${!this.menu}>
+            ${[null, ...(world?.islandIds ?? [])].map((i, n) => html`
+              <button role="option" class="item ${i === choices.island ? 'sel' : ''}" style="--i:${n}" data-island=${i ?? ''}
+                aria-selected=${i === choices.island} @click=${() => this.pick(i)}>${i && world ? world.islandName(i) : 'All Indonesia'}</button>`)}
+          </div>
           <button class="lic" @click=${() => this.emit('open-licenses')}>Sources &amp; licenses</button>
           <h1><span>Indo</span><span>Guessr</span></h1>
         </div>
