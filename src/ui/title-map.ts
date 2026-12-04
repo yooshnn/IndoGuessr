@@ -14,25 +14,99 @@ const TAP_PX = 6;
 const TAP_MARGIN = 30;
 /** Past the edge, the drag gives way: d·R/(|d|+R), R a share of the view. */
 const RUBBER = 0.18;
+/** Zoom limits, as view widths in map units: about one regency across, and the whole map. */
+const MIN_W = 120, MAX_W = EXTENT[2];
+/** Past a zoom limit, a pinch gives way the same way, R a share of the limit. */
+const ZOOM_RUBBER = 0.35;
 
-/** The title's island map: eased camera moves, dragging with a rubber band past the edges,
- * and taps that pick the island they land near. No DOM of its own: it drives a given <svg>. */
+/** The title's island map: eased camera moves; dragging, pinching and wheel zoom with a rubber band
+ * past the edges and zoom limits; taps that pick the island they land near. No DOM of its own:
+ * it drives a given <svg>, pinned to its top and as wide as it (so a view's width sets the scale). */
 export class TitleMap {
   private view: ViewBox = [...TITLE_HOME];
   private anim = 0;
+  /** fingers (or the mouse) down on the map, by pointer id */
+  private touches = new Map<number, { x: number; y: number }>();
+  /** one finger: the drag from where it started; moved once it went past TAP_PX */
   private drag: { x: number; y: number; base: ViewBox; moved: boolean } | null = null;
+  /** two fingers: the view, their distance and the map point under their middle when it started */
+  private pinch: { base: ViewBox; dist: number; at: [number, number] } | null = null;
   onTap: (island: IslandId) => void = () => {};
 
   constructor(private svg: SVGSVGElement, private boxes: Record<IslandId, BBox>) {
     this.show();
     svg.addEventListener('pointerdown', e => {
       cancelAnimationFrame(this.anim);
-      this.drag = { x: e.clientX, y: e.clientY, base: [...this.view], moved: false };
       svg.setPointerCapture(e.pointerId);
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.touches.size === 1) this.drag = { x: e.clientX, y: e.clientY, base: [...this.view], moved: false };
+      else this.startPinch();
     });
-    svg.addEventListener('pointermove', e => this.move(e));
+    svg.addEventListener('pointermove', e => {
+      if (!this.touches.has(e.pointerId)) return;
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.pinch) this.movePinch(); else this.move(e);
+    });
     svg.addEventListener('pointerup', e => this.release(e));
     svg.addEventListener('pointercancel', e => this.release(e));
+    svg.addEventListener('wheel', e => this.wheel(e), { passive: false });
+  }
+
+  /** Map units per screen pixel, and a screen point as a map point, for a view. */
+  private perPx(v: ViewBox) { return v[2] / Math.max(1, this.svg.clientWidth) }
+  private mapPoint(v: ViewBox, x: number, y: number): [number, number] {
+    const r = this.svg.getBoundingClientRect(), u = this.perPx(v);
+    return [v[0] + (x - r.left) * u, v[1] + (y - r.top) * u];
+  }
+  /** The view of width w that puts map point `at` under screen point (x, y). */
+  private viewAt(w: number, at: [number, number], x: number, y: number, like: ViewBox): ViewBox {
+    const r = this.svg.getBoundingClientRect(), u = w / Math.max(1, this.svg.clientWidth);
+    return [at[0] - (x - r.left) * u, at[1] - (y - r.top) * u, w, w * like[3] / like[2]];
+  }
+  private middle(): [number, number, number] {
+    const [a, b] = [...this.touches.values()];
+    return [(a.x + b.x) / 2, (a.y + b.y) / 2, Math.hypot(a.x - b.x, a.y - b.y)];
+  }
+
+  private startPinch() {
+    const [x, y, dist] = this.middle();
+    this.pinch = { base: [...this.view], dist: Math.max(dist, 1), at: this.mapPoint(this.view, x, y) };
+    if (this.drag) this.drag.moved = true;   // no tap after a pinch
+    this.svg.classList.add('drag');
+  }
+
+  private movePinch() {
+    const p = this.pinch!, [x, y, dist] = this.middle();
+    let w = p.base[2] * p.dist / Math.max(dist, 1);
+    const rubber = (o: number, r: number) => o * r / (o + r);
+    if (w < MIN_W) w = MIN_W - rubber(MIN_W - w, MIN_W * ZOOM_RUBBER);
+    else if (w > MAX_W) w = MAX_W + rubber(w - MAX_W, MAX_W * ZOOM_RUBBER);
+    this.view = this.viewAt(w, p.at, x, y, p.base);
+    this.show();
+  }
+
+  private wheel(e: WheelEvent) {
+    e.preventDefault();
+    cancelAnimationFrame(this.anim);
+    const w = Math.min(MAX_W, Math.max(MIN_W, this.view[2] * Math.exp(e.deltaY * 0.0015)));
+    this.view = this.viewAt(w, this.mapPoint(this.view, e.clientX, e.clientY), e.clientX, e.clientY, this.view);
+    this.show();
+    clearTimeout(this.wheelEnd);
+    this.wheelEnd = window.setTimeout(() => this.settle(), 160);
+  }
+  private wheelEnd = 0;
+
+  /** After a gesture: back inside the zoom limits (about the view's middle), then the edges. */
+  private settle() {
+    let v = this.view;
+    const w = Math.min(MAX_W, Math.max(MIN_W, v[2]));
+    if (w !== v[2]) {
+      const k = w / v[2], cx = v[0] + v[2] / 2, cy = v[1] + v[3] / 2;
+      v = [cx - w / 2, cy - v[3] * k / 2, w, v[3] * k];
+    }
+    const [ox, oy] = this.overshoot(v);
+    v = [v[0] - ox, v[1] - oy, v[2], v[3]];
+    if (v.some((n, i) => Math.abs(n - this.view[i]) > 0.01)) this.goTo(v, 420);
   }
 
   /** A view framing these islands in the open red above the slab (the top FRAME_H of the hero,
@@ -90,13 +164,19 @@ export class TitleMap {
   }
 
   private release(e: PointerEvent) {
+    if (!this.touches.delete(e.pointerId)) return;
+    if (this.pinch) {
+      // one finger left: carry on as a drag from here
+      this.pinch = null;
+      const rest = [...this.touches.values()][0];
+      if (rest) { this.drag = { x: rest.x, y: rest.y, base: [...this.view], moved: true }; return }
+    }
+    if (this.touches.size) return;
     const d = this.drag;
-    if (!d) return;
     this.drag = null;
     this.svg.classList.remove('drag');
-    if (!d.moved) { this.tap(e); return }
-    const [ox, oy] = this.overshoot(this.view);
-    if (ox || oy) this.goTo([this.view[0] - ox, this.view[1] - oy, this.view[2], this.view[3]], 420);
+    if (d && !d.moved) { this.tap(e); return }
+    this.settle();
   }
 
   /** The smallest island box (grown by a margin) holding the point, so Bali and the thin Nusa
