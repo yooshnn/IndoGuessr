@@ -16,13 +16,21 @@ Play: https://yooshnn.github.io/indoguessr/
 - Placename rules follow the r/geoguessr post "A guide to region guessing: Indonesia placenames".
 - Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.
 
-## Sign database (work in progress)
+## How questions are made
 
-`data/signs_db.json` collects what realistic Street View signs need, per regency and district:
+Each round is a real WorldGuessr Street View location. The sign text is a made-up frame (mosque board,
+village office, school, shop, bank, anniversary or election banner); the place names on it are the real
+village, district, regency and province of that location.
 
-- phone area code per regency (from id.wikipedia "Daftar kode telepon di Indonesia", gaps filled by hand)
-- majority religion per regency (Islam / Hindu / Catholic / Protestant / mixed) and the local church (HKBP, GMIT, GMIM, Gereja Toraja, ...), hand-tagged and approximate
-- every village name per district and the nearest district seats with distances
-- a catalog of sign templates (gates, offices, schools, places of worship, shops, address banners, direction and route signs, election banners)
+How often each level of name appears follows a survey of 100 random game locations on Street View
+(`data/streetview_survey.json`): 63 had no readable text, 9 showed place names. Of those 9, the
+regency or city name appeared in 8, the province in 3 (always next to a regency), districts in 5 and
+villages in 3. Island names never appeared, so they are never used. Phone area codes, church names and
+direction signs were not seen and are not used.
+
+Names that look like another region (for example a Javanese-style name in Lampung) are only shown next
+to the regency name, so a sign never points somewhere else.
+
+`data/signs_db.json` holds the per-district village lists and neighbouring districts used for the signs.
 
 `tools/` holds the scripts that build the map, question and boundary data.

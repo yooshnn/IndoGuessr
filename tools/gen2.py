@@ -108,16 +108,18 @@ for x in locs:
         continue
     kcode, kname = meta[idx[0]]
     reg = int(kcode[:2]) * 100 + int(kcode[3:5])
-    region = region_of(reg)
-    if not region or reg not in regs:
-        miss += 1
-        continue
+    # polygon codes are Kemendagri codes; they differ from BPS codes in some provinces (e.g. NTT),
+    # so the region must come from the matched BPS regency, not from the polygon code.
     dc = dist_by.get((reg, norm(kname))) or dist_by.get((reg // 100, norm(kname)))
     if not dc:
         nobps += 1
         continue
     dcode = dc[0]
     breg, dname = dists[dcode]
+    region = region_of(breg)
+    if not region:
+        miss += 1
+        continue
     cands = []
     for v in vills[dcode]:
         ri = rule_of(v, 'v', breg)

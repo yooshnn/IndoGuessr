@@ -1,0 +1,602 @@
+[
+ {
+  "region": "lombok",
+  "kab": "Lombok Tengah",
+  "pano": "cPKLqrPgRiieNw3jHWqRUg",
+  "note": "shop:Toko SRC"
+ },
+ {
+  "region": "bali",
+  "kab": "Badung",
+  "pano": "6DoN_Zr1q9eEvObw-T-WIA",
+  "note": "shop:Telkomsel,Bubur Ayam khas Jakarta,Nasi Pedas,Circle K"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Bangka",
+  "pano": "86mr6Gh0YKliuHMT3EPPLQ",
+  "note": "none"
+ },
+ {
+  "region": "sulbar",
+  "kab": "Mamuju Tengah",
+  "pano": "QRlMXNSbhvpMYbMix-ERuA",
+  "note": "none(trekker)"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Bangka",
+  "pano": "3HhAg1fKoG1TvKj6CJH2GQ",
+  "note": "shop:fotocopy,Jl. Nusantara,housing billboard"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Gowa",
+  "pano": "_7ce7KVL2ubnxkahq2TMww",
+  "note": "none"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Jeneponto",
+  "pano": "zQrTRf429chXSP087gjjAA",
+  "note": "shop:Honda"
+ },
+ {
+  "region": "sumba",
+  "kab": "Sumba Tengah",
+  "pano": "jgmVDT0K1WE4N7VlhlMiVQ",
+  "note": "PLACE:caleg banner DPRD Kab. Sumba Tengah, DPR RI dapil NTT"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Barru",
+  "pano": "-soSfHRZ-xL-U1bNLHKMZA",
+  "note": "none(tiny plaque)"
+ },
+ {
+  "region": "lampung",
+  "kab": "Lampung Timur",
+  "pano": "dnFQwuM5AWFuu-7Ktu1dQg",
+  "note": "none"
+ },
+ {
+  "region": "kalsel",
+  "kab": "Tapin",
+  "pano": "sF79b7tA7ABj2ZIvkwTqSA",
+  "note": "shop:Apotek Dr. Hariyono,motor sport"
+ },
+ {
+  "region": "banten",
+  "kab": "Tangerang",
+  "pano": "9SYPAqcJdWAewW2vHhRIUg",
+  "note": "PLACE:mosque board Desa Karang Serang, Kec. Sukadiri, Kab. Tangerang, Banten"
+ },
+ {
+  "region": "jabar",
+  "kab": "Purwakarta",
+  "pano": "BZDLDzYO6I0IZT1QX1Idyg",
+  "note": "none(mosque, no board)"
+ },
+ {
+  "region": "sultra",
+  "kab": "Kendari",
+  "pano": "LMhcCjdZlQbZmQJd1kiM-w",
+  "note": "PLACE:Sultra Melaju, XTO Kendari"
+ },
+ {
+  "region": "bali",
+  "kab": "Denpasar",
+  "pano": "f059fMAQQOo7-A2eSXO7Kw",
+  "note": "none"
+ },
+ {
+  "region": "flores",
+  "kab": "Manggarai",
+  "pano": "UeanIevmi8Vgo43e2iKqlQ",
+  "note": "none"
+ },
+ {
+  "region": "riau",
+  "kab": "Rokan Hilir",
+  "pano": "PKjHa0fI9Nsq_pM6nlMpYw",
+  "note": "none(pipe km 236+600)"
+ },
+ {
+  "region": "lampung",
+  "kab": "Metro",
+  "pano": "7apob6pOvuyGVP5JqJAtVw",
+  "note": "inst:RSUD Jend. A. Yani"
+ },
+ {
+  "region": "bali",
+  "kab": "Badung",
+  "pano": "72Qlr2BLEixjExcqxYnflA",
+  "note": "none"
+ },
+ {
+  "region": "kalbar",
+  "kab": "Ketapang",
+  "pano": "Am7kzifvAXHr5wV9VKGxlQ",
+  "note": "none"
+ },
+ {
+  "region": "sumut",
+  "kab": "Padangsidimpuan",
+  "pano": "0HOBJDPtp4Pz0C7WACKXRQ",
+  "note": "none"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Parepare",
+  "pano": "qTqLQi_LNvBklJuwIagWOA",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Muara Enim",
+  "pano": "DtEZbgtID9GMrhLYEbU40Q",
+  "note": "none"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Gowa",
+  "pano": "Zg1CvBUUtLXK7Fc5eD0-_A",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Ogan Komering Ulu",
+  "pano": "SSMPTXKpDW-iDdGZ2hnRzg",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "bengkulu",
+  "kab": "Bengkulu Selatan",
+  "pano": "uDtXMyZC1BlqL0Grkrk-bg",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "jabar",
+  "kab": "Cianjur",
+  "pano": "yX78ju6HHWUMAJ0fJ--KJw",
+  "note": "none"
+ },
+ {
+  "region": "bengkulu",
+  "kab": "Bengkulu",
+  "pano": "-Vw7yUQnWzcR5MX2xHumUg",
+  "note": "PLACE caleg: DPRD Kota Bengkulu"
+ },
+ {
+  "region": "timor",
+  "kab": "Kupang",
+  "pano": "hXHZplhFXRHQIC6IdRn5Uw",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "bengkulu",
+  "kab": "Bengkulu Tengah",
+  "pano": "xOVepZ6xWafGElhDPLgrcQ",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "lampung",
+  "kab": "Tanggamus",
+  "pano": "teA6qy8Eixhg0s2_ikFvHw",
+  "note": "none"
+ },
+ {
+  "region": "sumut",
+  "kab": "Deli Serdang",
+  "pano": "RsXJtNK6JYGEcC9I1m-zEg",
+  "note": "none"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Pinrang",
+  "pano": "Ya9yvLZYlZh7CtpVU01CJw",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sumut",
+  "kab": "Simalungun",
+  "pano": "RmTR-8KQN8aM8ybMb1H0og",
+  "note": "none"
+ },
+ {
+  "region": "lampung",
+  "kab": "Lampung Selatan",
+  "pano": "0RfG924ddNN4efXxRyglMQ",
+  "note": "none"
+ },
+ {
+  "region": "gorontalo",
+  "kab": "Boalemo",
+  "pano": "QcT92hxLXMVLtfReH0yTqw",
+  "note": "none"
+ },
+ {
+  "region": "sulbar",
+  "kab": "Mamasa",
+  "pano": "NtThlt2d823J7KLqlBA4Rg",
+  "note": "none"
+ },
+ {
+  "region": "kalbar",
+  "kab": "Kapuas Hulu",
+  "pano": "2H16CYz-wRdY4G2Ok-3RSQ",
+  "note": "none"
+ },
+ {
+  "region": "sulteng",
+  "kab": "Toli-toli",
+  "pano": "7z3bsMbFn5Q9iUHgdVvuNQ",
+  "note": "PLACE caleg: DPRD Kab. Tolitoli, Dapil 3 Kec. Lampasio/Ogodeide/Basidondo"
+ },
+ {
+  "region": "jabar",
+  "kab": "Garut",
+  "pano": "FizuQ5lcDmuYKIGCbAs_CQ",
+  "note": "none"
+ },
+ {
+  "region": "sulut",
+  "kab": "Minahasa Tenggara",
+  "pano": "Xk4e0JKEkrV3JFqJdma6rA",
+  "note": "none"
+ },
+ {
+  "region": "sumbar",
+  "kab": "Solok Selatan",
+  "pano": "JH87t0nP77dmIbSSpgsxWg",
+  "note": "none"
+ },
+ {
+  "region": "sumbawa",
+  "kab": "Dompu",
+  "pano": "dzesuda_ZbBIG_Xq5hNOeQ",
+  "note": "none"
+ },
+ {
+  "region": "kalteng",
+  "kab": "Palangka Raya",
+  "pano": "xWWxuh3QXEIG_B8porHxwQ",
+  "note": "none"
+ },
+ {
+  "region": "jambi",
+  "kab": "Bungo",
+  "pano": "pZMjT-0e_7rpCwuOhE5LfA",
+  "note": "none"
+ },
+ {
+  "region": "sumbar",
+  "kab": "Padang Pariaman",
+  "pano": "bBf9wJXwzByAGitL8ezHbw",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "sulteng",
+  "kab": "Tojo Una-una",
+  "pano": "RgN5ogDfoNoo-iaqWDdjsw",
+  "note": "none"
+ },
+ {
+  "region": "lombok",
+  "kab": "Lombok Barat",
+  "pano": "b4EXX-8DpVFi_bczXcOsDA",
+  "note": "none"
+ },
+ {
+  "region": "kalbar",
+  "kab": "Melawi",
+  "pano": "DyzqFfRWyxcEwZo4SjbzNA",
+  "note": "none"
+ },
+ {
+  "region": "jatim",
+  "kab": "Kediri",
+  "pano": "FNo7E-QpiWzb2cpddNyD4g",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "kalteng",
+  "kab": "Kotawaringin Barat",
+  "pano": "ZDMkNxSTYaBGGLDAS5pmBQ",
+  "note": "none"
+ },
+ {
+  "region": "sultra",
+  "kab": "Konawe Selatan",
+  "pano": "uHR6cz5rE1nfXHZ1Ym012w",
+  "note": "none"
+ },
+ {
+  "region": "sulbar",
+  "kab": "Mamuju Utara",
+  "pano": "ZS8QjKaEmQO7sUPlvBZBgQ",
+  "note": "none"
+ },
+ {
+  "region": "sulteng",
+  "kab": "Banggai",
+  "pano": "HKR3G5ppCTNrfoR6yAq31w",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "kalbar",
+  "kab": "Ketapang",
+  "pano": "9g_9ejg5rzOnIWtiirT8Wg",
+  "note": "none"
+ },
+ {
+  "region": "kaltim",
+  "kab": "Penajam Paser Utara",
+  "pano": "nip4h2V6rMw44_BfHxQBZw",
+  "note": "none"
+ },
+ {
+  "region": "kalsel",
+  "kab": "Baru",
+  "pano": "xQiGZL-81TGFUDVHalLYEQ",
+  "note": "none"
+ },
+ {
+  "region": "jabar",
+  "kab": "Subang",
+  "pano": "Pf_daSyMeg5GAxorhVJQlQ",
+  "note": "PLACE mosque: Kp. Cipancuh, Padaasih, Cibogo, Subang"
+ },
+ {
+  "region": "jateng",
+  "kab": "Boyolali",
+  "pano": "e6MMl5jhRTZ0Zjbl_I9TZA",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sulut",
+  "kab": "Minahasa Tenggara",
+  "pano": "Rgv5kWMvLoK-4RzVxzFoXQ",
+  "note": "none"
+ },
+ {
+  "region": "sumut",
+  "kab": "Humbang Hasundutan",
+  "pano": "C3PxwUa_xuER4Xit4ylNhg",
+  "note": "none"
+ },
+ {
+  "region": "flores",
+  "kab": "Sumba Timur",
+  "pano": "6y4eVopBOlxx9jM-9dezaA",
+  "note": "none"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Ogan Ilir",
+  "pano": "X97IYwy3Z-bK-MgUdA5IUg",
+  "note": "PLACE caleg: Kab. Ogan Ilir Dapil V Tanjung Batu & Payaraman"
+ },
+ {
+  "region": "sulut",
+  "kab": "Manado",
+  "pano": "8R5vCCp8NDMhVlQ8qQvpGw",
+  "note": "none"
+ },
+ {
+  "region": "bali",
+  "kab": "Karang Asem",
+  "pano": "jvker7JE5Mi73y_KDx1SUw",
+  "note": "none"
+ },
+ {
+  "region": "sumut",
+  "kab": "Medan",
+  "pano": "LpphjolU4mDA12WMfCoubA",
+  "note": "none"
+ },
+ {
+  "region": "sumba",
+  "kab": "Kupang",
+  "pano": "w2TWXQspuOW866GXAylKlw",
+  "note": "none"
+ },
+ {
+  "region": "bali",
+  "kab": "Denpasar",
+  "pano": "RBrUq386z6TY9LC-4YZ6Qw",
+  "note": "CULTURE: Selamat Hari Raya Nyepi"
+ },
+ {
+  "region": "jateng",
+  "kab": "Banyumas",
+  "pano": "GcPp2f55Of43XgAFXfC40A",
+  "note": "none"
+ },
+ {
+  "region": "jabar",
+  "kab": "Jakarta Utara",
+  "pano": "t36AKbuLclNpb_qlQEdhpw",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sultra",
+  "kab": "Muna",
+  "pano": "tLyPHOss62b8kZDnjgnThw",
+  "note": "none"
+ },
+ {
+  "region": "jabar",
+  "kab": "Banjar",
+  "pano": "tnSBR9Er1cB0dtWvGSqurg",
+  "note": "none"
+ },
+ {
+  "region": "jatim",
+  "kab": "Jember",
+  "pano": "KECmjg2O2JyFFAz-9L4PdA",
+  "note": "none"
+ },
+ {
+  "region": "sultra",
+  "kab": "Kendari",
+  "pano": "_zQCJrUK2a9mve1bjJGgGg",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sulut",
+  "kab": "Bolaang Mongondow",
+  "pano": "cbp6K1EYd8X8lfvG0DL2Ew",
+  "note": "none"
+ },
+ {
+  "region": "kaltim",
+  "kab": "Tarakan",
+  "pano": "rrY7AxzS3Bziz-1qmPxtZA",
+  "note": "none"
+ },
+ {
+  "region": "sulteng",
+  "kab": "Morowali Utara",
+  "pano": "Zlnswq1Xp0P_p8Iyk_l7Fg",
+  "note": "none"
+ },
+ {
+  "region": "sulut",
+  "kab": "Manado",
+  "pano": "MlbEJDTCkMgl-g-muQYrMg",
+  "note": "none"
+ },
+ {
+  "region": "banten",
+  "kab": "Pandeglang",
+  "pano": "3sbAVWOzVlmJi98i56QNvQ",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "jateng",
+  "kab": "Semarang",
+  "pano": "cef0qHv-mj7pTs6piwDJCA",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "sumbawa",
+  "kab": "Bima",
+  "pano": "TmKfxSqRPJV3koCIs2H9Mg",
+  "note": "none"
+ },
+ {
+  "region": "riau",
+  "kab": "Kampar",
+  "pano": "P6GW5T-wCl4xV2OpHQd64g",
+  "note": "none"
+ },
+ {
+  "region": "kaltim",
+  "kab": "Samarinda",
+  "pano": "R0ARjEHlL3dZzjnT5IgqfA",
+  "note": "none"
+ },
+ {
+  "region": "jambi",
+  "kab": "Sungai Penuh",
+  "pano": "_8m3TBG1GzsuFqIPg3oAEA",
+  "note": "PLACE event banner: Provinsi Jambi, Kota Sungai Penuh"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Musi Banyuasin",
+  "pano": "7Dgu8nc9Pp3YiNL9JB-zWQ",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "kalbar",
+  "kab": "Sambas",
+  "pano": "34jd93z592ajTilq1sy44g",
+  "note": "none"
+ },
+ {
+  "region": "timor",
+  "kab": "Flores Timur",
+  "pano": "v2omXJdItc4brKVUPzflrg",
+  "note": "none"
+ },
+ {
+  "region": "kalsel",
+  "kab": "Tanah Bumbu",
+  "pano": "9_YfR_rG5DxamO63xvXH8g",
+  "note": "none"
+ },
+ {
+  "region": "bengkulu",
+  "kab": "Seluma",
+  "pano": "rPHFxyMLdl-rX2d6Y_H7og",
+  "note": "none"
+ },
+ {
+  "region": "jateng",
+  "kab": "Boyolali",
+  "pano": "YiLxc05og94T-MhnJXIvVQ",
+  "note": "PLACE mosque: Dsn Pengkol, Juwangi"
+ },
+ {
+  "region": "bengkulu",
+  "kab": "Mukomuko",
+  "pano": "NdrWE_AYoF1Qq8JGn1Ru6g",
+  "note": "none"
+ },
+ {
+  "region": "sumbar",
+  "kab": "Lima Puluh Kota",
+  "pano": "fuoTQb-0zpO3sECrgnSeLA",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sulsel",
+  "kab": "Bone",
+  "pano": "xaXfAAoJxSGe5W0wwuJhCA",
+  "note": "none"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Palembang",
+  "pano": "5Y8jR9Iu5hfOcZYPUhJkTQ",
+  "note": "none"
+ },
+ {
+  "region": "sumbawa",
+  "kab": "Bima",
+  "pano": "XjHVwGO6tueDZ8wmv7URcw",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "sumbar",
+  "kab": "Agam",
+  "pano": "xpuV47ifKlzJUEKkB3cW7w",
+  "note": "text-unreadable"
+ },
+ {
+  "region": "riau",
+  "kab": "Rokan Hilir",
+  "pano": "Rg-lHihqnqeRZnCoUhTDiQ",
+  "note": "none"
+ },
+ {
+  "region": "jabar",
+  "kab": "Bogor",
+  "pano": "R023GmA0oDmBCT4IljfxIw",
+  "note": "none"
+ },
+ {
+  "region": "sumsel",
+  "kab": "Ogan Komering Ulu",
+  "pano": "DYlXesQatRgUDgQMoaM3bQ",
+  "note": "text-nonplace"
+ },
+ {
+  "region": "kalteng",
+  "kab": "Lamandau",
+  "pano": "riZNTJtLOdwU7Y0x5yuY6Q",
+  "note": "text-unreadable"
+ }
+]
