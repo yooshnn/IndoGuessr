@@ -15,3 +15,14 @@ Play: https://yooshnn.github.io/indoguessr/
 - `geo.json`: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
 - Placename rules follow the r/geoguessr post "A guide to region guessing: Indonesia placenames".
 - Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.
+
+## Sign database (work in progress)
+
+`data/signs_db.json` collects what realistic Street View signs need, per regency and district:
+
+- phone area code per regency (from id.wikipedia "Daftar kode telepon di Indonesia", gaps filled by hand)
+- majority religion per regency (Islam / Hindu / Catholic / Protestant / mixed) and the local church (HKBP, GMIT, GMIM, Gereja Toraja, ...), hand-tagged and approximate
+- every village name per district and the nearest district seats with distances
+- a catalog of sign templates (gates, offices, schools, places of worship, shops, address banners, direction and route signs, election banners)
+
+`tools/` holds the scripts that build the map, question and boundary data.
