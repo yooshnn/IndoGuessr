@@ -88,7 +88,7 @@
    "bengkulu",
    "sumbar"
   ],
-  "pct": 66,
+  "pct": 60,
   "n": 546,
   "kec": 309,
   "tier": "TIP"
@@ -116,9 +116,9 @@
   "regions": [
    "riau",
    "jambi",
-   "sumsel"
+   "sumbar"
   ],
-  "pct": 40,
+  "pct": 39,
   "n": 1223,
   "kec": 597,
   "tier": "DROP"
@@ -539,14 +539,14 @@
   "rx": "(?:^|[\\s-])AIR",
   "ko": "물",
   "regions": [
-   "sumsel",
-   "bengkulu",
+   "babel",
+   "riau",
    "sumbar"
   ],
-  "pct": 66,
+  "pct": 57,
   "n": 250,
   "kec": 173,
-  "tier": "TIP"
+  "tier": "DROP"
  },
  {
   "id": "w_lebak",
@@ -598,10 +598,9 @@
   "ko": "언덕",
   "regions": [
    "riau",
-   "sumsel",
-   "jambi"
+   "babel"
   ],
-  "pct": 37,
+  "pct": 25,
   "n": 200,
   "kec": 159,
   "tier": "DROP"
@@ -640,10 +639,9 @@
   "rx": "(?:^|[\\s-])GUNUNG",
   "ko": "산",
   "regions": [
-   "lampung",
-   "sumsel"
+   "kaltim"
   ],
-  "pct": 25,
+  "pct": 17,
   "n": 424,
   "kec": 304,
   "tier": "DROP"
@@ -700,7 +698,7 @@
    "lampung",
    "sumsel"
   ],
-  "pct": 23,
+  "pct": 22,
   "n": 168,
   "kec": 138,
   "tier": "DROP"
@@ -744,7 +742,7 @@
    "sumsel",
    "jambi"
   ],
-  "pct": 46,
+  "pct": 41,
   "n": 214,
   "kec": 149,
   "tier": "DROP"
@@ -798,11 +796,10 @@
   "rx": "(?:^|[\\s-])ILIR",
   "ko": "하류",
   "regions": [
-   "sumsel",
-   "lampung",
-   "jambi"
+   "kaltim",
+   "kalsel"
   ],
-  "pct": 48,
+  "pct": 39,
   "n": 119,
   "kec": 106,
   "tier": "DROP"
@@ -872,11 +869,11 @@
   "rx": "(?:^|[\\s-])SIMPANG",
   "ko": "갈림길",
   "regions": [
-   "sumsel",
+   "babel",
    "riau",
    "jambi"
   ],
-  "pct": 52,
+  "pct": 43,
   "n": 190,
   "kec": 146,
   "tier": "DROP"
@@ -1002,7 +999,7 @@
    "lampung",
    "sumsel"
   ],
-  "pct": 33,
+  "pct": 30,
   "n": 903,
   "kec": 560,
   "tier": "DROP"
@@ -1016,7 +1013,7 @@
    "lampung",
    "sumsel"
   ],
-  "pct": 21,
+  "pct": 20,
   "n": 468,
   "kec": 361,
   "tier": "DROP"

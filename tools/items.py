@@ -7,7 +7,7 @@ OUT = sys.argv[2]
 random.seed(7)
 
 PROV_REGION = {11: 'aceh', 12: 'sumut', 13: 'sumbar', 14: 'riau', 21: 'riau', 15: 'jambi',
-               16: 'sumsel', 19: 'sumsel', 17: 'bengkulu', 18: 'lampung',
+               16: 'sumsel', 19: 'babel', 17: 'bengkulu', 18: 'lampung',
                36: 'banten', 32: 'jabar', 31: 'jabar', 33: 'jateng', 34: 'diy', 35: 'jatim',
                51: 'bali', 61: 'kalbar', 62: 'kalteng', 63: 'kalsel', 64: 'kaltim', 65: 'kaltim',
                71: 'sulut', 75: 'gorontalo', 72: 'sulteng', 76: 'sulbar', 73: 'sulsel', 74: 'sultra', 82: 'malut'}

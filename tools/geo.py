@@ -32,7 +32,7 @@ ISLANDS = {
 # in-island regions -> province codes (small ones merged)
 REGIONS = {
     'aceh': [11], 'sumut': [12], 'sumbar': [13], 'riau': [14, 21], 'jambi': [15],
-    'sumsel': [16, 19], 'bengkulu': [17], 'lampung': [18],
+    'sumsel': [16], 'babel': [19], 'bengkulu': [17], 'lampung': [18],
     'banten': [36], 'jabar': [32, 31], 'jateng': [33], 'diy': [34], 'jatim': [35],
     'kalbar': [61], 'kalteng': [62], 'kalsel': [63], 'kaltim': [64],
     'sulut': [71], 'gorontalo': [75], 'sulteng': [72], 'sulbar': [76], 'sulsel': [73], 'sultra': [74],

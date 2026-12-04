@@ -372,12 +372,12 @@ function toHangul(word){
 
 const SV_KEY='AIzaSyBbj_Ejy0YQtdIKLF4cNCBZ56KMmwgGYig';
 const ISL={sumatra:'Sumatra',java:'Java',bali:'Bali',nusa:'Nusa Tenggara',kalimantan:'Kalimantan',sulawesi:'Sulawesi',maluku:'North Maluku'};
-const REG={aceh:['Aceh','sumatra'],sumut:['North Sumatra','sumatra'],sumbar:['West Sumatra','sumatra'],riau:['Riau','sumatra'],jambi:['Jambi','sumatra'],sumsel:['South Sumatra','sumatra'],bengkulu:['Bengkulu','sumatra'],lampung:['Lampung','sumatra'],
+const REG={aceh:['Aceh','sumatra'],sumut:['North Sumatra','sumatra'],sumbar:['West Sumatra','sumatra'],riau:['Riau','sumatra'],jambi:['Jambi','sumatra'],sumsel:['South Sumatra','sumatra'],babel:['Bangka Belitung','sumatra'],bengkulu:['Bengkulu','sumatra'],lampung:['Lampung','sumatra'],
 banten:['Banten','java'],jabar:['West Java','java'],jateng:['Central Java','java'],diy:['Yogyakarta','java'],jatim:['East Java','java'],bali:['Bali','bali'],
 lombok:['Lombok','nusa'],sumbawa:['Sumbawa','nusa'],sumba:['Sumba','nusa'],flores:['Flores','nusa'],timor:['Timor','nusa'],
 kalbar:['West Kalimantan','kalimantan'],kalteng:['Central Kalimantan','kalimantan'],kalsel:['South Kalimantan','kalimantan'],kaltim:['East Kalimantan','kalimantan'],
 sulut:['North Sulawesi','sulawesi'],gorontalo:['Gorontalo','sulawesi'],sulteng:['Central Sulawesi','sulawesi'],sulbar:['West Sulawesi','sulawesi'],sulsel:['South Sulawesi','sulawesi'],sultra:['Southeast Sulawesi','sulawesi'],malut:['North Maluku','maluku']};
-const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시',malut:'북말루쿠'};
+const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',babel:'방카 블리퉁',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시',malut:'북말루쿠'};
 const DBL=/(bb|dd|gg|jj|kk|ll|mm|nn|pp|rr|ss|tt)/gi;
 const RX={aceh_eu:/eu|oe|ee/gi,batak:/\b(Aek|Dolok|Huta)\b/gi,nias:/[fz]/gi,talang:/\bTalang\b/gi,way:/\bWay\b/gi,
 malay:/^(Sungai|Tanjung|Muara|Kuala|Padang|Rantau|Hulu|Hilir)\b/gi,sunda_ci:/^(Tji|Ci)/gi,sunda_eu:/eu/gi,sunda_w:/(Bojong|Curug|Ranca|Kaler)/gi,
@@ -466,7 +466,6 @@ const TIPS=['<b>Kab.</b> 군 · <b>Kota</b> 시 · <b>Kec.</b> 면 · <b>Desa</b
  '마을 명칭: <b>Gampong</b> 아체 · <b>Nagari</b> 서수마트라 · <b>Pekon</b> 람풍 · <b>Kalurahan</b> 욕야카르타 · <b>Lembang</b> 토라자.',
  '<b>Kalurahan</b>(Ka-)은 욕야카르타 전용. <b>Kelurahan</b>(Ke-)은 전국 도시의 동이라 지역 단서 아님.',
  '<b>khas X</b> = "X식". 가게 위치와 무관.'];
-const REGNOTE={riau:'리아우 제도 포함',sumsel:'방카 블리퉁 포함',jabar:'자카르타 포함',kaltim:'북칼리만탄 포함'};
 const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
 const FULL=[0,30,1400,680];
 
@@ -479,7 +478,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let G,D,cur=null,mode='game',pool=[];
 const ALLREG=Object.keys(REG);let sel=new Set(ALLREG);
 const st={n:0,hp:HP_MAX,score:0,dists:[]};
-try{mode=localStorage.getItem('ig-m')||mode;const s=JSON.parse(localStorage.getItem('ig-sel')||'null');if(Array.isArray(s))sel=new Set(s.filter(k=>REG[k]))}catch(e){}
+try{mode=localStorage.getItem('ig-m')||mode;const s=JSON.parse(localStorage.getItem('ig-sel')||'null');if(Array.isArray(s)){sel=new Set(s.filter(k=>REG[k]));if(!localStorage.getItem('ig-babel')){if(sel.has('sumsel'))sel.add('babel');localStorage.setItem('ig-babel','1')}}}catch(e){}
 if(mode!=='learn')mode='game';
 const learn=()=>mode==='learn',isKota=reg=>reg%100>=71;
 const proj=(lon,lat)=>[(lon-94.5)*40,(6.5-lat)*40];
@@ -534,8 +533,8 @@ function makeQ(L){
   const kr=D.kabRule&&D.kabRule[reg]!=null?D.pats[D.kabRule[reg]]:null;q.kabRule=kr;
   const sKab=(long)=>[[`${long?KF:KK} ${kab}`,true]];
   const sProv=()=>provTxt?[[provTxt,true]]:[];
-  const sDesa=bare=>desa?[...(bare?[]:[[u.v,!!u.k]]),[desa,!!desaRule]]:[];
-  const sKec=()=>C?[[u.kec,u.kec==='Kapanewon'],[kec,!!q.kecRule]]:[];
+  const sDesa=bare=>desa?[...(bare?[]:[[u.v,!!u.k]]),[desa,true]]:[];
+  const sKec=()=>C?[[u.kec,u.kec==='Kapanewon'],[kec,true]]:[];
   const kabProv=()=>{const a=sKab(true);if(provTxt){a[0]=[a[0][0]+',',true];a.push(...sProv())}return a};
   const addr=(skip={})=>{const out=[];const push=s=>{if(!s.length)return;if(out.length)out[out.length-1][0]+=',';out.push(...s)};
     if(!skip.desa)push(sDesa(skip.unit));if(!skip.kec)push(sKec());if(K&&!skip.kab)push(sKab());if(!skip.prov)push(sProv());return out};
@@ -548,12 +547,12 @@ function makeQ(L){
     [3,()=>desa,()=>{const bare=u.head.endsWith(u.v);return [[[`Kantor ${u.head}`,!!u.k&&(bare||u.k==='bali'||u.k==='gampong')]],addr({unit:bare})]}],
     [2,()=>desa||C,()=>{const h=rnd([`SD Negeri ${n()}`,`SD Inpres ${n()}`,`SMP Negeri ${n()}`,`MI ${rnd(MOSQ)}`,'Posyandu',...(desa?[`Balai ${u.v==='Desa Adat'?'Desa':u.v}`]:[])]);
       const bal=h.startsWith('Balai');return [[[h,bal&&!!u.k]],addr({unit:bal})]}],
-    [3,()=>C&&!desa,()=>[[[rnd(['Kantor Camat','UPTD Puskesmas','Polsek','KUA Kecamatan','Koramil'])]],(()=>{const rest=addr({desa:1,kec:1});return [[kec+(rest.length?',':''),!!q.kecRule],...rest]})()]],
+    [3,()=>C&&!desa,()=>[[[rnd(['Kantor Camat','UPTD Puskesmas','Polsek','KUA Kecamatan','Koramil'])]],(()=>{const rest=addr({desa:1,kec:1});return [[kec+(rest.length?',':''),true],...rest]})()]],
     [3,()=>K&&!desa&&!C,()=>[[[rnd(kind==='k'?['Pemerintah','Dinas Pendidikan','Selamat Datang di','RSUD','Dinas Kesehatan']:['Pemerintah','Selamat Datang di','RSUD','Dinas Pendidikan'])]],kabProv()]],
     [2,()=>K&&!desa&&!C,()=>[[[`Dirgahayu ke-${10+n()*7}`]],kabProv()]],
     [3,()=>K&&!desa,()=>[[[rnd(SHOP)]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()},`],...addr({desa:1})]]],
     [2,()=>K&&kind==='c'&&!desa&&!C&&!provTxt,()=>[[[rnd(BIZ)],[kab,true]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()}`]]]],
-    [7,()=>K&&C&&nb.length&&!desa&&!provTxt,()=>[[['Calon Anggota DPRD'],[`${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...nb].flatMap((k,i,a)=>[[u.kec],[k+(i<a.length-1?',':''),i===0&&!!q.kecRule]])]]],
+    [7,()=>K&&C&&nb.length&&!desa&&!provTxt,()=>[[['Calon Anggota DPRD'],[`${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...nb].flatMap((k,i,a)=>[[u.kec],[k+(i<a.length-1?',':''),true]])]]],
     [2,()=>K&&provTxt&&BANK[pc]&&!desa&&!C,()=>{q.parts.prov=P[1]&&BANK[pc].includes(P[1])?P[1]:P[0];const bw=BANK[pc].split(' '),pw=q.parts.prov.split(' ');const at=bw.findIndex((w,i)=>pw.every((x,j)=>bw[i+j]===x));
       return [[[bw.slice(0,at).join(' ')],[q.parts.prov,true],...(bw.length>at+pw.length?[[bw.slice(at+pw.length).join(' ')]]:[])],[['Kantor Cabang'],[kab,true]]]}],
     [1,()=>K&&provTxt&&P[1]&&!desa&&!C,()=>{q.parts.prov=P[1];return [[[P[1],true],[rnd(['Motor','Cell','Printing','Mandiri'])]],[...sKab()]]}],
@@ -790,8 +789,7 @@ function finish(){
   const rb=$('rbar'),r0=learn()?0:Math.max(0,hp0)/HP_MAX,r1=learn()?pts/5000:Math.max(0,st.hp)/HP_MAX;
   rb.querySelectorAll('i').forEach(i=>i.style.transform=`scaleX(${learn()?0:r0})`);
   // where it was
-  const note=REGNOTE[cur.region]?` <small>(${esc(REGNOTE[cur.region])})</small>`:'';
-  $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(REG[cur.region][0])}</span>${note}</h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.kind==='k'?'군':'시'}</span></p>`;
+  $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(REG[cur.region][0])}</span></h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.kind==='k'?'군':'시'}</span></p>`;
   // the sign, what gave it away, and a tip
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
   const clue=cur.clues.length?cur.clues.map(rowHTML).join('')

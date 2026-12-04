@@ -10,8 +10,8 @@ for k, c in cnt.items():
     if not e: continue
     names = e['villages'] + [e['name']]
     for v in names: rows.append((v, reg[k], c / len(names), k))
-ADJ = {'aceh':['sumut'],'sumut':['aceh','sumbar','riau'],'sumbar':['sumut','riau','jambi','bengkulu'],'riau':['sumut','sumbar','jambi'],
- 'jambi':['riau','sumbar','sumsel','bengkulu'],'sumsel':['jambi','bengkulu','lampung'],'bengkulu':['sumbar','jambi','sumsel','lampung'],
+ADJ = {'aceh':['sumut'],'sumut':['aceh','sumbar','riau'],'sumbar':['sumut','riau','jambi','bengkulu'],'riau':['sumut','sumbar','jambi','babel'],
+ 'jambi':['riau','sumbar','sumsel','bengkulu'],'sumsel':['jambi','bengkulu','lampung','babel'],'babel':['sumsel','riau'],'bengkulu':['sumbar','jambi','sumsel','lampung'],
  'lampung':['sumsel','bengkulu','banten'],'banten':['lampung','jabar'],'jabar':['banten','jateng'],'jateng':['jabar','diy','jatim'],'diy':['jateng'],
  'jatim':['jateng','bali'],'bali':['jatim','lombok'],'lombok':['bali','sumbawa'],'sumbawa':['lombok','flores','sumba'],'flores':['sumbawa','sumba','timor'],
  'sumba':['flores','sumbawa'],'timor':['flores'],'kalbar':['kalteng'],'kalteng':['kalbar','kalsel','kaltim'],'kalsel':['kalteng','kaltim'],
