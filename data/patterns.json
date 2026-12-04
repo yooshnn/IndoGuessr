@@ -273,7 +273,7 @@
   "pct": 51,
   "n": 8,
   "kec": 7,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "golo",
@@ -546,7 +546,7 @@
   "pct": 57,
   "n": 250,
   "kec": 173,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_lebak",
@@ -631,7 +631,7 @@
   "pct": 54,
   "n": 337,
   "kec": 235,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_gunung",
@@ -687,7 +687,7 @@
   "pct": 54,
   "n": 98,
   "kec": 82,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_mas",
@@ -760,7 +760,7 @@
   "pct": 55,
   "n": 154,
   "kec": 129,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_hilir",
@@ -775,7 +775,7 @@
   "pct": 55,
   "n": 172,
   "kec": 137,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_ulu",
@@ -861,7 +861,7 @@
   "pct": 53,
   "n": 217,
   "kec": 154,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_simpang",
@@ -932,7 +932,7 @@
   "pct": 54,
   "n": 146,
   "kec": 117,
-  "tier": "DROP"
+  "tier": "TIP"
  },
  {
   "id": "w_watu",

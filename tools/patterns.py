@@ -93,7 +93,7 @@ for pid, pat, rx, ko in P:
         mx = max(v[0] for v in bests.values())
         z = min(k for k in bests if bests[k][0] >= mx - .08)
     cov, s = bests[z]
-    tier = 'EXPL' if cov >= .85 else 'TIP' if cov >= .6 else 'DROP'
+    tier = 'EXPL' if cov >= .85 else 'TIP' if cov >= .5 else 'DROP'
     out.append(dict(id=pid, pat=pat, rx=rx, ko=ko, regions=list(s), pct=round(cov * 100), n=n, kec=len(ks), tier=tier))
     print(f"{tier:4s} {pid:10s} {cov*100:4.0f}%  {'+'.join(s):30s} n={n:4d} kec={len(ks):4d}  top: " + ', '.join(f'{g} {v/tot*100:.0f}%' for g, v in c.most_common(4)))
 json.dump(out, open('/home/claude/build/patterns.json', 'w'), ensure_ascii=False, indent=1)
