@@ -98,15 +98,15 @@
     {
      "text": "Hili-",
      "ko": "언덕",
-     "rx": "^HILI(?!R)"
+     "rx": "^HILI(?!R|HINTIR)"
     }
    ],
    "regions": [
     "sumut"
    ],
-   "pct": 98,
+   "pct": 100,
    "tier": "strong",
-   "names": 124
+   "names": 123
   },
   {
    "id": "aceh",
@@ -175,11 +175,6 @@
      "rx": "(?:^|[\\s-])GADANG\\b"
     },
     {
-     "text": "Jorong",
-     "ko": "마을",
-     "rx": "(?:^|[\\s-])JORONG\\b"
-    },
-    {
      "text": "Kampuang",
      "ko": "마을",
      "rx": "(?:^|[\\s-])KAMPUANG\\b"
@@ -189,9 +184,9 @@
     "sumbar",
     "riau"
    ],
-   "pct": 88,
+   "pct": 90,
    "tier": "strong",
-   "names": 238
+   "names": 234
   },
   {
    "id": "talang",
@@ -210,7 +205,7 @@
     {
      "text": "Dusun",
      "ko": "마을",
-     "rx": "(?:^|[\\s-])DUSUN\\b"
+     "rx": "(?:^|[\\s-])DUSUN\\b(?!\\s+(?:SELATAN|UTARA|TIMUR|TENGAH)\\b)"
     }
    ],
    "regions": [
@@ -220,7 +215,7 @@
    ],
    "pct": 60,
    "tier": "weak",
-   "names": 547
+   "names": 541
   },
   {
    "id": "pematang",
@@ -270,11 +265,11 @@
     {
      "text": "Negara",
      "ko": "나라",
-     "rx": "(?:^|[\\s-])NEGARA\\b"
+     "rx": "^NEGARA\\s"
     },
     {
      "text": "Ratu",
-     "ko": "왕",
+     "ko": "왕·여왕",
      "rx": "(?:^|[\\s-])RATU\\b"
     },
     {
@@ -285,12 +280,11 @@
    ],
    "regions": [
     "lampung",
-    "bengkulu",
-    "sumsel"
+    "bengkulu"
    ],
-   "pct": 88,
+   "pct": 85,
    "tier": "strong",
-   "names": 171
+   "names": 147
   },
   {
    "id": "ci",
@@ -299,17 +293,16 @@
     {
      "text": "Ci-",
      "ko": "물",
-     "rx": "(?:^|[\\s-])(CI|TJI)[A-Z]"
+     "rx": "(?:^|[\\s-])(CI|TJI)(?!NTA|PTA|NA\\b|TA\\b|NDAI|NCIN)[A-Z]"
     }
    ],
    "regions": [
     "jabar",
-    "banten",
-    "jateng"
+    "banten"
    ],
-   "pct": 89,
+   "pct": 87,
    "tier": "strong",
-   "names": 1251
+   "names": 1168
   },
   {
    "id": "sunda",
@@ -318,22 +311,22 @@
     {
      "text": "Bojong",
      "ko": "곶·돌출지",
-     "rx": "(?:^|[\\s-])BOJONG\\b"
+     "rx": "(?:^|[\\s-])BOJONG"
     },
     {
      "text": "Ranca",
      "ko": "늪",
-     "rx": "(?:^|[\\s-])RANCA\\b"
+     "rx": "(?:^|[\\s-])RANCA(?!NG)"
     },
     {
      "text": "Curug",
      "ko": "폭포",
-     "rx": "(?:^|[\\s-])CURUG\\b"
+     "rx": "(?:^|[\\s-])CURUG"
     },
     {
      "text": "Leuwi",
      "ko": "깊은 웅덩이",
-     "rx": "(?:^|[\\s-])LEUWI\\b"
+     "rx": "(?:^|[\\s-])LEUWI"
     },
     {
      "text": "Sirna-",
@@ -345,9 +338,9 @@
     "jabar",
     "banten"
    ],
-   "pct": 86,
+   "pct": 90,
    "tier": "strong",
-   "names": 106
+   "names": 247
   },
   {
    "id": "jawa_ng",
@@ -356,12 +349,12 @@
     {
      "text": "Ng-",
      "ko": "비음 첫소리",
-     "rx": "(?:^|[\\s-])NG[A-Z]"
+     "rx": "(?:^|[\\s-])NG(?![GK])[A-Z]"
     },
     {
      "text": "Tl- · Ml-",
      "ko": "자음 겹친 첫소리",
-     "rx": "(?:^|[\\s-])(TL|ML)"
+     "rx": "(?:^|[\\s-])(TL(?!UK\\b|IU\\b)|ML)"
     },
     {
      "text": "Kedung",
@@ -373,9 +366,9 @@
     "jatim",
     "jateng"
    ],
-   "pct": 72,
+   "pct": 76,
    "tier": "weak",
-   "names": 895
+   "names": 869
   },
   {
    "id": "jawa_o",
@@ -384,7 +377,7 @@
     {
      "text": "Suko-",
      "ko": "기쁨",
-     "rx": "(?:^|[\\s-])SUKO"
+     "rx": "(?:^|[\\s-])SUKO(?!N\\b)"
     },
     {
      "text": "Wono-",
@@ -393,8 +386,8 @@
     },
     {
      "text": "Mojo-",
-     "ko": "마자 열매",
-     "rx": "(?:^|[\\s-])MOJO"
+     "ko": "마자나무 열매",
+     "rx": "(?:^|[\\s-])MOJO(?!NG\\b)"
     },
     {
      "text": "Purwo-",
@@ -413,7 +406,7 @@
    ],
    "pct": 66,
    "tier": "weak",
-   "names": 2113
+   "names": 2111
   },
   {
    "id": "kali",
@@ -422,7 +415,7 @@
     {
      "text": "Kali-",
      "ko": "강",
-     "rx": "(?:^|[\\s-])KALI[A-Z]"
+     "rx": "(?:^|[\\s-])KALI(?!MANTAN|S\\b|ANG\\b|AN\\b|ANDA\\b)[A-Z]"
     }
    ],
    "regions": [
@@ -430,9 +423,9 @@
     "jatim",
     "jabar"
    ],
-   "pct": 69,
+   "pct": 72,
    "tier": "weak",
-   "names": 422
+   "names": 410
   },
   {
    "id": "madura",
@@ -501,11 +494,6 @@
      "text": "Lendang",
      "ko": "들판",
      "rx": "(?:^|[\\s-])LENDANG\\b"
-    },
-    {
-     "text": "Gubuk",
-     "ko": "작은 마을",
-     "rx": "(?:^|[\\s-])GUBUK\\b"
     }
    ],
    "regions": [
@@ -523,7 +511,7 @@
     {
      "text": "Golo",
      "ko": "언덕",
-     "rx": "(?:^|[\\s-])GOLO"
+     "rx": "(?:^|[\\s-])GOLO(?!NG\\b|KAN\\b)"
     },
     {
      "text": "Compang",
@@ -539,9 +527,9 @@
    "regions": [
     "flores"
    ],
-   "pct": 87,
+   "pct": 88,
    "tier": "strong",
-   "names": 141
+   "names": 138
   },
   {
    "id": "wolo",
@@ -550,15 +538,15 @@
     {
      "text": "Wolo",
      "ko": "언덕",
-     "rx": "(?:^|[\\s-])WOLO"
+     "rx": "(?:^|[\\s-])WOLO(?!AN\\b)"
     }
    ],
    "regions": [
     "flores"
    ],
-   "pct": 82,
-   "tier": "weak",
-   "names": 57
+   "pct": 91,
+   "tier": "strong",
+   "names": 53
   },
   {
    "id": "wai",
@@ -567,16 +555,16 @@
     {
      "text": "Wai",
      "ko": "물",
-     "rx": "(?:^|[\\s-])WAI"
+     "rx": "(?:^|[\\s-])WAI(?!LANG?\\b)"
     }
    ],
    "regions": [
     "flores",
     "sumba"
    ],
-   "pct": 80,
+   "pct": 84,
    "tier": "weak",
-   "names": 41
+   "names": 39
   },
   {
    "id": "oe",
@@ -602,15 +590,15 @@
     {
      "text": "Fatu-",
      "ko": "돌",
-     "rx": "(?:^|[\\s-])FAT"
+     "rx": "(?:^|[\\s-])FAT(?!A)"
     }
    ],
    "regions": [
     "timor"
    ],
-   "pct": 98,
+   "pct": 99,
    "tier": "strong",
-   "names": 47
+   "names": 44
   },
   {
    "id": "nanga",
@@ -652,7 +640,7 @@
    "words": [
     {
      "text": "Long",
-     "ko": "강",
+     "ko": "강 합류점",
      "rx": "^LONG\\b"
     }
    ],
@@ -713,15 +701,15 @@
     {
      "text": "Bonto",
      "ko": "언덕",
-     "rx": "(?:^|[\\s-])BONTO"
+     "rx": "(?:^|[\\s-])BONTO(?!NG\\b)"
     }
    ],
    "regions": [
     "sulsel"
    ],
-   "pct": 96,
+   "pct": 98,
    "tier": "strong",
-   "names": 136
+   "names": 135
   },
   {
    "id": "bugis",
@@ -747,7 +735,7 @@
     {
      "text": "cc · bb · pp",
      "ko": "겹자음",
-     "rx": "(CC|BB|PP)"
+     "rx": "(?<=[A-Z])(CC|BB|PP)"
     }
    ],
    "regions": [
@@ -755,7 +743,7 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 181
+   "names": 178
   },
   {
    "id": "toraja",
@@ -764,21 +752,20 @@
     {
      "text": "Lembang",
      "ko": "마을",
-     "rx": "(?:^|[\\s-])LEMBANG"
+     "rx": "(?:^|[\\s-])LEMBANG\\s"
     },
     {
      "text": "Rante",
      "ko": "평지·의례장",
-     "rx": "(?:^|[\\s-])RANTE"
+     "rx": "(?:^|[\\s-])RANTE(?!L\\b|REJO|WRINGIN)"
     }
    ],
    "regions": [
-    "sulsel",
-    "sulbar"
+    "sulsel"
    ],
-   "pct": 89,
+   "pct": 90,
    "tier": "strong",
-   "names": 185
+   "names": 169
   },
   {
    "id": "gor_sound",
@@ -792,15 +779,15 @@
     {
      "text": "-huwa · -hulawa",
      "ko": "Hu 소리",
-     "rx": "H[UO][WL]A"
+     "rx": "(?<!B)HUWA|HULAWA"
     }
    ],
    "regions": [
     "gorontalo"
    ],
-   "pct": 77,
-   "tier": "weak",
-   "names": 51
+   "pct": 88,
+   "tier": "strong",
+   "names": 36
   },
   {
    "id": "gor_du",
@@ -809,15 +796,15 @@
     {
      "text": "Dula- · Dulo- · Dutu-",
      "ko": "첫소리",
-     "rx": "^DU(LA|LO|TU)"
+     "rx": "^DU(LA(?!NG)|LO|TU)"
     }
    ],
    "regions": [
     "gorontalo"
    ],
-   "pct": 91,
+   "pct": 97,
    "tier": "strong",
-   "names": 17
+   "names": 14
   },
   {
    "id": "gor_mol",
@@ -826,17 +813,16 @@
     {
      "text": "Mol-",
      "ko": "첫소리",
-     "rx": "^MOL"
+     "rx": "^MOL[AIOU]"
     }
    ],
    "regions": [
     "gorontalo",
-    "sulut",
-    "sulteng"
+    "sulut"
    ],
-   "pct": 87,
+   "pct": 86,
    "tier": "strong",
-   "names": 49
+   "names": 45
   },
   {
    "id": "sultra_lalo",
@@ -845,16 +831,15 @@
     {
      "text": "Lalo-",
      "ko": "첫소리",
-     "rx": "(?:^|[\\s-])LALO"
+     "rx": "(?:^|[\\s-])LALO(?!NGA?\\b|W\\b)"
     }
    ],
    "regions": [
-    "sultra",
-    "sulteng"
+    "sultra"
    ],
-   "pct": 88,
+   "pct": 94,
    "tier": "strong",
-   "names": 54
+   "names": 46
   },
   {
    "id": "sultra_lamo",
@@ -863,15 +848,15 @@
     {
      "text": "Lamo-",
      "ko": "첫소리",
-     "rx": "(?:^|[\\s-])LAMO"
+     "rx": "(?:^|[\\s-])LAMO(?!NG)[A-Z]"
     }
    ],
    "regions": [
     "sultra"
    ],
-   "pct": 53,
-   "tier": "weak",
-   "names": 36
+   "pct": 86,
+   "tier": "strong",
+   "names": 21
   },
   {
    "id": "sultra",
@@ -880,7 +865,7 @@
     {
      "text": "Puu-",
      "ko": "밑동·근원",
-     "rx": "(?:^|[\\s-])PUU"
+     "rx": "(?:^|[\\s-])PUU(?!K\\b)"
     },
     {
      "text": "Wawo-",
@@ -893,7 +878,7 @@
    ],
    "pct": 77,
    "tier": "weak",
-   "names": 103
+   "names": 100
   },
   {
    "id": "w_air",
