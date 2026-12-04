@@ -174,16 +174,19 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
 }
 
 /** What the sign tells you: sure facts (regency, province) first, then village words and
- * name patterns, most reliable first. Patterns list only the words this sign shows. */
+ * name patterns, most reliable first. Patterns list only the words this sign shows. A pattern is
+ * listed whenever its words are on the sign, also when this answer lies outside its regions:
+ * a 56% hint is wrong almost half the time, and seeing that is part of learning it. */
 export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
   const { place, shown: s } = q;
-  const { province: prov, unit, region } = place;
+  const { province: prov, unit } = place;
   const city = place.regency.kind === 'kota', kab = place.regency.name;
   const facts: Clue[] = [], metas: Clue[] = [];
 
   if (s.regency) {
-    const kabPattern = reader.patternFor(kab, region), kind = city ? '시' : '군';
-    const read = reader.glossOf(kab).filter(([w]) => !(kabPattern && kabPattern.re.test(w.toUpperCase())));
+    const kabPatterns = reader.patternsIn(kab), kind = city ? '시' : '군';
+    // words a pattern row explains are not glossed again on the regency line
+    const read = reader.glossOf(kab).filter(([w]) => !kabPatterns.some(p => p.re.test(w.toUpperCase())));
     const gloss = read.length ? ` · ${read.map(([w, m]) => `${w}=${m}`).join(', ')}` : '';
     facts.push({ text: `${city ? 'Kota' : 'Kab.'} ${kab}`, ko: `${prov.ko}의 ${kind}${gloss}`, hint: `${kind} 이름${gloss}` });
   }
@@ -200,7 +203,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
 
   const names = [s.regency ? kab : null, s.district, s.village, ...s.near].filter((n): n is string => !!n).map(n => n.toUpperCase());
   for (const p of world.patterns) {
-    if (!p.regions.includes(region) || !names.some(n => p.re.test(n))) continue;
+    if (!names.some(n => p.re.test(n))) continue;
     const ws = p.words.filter((_, i) => names.some(n => p.wordRes[i].test(n)));
     metas.push({
       text: ws.map(w => w.text).join(' · '), ko: `${ws.map(w => w.ko).join(' · ')} (${p.lang})`, hint: p.lang,

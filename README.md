@@ -103,7 +103,8 @@ weighted so each district counts as much as the locations in it, and grouped wit
 regions (`tools/reference.py`). The smallest group holding at least 85% makes a strong hint (red badge);
 50–85% a weak one (grey badge); below 50% is dropped. `research/patterns.tsv` lists every pattern with
 its top regions, dropped ones included. The result screen lists every hint a sign offers, most reliable
-first, and shows only the words that are on the sign.
+first, and shows only the words that are on the sign. A hint is listed whenever its words are on the sign,
+also when this answer lies outside its regions: a 56% hint is wrong almost half the time.
 
 ## Building
 

@@ -8,9 +8,19 @@ describe('questions over every location', () => {
   const w = world(), reader = new HintReader(w), rng = seeded(1);
   const all = [0, 1].flatMap(() => w.rows.map(row => makeQuestion(w, reader, row, rng)));
 
-  it('never shows a hint that points to another region', () => {
-    const away = all.flatMap(q => q.clues.filter(c => c.regions && !c.regions.includes(q.place.region)));
-    expect(away).toEqual([]);
+  it('lists a pattern exactly when its words are on the sign', () => {
+    const reader2 = new HintReader(w);
+    for (const q of all.slice(0, 3000)) {
+      const s = q.shown, names = [s.regency ? q.place.regency.name : null, s.district, s.village, ...s.near].filter((n): n is string => !!n);
+      const expected = new Set(names.flatMap(n => reader2.patternsIn(n).map(p => p.lang + p.pct)));
+      const listed = new Set(q.clues.filter(c => c.words).map(c => c.hint + c.pct));
+      expect(listed).toEqual(expected);
+    }
+  });
+
+  it('never puts a village whose pattern points elsewhere on a sign', () => {
+    const bad = all.filter(q => q.shown.village && reader.pointsAway(q.shown.village, q.place.region));
+    expect(bad.length).toBe(0);
   });
 
   it('only puts the location\'s real names on the sign', () => {
@@ -23,11 +33,6 @@ describe('questions over every location', () => {
         || s.near.some(n => !district.near.some(c => w.districtName(c) === n));
     });
     expect(wrong.length).toBe(0);
-  });
-
-  it('never puts a village name that points away on a sign', () => {
-    const bad = all.filter(q => q.shown.village && reader.pointsAway(q.shown.village, q.place.region));
-    expect(bad.length).toBe(0);
   });
 
   it('shows the regency most of the time and hints on about a third of signs', () => {
