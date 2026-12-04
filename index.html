@@ -222,7 +222,8 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card .wh{font:400 14px/1.7 'Gothic A1',system-ui,sans-serif;color:#555}
 .card rt{color:var(--red)}
 .card .rg{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px;margin:0}.card .rg.on{background:#ffe48a}
-.pct{font:800 10.5px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:9px;padding:3px 6px;align-self:center}
+.card .rg{position:relative;margin-top:3px}
+.pct{position:absolute;left:-3px;top:-10px;font:800 8px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:6px;padding:1px 3px;pointer-events:none;z-index:1}
 .pct.lo{background:#888}
 .card .tip{margin-top:4px;border-top:2px dashed #ddd;padding-top:4px;font:400 12.5px/1.5 'Gothic A1',system-ui,sans-serif;color:#444}
 .card .tip>b:first-child{font:400 12px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
@@ -597,7 +598,7 @@ function sizeName(){
 }
 const chipHTML=c=>`<span class="chipk">${c.raw?c.k:c.pid?c.k.split(' · ').map(t=>/^[A-Za-z ]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
 // pattern rows: meaning, then the regions it points to (tap to see them on the map) and how often it holds there
-const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}">${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span><span class="pct${c.pct<85?' lo':''}">${c.pct}%</span>`;
+const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}"><span class="pct${c.pct<85?' lo':''}">${c.pct}%</span>${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span>`;
 const rowHTML=c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span>${c.pid?regHTML(c):''}</div>`;
 function renderQ(){
   const on=learn()||cur.answered;
