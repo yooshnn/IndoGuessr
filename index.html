@@ -207,7 +207,9 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .tap.on{background:rgb(255 255 255/.38)}
 .hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .where h3 small{font:700 13px 'Gothic A1',system-ui,sans-serif;opacity:.85;margin-left:6px;vertical-align:4px}
-.card{background:#fff;color:var(--ink);border-radius:10px;padding:8px 11px;box-shadow:0 5px 0 var(--deep)}
+/* lower half: white sheet to the edges, red NEXT (red over white, like the flag) */
+.sheet{flex:1;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.card{color:var(--ink)}
 .card .sg{font:800 clamp(14px,3.9vw,17px)/1.45 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:3px;margin-bottom:4px}
 .card .sg .p{font-size:.7em;color:#555}
 .card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
@@ -226,15 +228,15 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
 .card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
 .card.two .cl:nth-of-type(n+3){display:none}
-.next{margin-top:auto;width:100%;background:#fff;color:var(--red);font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
+.next{margin-top:auto;width:100%;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
 .next:active{transform:translateY(3px);box-shadow:none}
-@media (max-height:720px){.res{gap:7px}.score strong{font-size:44px}.where h3{font-size:22px}.card{padding:8px 10px}.card .sg{font-size:17px}.next{padding:11px;font-size:22px}}
+@media (max-height:720px){.res{gap:7px}.score strong{font-size:44px}.where h3{font-size:22px}.card .sg{font-size:17px}.next{padding:11px;font-size:22px}}
 </style>
   <section class="res" id="res" hidden aria-live="polite">
     <div class="score" id="scoreRow"></div>
     <div class="where" id="whereBox"></div>
-    <div class="card" id="clue"></div>
-    <button class="next" id="next">NEXT</button>
+    <div class="sheet"><div class="card" id="clue"></div>
+    <button class="next" id="next">NEXT</button></div>
   </section>
 </section>
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -414,7 +416,7 @@ function unitOf(q){
 }
 // Indonesian words that recur in regency names; reading them turns a name into a description
 const WORDS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',Tenggara:'남동','Barat Daya':'남서','Timur Laut':'북동',
- Hulu:'상류',Hilir:'하류',Sungai:'강',Muara:'강어귀',Kuala:'강어귀',Tanjung:'곶',Teluk:'만',Pulau:'섬',Kepulauan:'제도',
+ Hulu:'상류',Hilir:'하류',Ulu:'상류(Hulu)',Ilir:'하류(Hilir)',Sungai:'강',Muara:'강어귀',Kuala:'강어귀',Tanjung:'곶',Teluk:'만',Pulau:'섬',Kepulauan:'제도',
  Pesisir:'해안',Pantai:'해변',Laut:'바다',Tanah:'땅',Gunung:'산',Bukit:'언덕',Batu:'돌',Air:'물',Banyu:'물(자와어)',Danau:'호수',
  Lebak:'저지대',Padang:'들판',Rawa:'늪',Kota:'도시',Baru:'새',Lama:'옛',Raya:'큰',Besar:'큰',Kecil:'작은',Tinggi:'높은',Mas:'금',
  'Lima Puluh':'50',Seribu:'천(1000)',Tiga:'3',Dua:'2'};
