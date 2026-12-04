@@ -934,6 +934,27 @@
   "tier": "TIP"
  },
  {
+  "id": "gor_du",
+  "pat": "Dula- · Dulo- · Dutu-",
+  "rx": "(?:^DU(LA|LO|TU))",
+  "ko": "고론탈로 지명에 몰린 첫소리",
+  "lang": "고론탈로 지명",
+  "words": [
+   [
+    "Dula- · Dulo- · Dutu-",
+    "고론탈로 지명에 몰린 첫소리",
+    "^DU(LA|LO|TU)"
+   ]
+  ],
+  "regions": [
+   "gorontalo"
+  ],
+  "pct": 91,
+  "n": 17,
+  "kec": 14,
+  "tier": "EXPL"
+ },
+ {
   "id": "sultra",
   "pat": "Puu- · Wawo-",
   "rx": "(?:(?:^|[\\s-])PUU)|(?:(?:^|[\\s-])WAWO)",

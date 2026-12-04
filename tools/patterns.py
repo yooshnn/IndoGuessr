@@ -68,6 +68,7 @@ P = [  # id, language, words
  # Gorontalo: no word ends in a consonant, final consonants gained -o, and b before u became h (Noorduyn; Usup)
  ('gor_sound','고론탈로어 소리',[('Hu… -o','b→h 바뀐 Hu + 끝소리 o, 자음으로 끝나는 단어 없음',r'^(?=.*HU)(?=.*O\b)(?!.*[B-DF-HJ-NP-TV-Z]\b)'),
    ('-huwa · -hulawa','b→h 바뀐 Hu',r'H[UO][WL]A')]),
+ ('gor_du','고론탈로 지명',[('Dula- · Dulo- · Dutu-','고론탈로 지명에 몰린 첫소리',r'^DU(LA|LO|TU)')]),
  ('sultra','톨라키·무나어',[pre('Puu-','밑동·근원',r'PUU'),pre('Wawo-','위쪽',r'WAWO')]),
 ]
 G = [('Air','물·개울','말레이어'),('Lebak','저지대','순다·자와어'),('Padang','들판','말레이어'),('Tinggi','높은','말레이어'),
