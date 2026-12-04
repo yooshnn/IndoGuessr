@@ -113,13 +113,11 @@ UNITS = {
 WORDS = {
     'Utara': '북', 'Selatan': '남', 'Timur': '동', 'Barat': '서', 'Tengah': '중부', 'Tenggara': '남동', 'Barat Daya': '남서',
     'Timur Laut': '북동', 'Hulu': '상류', 'Hilir': '하류', 'Ulu': '상류(Hulu)', 'Ilir': '하류(Hilir)', 'Sungai': '강',
-    'Muara': '강어귀', 'Kuala': '강어귀', 'Tanjung': '곶', 'Teluk': '만', 'Pulau': '섬', 'Kepulauan': '제도', 'Pesisir': '해안',
-    'Pantai': '해변', 'Laut': '바다', 'Tanah': '땅', 'Gunung': '산', 'Bukit': '언덕', 'Batu': '돌', 'Air': '물',
-    'Banyu': '물(자와어)', 'Danau': '호수', 'Lebak': '저지대', 'Padang': '들판', 'Rawa': '늪', 'Kota': '도시', 'Baru': '새',
-    'Lama': '옛', 'Raya': '큰', 'Besar': '큰', 'Kecil': '작은', 'Tinggi': '높은', 'Mas': '금', 'Lima Puluh': '50', 'Seribu': '천(1000)',
+    'Muara': '강어귀', 'Kuala': '강어귀', 'Teluk': '만', 'Pulau': '섬', 'Kepulauan': '제도', 'Pesisir': '해안',
+    'Bukit': '언덕', 'Air': '물', 'Banyu': '물(자와어)', 'Danau': '호수', 'Lebak': '저지대', 'Padang': '들판', 'Tinggi': '높은',
 }
-# words also read when written joined to the rest of a name (Gunungkidul)
-JOINED_WORDS = ['Banyu', 'Batu', 'Kota', 'Gunung', 'Tanah', 'Padang', 'Sungai', 'Muara', 'Kuala', 'Tanjung']
+# Plain vocabulary (Batu, Tanah, Gunung, Kota, Raya...) is left out: like 산 in 용산구, its meaning says nothing about where.
+JOINED_WORDS = ['Banyu', 'Padang', 'Sungai', 'Muara', 'Kuala']
 
 # names several regencies share: an island, river or old region. Read on regency names only;
 # the same word in a district name elsewhere (Way Serdang in Lampung) would mislead.

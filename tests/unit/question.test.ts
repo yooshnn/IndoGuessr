@@ -74,6 +74,7 @@ describe('hint reader', () => {
   });
   it('glosses regency names', () => {
     expect(reader.glossOf('Lampung Selatan')).toEqual([['Lampung', '람풍(도)'], ['Selatan', '남']]);
-    expect(reader.glossOf('Gunungkidul')).toEqual([['Gunung', '산']]);
+    expect(reader.glossOf('Banyuwangi')).toEqual([['Banyu', '물(자와어)']]);
+    expect(reader.glossOf('Batu Bara')).toEqual([]); // plain vocabulary says nothing about where
   });
 });
