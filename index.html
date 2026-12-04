@@ -298,19 +298,19 @@ function toHangul(word){
 }
 
 const SV_KEY='AIzaSyBbj_Ejy0YQtdIKLF4cNCBZ56KMmwgGYig';
-const ISL={sumatra:'Sumatra',java:'Java',bali:'Bali',nusa:'Nusa Tenggara',kalimantan:'Kalimantan',sulawesi:'Sulawesi'};
+const ISL={sumatra:'Sumatra',java:'Java',bali:'Bali',nusa:'Nusa Tenggara',kalimantan:'Kalimantan',sulawesi:'Sulawesi',maluku:'North Maluku'};
 const REG={aceh:['Aceh','sumatra'],sumut:['North Sumatra','sumatra'],sumbar:['West Sumatra','sumatra'],riau:['Riau','sumatra'],jambi:['Jambi','sumatra'],sumsel:['South Sumatra','sumatra'],bengkulu:['Bengkulu','sumatra'],lampung:['Lampung','sumatra'],
 banten:['Banten','java'],jabar:['West Java','java'],jateng:['Central Java','java'],diy:['Yogyakarta','java'],jatim:['East Java','java'],bali:['Bali','bali'],
 lombok:['Lombok','nusa'],sumbawa:['Sumbawa','nusa'],sumba:['Sumba','nusa'],flores:['Flores','nusa'],timor:['Timor','nusa'],
 kalbar:['West Kalimantan','kalimantan'],kalteng:['Central Kalimantan','kalimantan'],kalsel:['South Kalimantan','kalimantan'],kaltim:['East Kalimantan','kalimantan'],
-sulut:['North Sulawesi','sulawesi'],gorontalo:['Gorontalo','sulawesi'],sulteng:['Central Sulawesi','sulawesi'],sulbar:['West Sulawesi','sulawesi'],sulsel:['South Sulawesi','sulawesi'],sultra:['Southeast Sulawesi','sulawesi']};
-const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시'};
+sulut:['North Sulawesi','sulawesi'],gorontalo:['Gorontalo','sulawesi'],sulteng:['Central Sulawesi','sulawesi'],sulbar:['West Sulawesi','sulawesi'],sulsel:['South Sulawesi','sulawesi'],sultra:['Southeast Sulawesi','sulawesi'],malut:['North Maluku','maluku']};
+const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시',malut:'북말루쿠'};
 const DBL=/(bb|dd|gg|jj|kk|ll|mm|nn|pp|rr|ss|tt)/gi;
 const RX={aceh_eu:/eu|oe|ee/gi,batak:/\b(Aek|Dolok|Huta)\b/gi,nias:/[fz]/gi,talang:/\bTalang\b/gi,way:/\bWay\b/gi,
 malay:/^(Sungai|Tanjung|Muara|Kuala|Padang|Rantau|Hulu|Hilir)\b/gi,sunda_ci:/^(Tji|Ci)/gi,sunda_eu:/eu/gi,sunda_w:/(Bojong|Curug|Ranca|Kaler)/gi,
 sunda_a:/^(Suka|Purwa|Wana)|(harja|reja)$/gi,jawa_o:/^(Suko|Purwo|Wono)|(harjo|rejo)$/gi,jawa_lor:/\bLor\b/gi,madura:DBL,bali:/^Yeh/gi,
 gili:/\bGili\b/gi,doro:/Doro/gi,wae:/Wae/gi,wolo:/Wolo/gi,nanga_f:/Nanga/gi,wai:/Wair?/gi,oe:/\bOe/gi,nanga_k:/Nangah?/gi,long:/^Long\b/gi,
-bugis:/(ngng|kk|ll|pp|tt|ss|mm|nn|rr|gg|dd|bb|jj)/gi,rante:/Rante/gi,gorontalo:/o/gi};
+bugis:/(ngng|kk|ll|pp|tt|ss|mm|nn|rr|gg|dd|bb|jj)/gi,rante:/Rante/gi,malut_f:/f/gi,gorontalo:/o/gi};
 const KW=/^(Gampong|Keuchik|Meunasah|Wali|Nagari|Kapanewon|Adat|Perbekel)$/i;
 const TPL={
  v:['Selamat Datang di Desa','Kantor Kepala Desa','Balai Desa','SD Negeri {k}','Posyandu Desa'],
@@ -326,7 +326,7 @@ const ACEH_CORE=new Set([1103,1105,1107,1108,1109,1110,1111,1112,1115,1116,1118,
 const TEMPLATE_RULES=new Set(['gampong','nagari','kapanewon','bali']);
 const REGNOTE={riau:'이 게임의 리아우는 리아우 제도 포함',sumsel:'이 게임의 남수마트라는 방카 블리퉁 포함',jabar:'이 게임의 서자바는 자카르타 포함',kaltim:'이 게임의 동칼리만탄은 북칼리만탄 포함'};
 const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
-const FULL=[0,30,1330,680];
+const FULL=[0,30,1400,680];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -400,7 +400,7 @@ function vbSet(v){vb=v;svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' 
 function upp(){const r=svg.getBoundingClientRect();return Math.max(vb[2]/r.width,vb[3]/r.height)}// map units per screen px
 function clampVB(v){
   const w=Math.min(Math.max(v[2],14),1700),h=w*v[3]/v[2],cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
-  const x=Math.min(Math.max(cx,0),1330),y=Math.min(Math.max(cy,30),710);
+  const x=Math.min(Math.max(cx,0),1400),y=Math.min(Math.max(cy,30),710);
   return [x-w/2,y-h/2,w,h];
 }
 function fitAspect(v){const r=svg.getBoundingClientRect();if(!r.width)return v;const a=r.width/r.height,cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
@@ -586,7 +586,7 @@ const pad=b=>{const w=b[2]-b[0],h=b[3]-b[1];return [b[0]-w*.06-10,b[1]-h*.06-10,
 
 // ---- title ----
 function drawArt(){
-  const s=$('art');s.innerHTML='';s.setAttribute('viewBox','0 20 1330 690');s.setAttribute('preserveAspectRatio','xMidYMin meet');
+  const s=$('art');s.innerHTML='';s.setAttribute('viewBox','0 20 1400 690');s.setAttribute('preserveAspectRatio','xMidYMin meet');
   mk('path',{d:G.context,class:'x'},s);
   Object.entries(G.islands).forEach(([k,d])=>mk('path',{d,class:'i'+(learn()&&where===k?' on':'')},s));
 }
