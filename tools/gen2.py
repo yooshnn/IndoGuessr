@@ -133,7 +133,7 @@ for x in locs:
     rn = regs[breg]
     kind = 'k' if rn.startswith('KABUPATEN') else 'c'
     out.append([round(x['lat'], 5), round(x['lng'], 5), x['panoId'], int(x.get('heading', 0)), region, breg,
-                title(rn.replace('KABUPATEN ', '').replace('KOTA ', '')), kind, title(dname), cands, kcode])
+                title(re.sub(r'^(KABUPATEN|KOTA) ', '', rn)), kind, title(dname), cands, kcode])
 print('kept', len(out), 'no polygon/region', miss, 'no BPS district', nobps,
       'with pattern', sum(1 for o in out if o[9]))
 rules_out = json.load(open('/home/claude/build/items.json'))['rules']

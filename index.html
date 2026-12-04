@@ -184,12 +184,14 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
   </div>
 
 <style>
-.res{flex:none;background:var(--red);color:#fff;padding:12px 16px calc(14px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:60dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.res{flex:none;background:var(--red);color:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:62dvh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .res[hidden]{display:none}
 #game.ph .res{flex:1;max-height:none}
 .score{display:flex;align-items:flex-end;gap:12px}
 .score strong{font:400 clamp(46px,14vw,68px)/.9 Anton,sans-serif;color:var(--ink);animation:slam .32s ease-out both;font-variant-numeric:tabular-nums}
 .score strong small{font-size:.45em;margin-left:4px}
+#game.ph .score strong{font-size:clamp(40px,11vw,54px)}
+#game.ph .where h3{font-size:clamp(22px,6vw,28px)}
 .score .meter{flex:1;padding-bottom:4px}
 .meter .lbl{display:flex;justify-content:space-between;font:400 15px/1 Anton,sans-serif;letter-spacing:.03em;margin-bottom:5px}
 .meter .lbl em{font-style:normal;background:var(--ink);color:#fff;padding:2px 6px}
@@ -206,20 +208,25 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .tap.on{background:rgb(255 255 255/.38)}
 .hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .where h3 small{font:700 13px 'Gothic A1',system-ui,sans-serif;opacity:.85;margin-left:6px;vertical-align:4px}
-.card{background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;box-shadow:0 5px 0 var(--deep)}
-.card .sg{font:800 clamp(18px,5.2vw,24px)/1.6 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:4px;margin-bottom:6px}
+.card{background:#fff;color:var(--ink);border-radius:10px;padding:8px 11px;box-shadow:0 5px 0 var(--deep)}
+.card .sg{font:800 clamp(14px,3.9vw,17px)/1.45 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:3px;margin-bottom:4px}
 .card .sg .p{font-size:.7em;color:#555}
 .card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
 .card .sg i{font-style:normal;background:var(--yel);padding:0 2px}
-.card .sg rt{color:var(--red)}
-.card .cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font:700 15px/1.7 'Gothic A1',system-ui,sans-serif}
+.card .sg rt{color:var(--red);font-size:9px}
+.card .cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;font:700 13.5px/1.55 'Gothic A1',system-ui,sans-serif}
+.card .cl .chipk{font-size:15px;padding:2px 6px}
 .card .cl .chipk{background:var(--ink);color:#fff}
 .card .cl .chipk rt{color:#ffd0d0}
 .card .wh{font:400 14px/1.7 'Gothic A1',system-ui,sans-serif;color:#555}
 .card rt{color:var(--red)}
-.card .tip{margin-top:6px;border-top:2px dashed #ddd;padding-top:6px;font:400 14px/1.65 'Gothic A1',system-ui,sans-serif;color:#333}
-.card .tip>b:first-child{font:400 13px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
+.card .tip{margin-top:4px;border-top:2px dashed #ddd;padding-top:4px;font:400 12.5px/1.5 'Gothic A1',system-ui,sans-serif;color:#444}
+.card .tip>b:first-child{font:400 12px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
 .card .tip b{font-weight:800}
+.card.notip .tip{display:none}
+.card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
+.card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
+.card.two .cl:nth-of-type(n+3){display:none}
 .next{margin-top:auto;width:100%;background:#fff;color:var(--red);font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
 .next:active{transform:translateY(3px);box-shadow:none}
 @media (max-height:720px){.res{gap:7px}.score strong{font-size:44px}.where h3{font-size:22px}.card{padding:8px 10px}.card .sg{font-size:17px}.next{padding:11px;font-size:22px}}
@@ -390,9 +397,9 @@ const BANK={11:'Bank Aceh Syariah',12:'Bank Sumut',15:'Bank Jambi',16:'Bank Sums
  21:'Bank Riau Kepri Syariah',33:'Bank Jateng',35:'Bank Jatim',36:'Bank Banten',51:'BPD Bali',52:'Bank NTB Syariah',53:'Bank NTT',
  61:'Bank Kalbar',62:'Bank Kalteng',63:'Bank Kalsel',72:'Bank Sulteng',74:'Bank Sultra'};
 // what a village (and its head) is called; k = clue id when the word itself points to a region
-const UNITKO={gampong:'아체에서 마을(Desa)을 부르는 말',nagari:'서수마트라에서 마을을 부르는 말',nagori:'시말룽운(북수마트라)에서 마을을 부르는 말',
- pekon:'람풍 서부(탕가무스·프링스우 등)에서 마을을 부르는 말',tiuh:'람풍 툴랑바왕바랏에서 마을을 부르는 말',kalurahan:'욕야카르타에서 마을을 부르는 말 (면은 Kapanewon)',
- lembang:'토라자(남술라웨시 북부)에서 마을을 부르는 말',bali:'발리 전통 마을(Desa Adat)과 촌장(Perbekel)'};
+const UNITKO={gampong:'아체의 마을 명칭',nagari:'서수마트라의 마을 명칭',nagori:'시말룽운(북수마트라)의 마을 명칭',
+ pekon:'람풍 서부의 마을 명칭',tiuh:'람풍 툴랑바왕바랏의 마을 명칭',kalurahan:'욕야카르타의 마을 명칭',
+ lembang:'토라자(남술라웨시 북부)의 마을 명칭',bali:'발리의 전통 마을·촌장 명칭'};
 function unitOf(q){
   const r=q.reg,u={v:'Desa',head:'Kepala Desa',kec:'Kec.',k:null};
   if(isKota(r))return {v:'Kelurahan',head:'Lurah',kec:'Kec.',k:null};
@@ -413,21 +420,21 @@ const SAINT=['Santo Yosef','Santo Paulus','Santo Petrus','Santa Maria','Santo Mi
 const SHOP=['Toko Sumber Rejeki','Toko Berkah Jaya','Toko Bangunan Maju Jaya','Bengkel Motor Sinar Jaya','Apotek Sehat Sentosa','Konter Pulsa Barokah','Fotocopy Mandiri','Toko Kelontong Rizki','Rumah Makan Sederhana','Warung Makan Bu Siti'];
 const BIZ=['Bengkel Jaya','Toko Mas','Cell','Printing','Motor','Furniture','Laundry'];
 const STREET=['Sudirman','Diponegoro','Ahmad Yani','Gatot Subroto','Pahlawan','Merdeka','Imam Bonjol','Veteran','Pemuda','Kartini'];
-const TIPS=['<b>khas X</b>는 "X식"이라는 뜻이라 위치 단서가 아니야. Bubur Ayam khas Jakarta는 어디에나 있어.',
- '<b>Kab.</b> = 군(Kabupaten), <b>Kota</b> = 시, <b>Kec.</b> = 면(Kecamatan), <b>Desa</b> = 마을.',
- '도 이름은 줄여 쓰는 일이 많아. <b>Jatim</b> = Jawa Timur, <b>Sultra</b> = Sulawesi Tenggara, <b>Kalbar</b> = Kalimantan Barat.',
- '<b>Utara</b> 북 · <b>Selatan</b> 남 · <b>Timur</b> 동 · <b>Barat</b> 서 · <b>Tengah</b> 중부. 군 이름에 들어 있으면 도 안에서의 위치야.',
- '선거 현수막의 <b>Dapil</b> 줄에는 그 선거구에 속한 면 이름이 나열돼.',
- '모스크 안내판 아랫줄에 마을부터 군까지 주소가 적혀 있는 경우가 많아.',
- '<b>Kp.</b> = Kampung(작은 마을), <b>Dsn.</b> = Dusun(마을 아래 단위). 그 뒤가 진짜 지명이야.',
- '실제 스트리트뷰에서 간판 글자는 대부분 작아. 간판이 보이면 일단 확대해 봐.',
- '<b>Kelurahan</b>은 도시의 동이야. Kelurahan이 보이면 시(Kota) 안이거나 군청 소재지 근처야.',
- 'Jl. Sudirman, Jl. Diponegoro 같은 영웅 이름 길은 전국 어디에나 있어서 단서가 안 돼.',
- '지역 은행 이름에 도가 들어가. <b>Bank Jateng</b>, <b>Bank Sumut</b>, <b>Bank Kalbar</b>, <b>Bank NTT</b>.',
- '가게 이름 끝에 도시 이름을 붙이는 일이 많아. <b>Bengkel Jaya Kendari</b>면 켄다리야.',
- '마을을 부르는 말이 지역마다 달라. <b>Gampong</b> 아체, <b>Nagari</b> 서수마트라, <b>Pekon</b> 람풍, <b>Kalurahan</b> 욕야카르타.',
- '<b>Kota Bogor</b>와 <b>Kab. Bogor</b>처럼 같은 이름의 시와 군이 따로 있기도 해. 둘은 바로 붙어 있어.',
- '100곳 중 63곳에는 읽을 글자가 아예 없었어. 글자가 보이면 놓치지 마.'];
+const TIPS=['<b>khas X</b> = "X식". 가게 위치와 무관.',
+ '<b>Kab.</b> 군 · <b>Kota</b> 시 · <b>Kec.</b> 면 · <b>Desa</b>/<b>Kelurahan</b> 마을.',
+ '도 이름 줄임말: <b>Jatim</b> 동부 자바 · <b>Sultra</b> 남동 술라웨시 · <b>Kalbar</b> 서칼리만탄.',
+ '방위어: <b>Utara</b> 북 · <b>Selatan</b> 남 · <b>Timur</b> 동 · <b>Barat</b> 서 · <b>Tengah</b> 중부.',
+ '선거 현수막의 <b>Dapil</b> 줄 = 그 선거구에 속한 면 목록.',
+ '모스크 안내판 아랫줄에 마을~군 주소가 흔히 적힘.',
+ '<b>Kp.</b> = Kampung, <b>Dsn.</b> = Dusun. 뒤에 오는 말이 지명.',
+ '실제 간판 글자는 대부분 작음. 확대해야 읽힘.',
+ '<b>Kelurahan</b> = 도시의 동. 시내 또는 군청 소재지 근처.',
+ 'Jl. Sudirman · Diponegoro 등 영웅 이름 길은 전국 공통.',
+ '지역 은행 이름에 도가 들어감: <b>Bank Jateng</b> · <b>Bank Sumut</b> · <b>Bank NTT</b>.',
+ '가게 이름 끝의 도시명(<b>Bengkel Jaya Kendari</b>)은 대개 소재지. "khas X"는 예외.',
+ '마을 명칭: <b>Gampong</b> 아체 · <b>Nagari</b> 서수마트라 · <b>Pekon</b> 람풍 · <b>Kalurahan</b> 욕야카르타.',
+ '<b>Kota Bogor</b>와 <b>Kab. Bogor</b>처럼 같은 이름의 시·군이 따로 있음. 서로 인접.',
+ '조사한 실제 위치 100곳 중 63곳은 읽을 글자 없음.'];
 const REGNOTE={riau:'리아우 제도 포함',sumsel:'방카 블리퉁 포함',jabar:'자카르타 포함',kaltim:'북칼리만탄 포함'};
 const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
 const FULL=[0,30,1400,680];
@@ -531,9 +538,12 @@ function cluesOf(q){
   const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
   if(s.kab){const dir=q.kab.split(/[\s-]/).filter(w=>DIRS[w]);
     c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${q.kind==='k'?'군':'시'} (암기)`+(dir.length?` · 이름 속 ${dir.map(w=>`${w}=${DIRS[w]}`).join(', ')}`:''),hint:`${q.kind==='k'?'군':'시'} 이름 (암기)`})}
-  if(s.prov){const ab=s.prov===P[1];c.push({k:s.prov,ko:ab?`${P[0]} 줄임말 → ${P[2]}`:`${P[2]} (도 이름)`,hint:ab?'도 이름 줄임말':'도 이름'})}
+  if(s.prov){const ab=s.prov===P[1];
+    if(s.kab&&!ab){}// the regency line already names the province
+    else if(s.kab)c[0].ko+=` · ${s.prov} = ${P[0]}`;
+    else c.push({k:s.prov,ko:ab?`${P[0]} 줄임말 → ${P[2]}`:`${P[2]} (도 이름)`,hint:ab?'도 이름 줄임말':'도 이름'})}
   if(s.desa&&q.unit.k){c.push({k:q.unit.v+(q.unit.k==='bali'?' · Perbekel':''),ko:UNITKO[q.unit.k],hint:'마을을 부르는 말 (지역마다 다름)'})}
-  if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push({k:'Kapanewon',ko:'욕야카르타에서 면(Kecamatan)을 부르는 말',hint:'면을 부르는 말'});
+  if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push({k:'Kapanewon',ko:'욕야카르타의 면 명칭',hint:'면을 부르는 말'});
   for(const [nm,r] of [[s.desa,q.desaRule],[s.kec,q.kecRule]])if(nm&&r&&!c.some(x=>x.rid===r.id))c.push({rid:r.id,k:patHTML(r),raw:1,ko:`${r.meaning} · ${r.where}`,hint:r.meaning});
   return c;
 }
@@ -738,11 +748,12 @@ function finish(){
   $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(REG[cur.region][0])}</span>${note}</h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.kind==='k'?'군':'시'}</span></p>`;
   // the sign, what gave it away, and a tip
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
-  const clue=cur.clues.length?cur.clues.map(c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span></div>`).join('')
-    :`<div class="cl"><span>이 간판엔 지역을 알려주는 말이 없었어. 이런 건 풍경으로 맞히는 문제야.</span></div>`;
+  const clue=cur.clues.length?cur.clues.slice(0,3).map(c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span></div>`).join('')
+    :`<div class="cl"><span>지역 단서 없음</span></div>`;
   $('clue').innerHTML=sign+clue+`<div class="tip"><b>TIP</b> ${rnd(TIPS)}</div>`;
   const dead=!learn()&&st.hp<=0;$('next').textContent=dead?'RESULTS':'NEXT';
   $('res').hidden=false;
+  fitRes();
   // map: answer, line from the pin, zoom to both
   const over=$('over');
   svg.querySelector(`.land[data-k="${cur.region}"]`)?.classList.add('ok');
@@ -780,6 +791,14 @@ function finish(){
   });
   $('next').focus({preventScroll:true});
 }
+// keep the result panel on one screen: drop the tip, then tighten the card, then the third clue
+function fitRes(){
+  const r=$('res'),c=$('clue');if(r.hidden)return;
+  c.classList.remove('tight','notip','two');
+  const over=()=>r.scrollHeight-r.clientHeight>1;
+  for(const k of ['notip','tight','two']){if(!over())break;c.classList.add(k)}
+}
+addEventListener('resize',()=>{if(cur&&cur.answered)fitRes()});
 // tap a place name on the result: outline that area and zoom to it with room around it
 const bndCache={};
 function bnd(prov){return bndCache[prov]||(bndCache[prov]=fetch(`bnd/${prov}.json`).then(r=>r.json()).catch(()=>({kab:{},kec:{}})))}
