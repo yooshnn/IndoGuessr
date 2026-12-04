@@ -183,7 +183,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
   </div>
 
 <style>
-.res{flex:none;background:var(--red);color:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:62dvh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.res{flex:none;background:var(--red);color:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:62dvh;overflow:hidden;display:flex;flex-direction:column;gap:8px}
 .res[hidden]{display:none}
 #game.ph .res{flex:1;max-height:none}
 .score{display:flex;align-items:flex-end;gap:12px}
@@ -208,8 +208,8 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .where h3 small{font:700 13px 'Gothic A1',system-ui,sans-serif;opacity:.85;margin-left:6px;vertical-align:4px}
 /* lower half: white sheet to the edges, red NEXT (red over white, like the flag) */
-.sheet{flex:1;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
-.card{color:var(--ink)}
+.sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.card{color:var(--ink);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .card .sg{font:800 clamp(14px,3.9vw,17px)/1.45 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:3px;margin-bottom:4px}
 .card .sg .p{font-size:.7em;color:#555}
 .card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
@@ -223,7 +223,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card rt{color:var(--red)}
 .card .rg{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px;margin:0}.card .rg.on{background:#ffe48a}
 .pct{font:800 10.5px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:9px;padding:3px 6px;align-self:center}
-.card .tl{display:block}.card .tl .pct{margin-left:4px;background:#888}
+.pct.lo{background:#888}
 .card .tip{margin-top:4px;border-top:2px dashed #ddd;padding-top:4px;font:400 12.5px/1.5 'Gothic A1',system-ui,sans-serif;color:#444}
 .card .tip>b:first-child{font:400 12px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
 .card .tip b{font-weight:800}
@@ -231,7 +231,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card.notip .tip{display:none}
 .card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
 .card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
-.card.two .cl:nth-of-type(n+3){display:none}
 .next{margin-top:auto;width:100%;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
 .next:active{transform:translateY(3px);box-shadow:none}
 @media (max-height:720px){.res{gap:7px}.score strong{font-size:44px}.where h3{font-size:22px}.card .sg{font-size:17px}.next{padding:11px;font-size:22px}}
@@ -565,9 +564,10 @@ function makeQ(L){
   const txt=[...q.pre,...q.main].map(s=>s[0]).join(' ');
   q.shown={kab:txt.includes(kab)&&K,prov:q.parts.prov&&txt.includes(q.parts.prov.replace('Provinsi ',''))?q.parts.prov:null,
     desa:desa&&txt.includes(desa)?desa:null,kec:C&&txt.includes(kec)?kec:null};
-  q.clues=cluesOf(q);
+  q.txt=txt;q.nb=nb;q.clues=cluesOf(q);
   return q;
 }
+let PRX=null;
 function cluesOf(q){
   const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
   if(s.kab){const kk=q.kind==='k'?'군':'시',g=glossOf(q.kab,true).filter(([w])=>!(q.kabRule&&new RegExp(q.kabRule.rx).test(w.toUpperCase())));
@@ -580,12 +580,14 @@ function cluesOf(q){
   if(s.desa&&q.unit.k)c.push(unitRow(q.unit.k,q.unit.v+(q.unit.k==='bali'?' · Perbekel':'')));
   if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push(unitRow('kapanewon','Kapanewon'));
   // survey-based patterns: high-confidence ones explain the answer, the rest go to the tip
-  q.tips=[];
-  for(const [nm,r] of [[s.kab,q.kabRule],[s.desa,q.desaRule],[s.kec,q.kecRule]]){
-    if(!nm||!r||c.some(x=>x.pid===r.id)||q.tips.some(x=>x.pid===r.id))continue;
-    const row={pid:r.id,k:r.pat,ko:r.ko,regs:r.regions,pct:r.pct,hint:r.ko};
-    (r.tier==='EXPL'?c:q.tips).push(row)}
-  return c;
+  PRX=PRX||D.pats.map(r=>new RegExp(r.rx));
+  const names=[s.kab&&q.kab,s.kec,s.desa,...(q.txt.includes('Dapil')?q.nb:[])].filter(Boolean),seen=new Set(c.map(x=>x.pid));
+  for(const nm of names){const N=nm.toUpperCase();
+    D.pats.forEach((r,i)=>{if(seen.has(r.id)||!r.regions.includes(q.region)||!PRX[i].test(N))return;
+      seen.add(r.id);c.push({pid:r.id,k:r.pat,ko:r.ko,regs:r.regions,pct:r.pct,hint:r.ko})})}
+  // sure facts (regency, province) stay on top; metas follow by how often they hold
+  const top=c.filter(x=>x.pct==null),metas=c.filter(x=>x.pct!=null).sort((a,b)=>b.pct-a.pct);
+  return [...top,...metas];
 }
 function sizeName(){
   const w=$('game').clientWidth-32,h=innerHeight;
@@ -595,7 +597,7 @@ function sizeName(){
 }
 const chipHTML=c=>`<span class="chipk">${c.raw?c.k:c.pid?c.k.split(' · ').map(t=>/^[A-Za-z ]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
 // pattern rows: meaning, then the regions it points to (tap to see them on the map) and how often it holds there
-const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}">${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span><span class="pct">${c.pct}%</span>`;
+const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}">${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span><span class="pct${c.pct<85?' lo':''}">${c.pct}%</span>`;
 const rowHTML=c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span>${c.pid?regHTML(c):''}</div>`;
 function renderQ(){
   const on=learn()||cur.answered;
@@ -791,10 +793,9 @@ function finish(){
   $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(REG[cur.region][0])}</span>${note}</h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.kind==='k'?'군':'시'}</span></p>`;
   // the sign, what gave it away, and a tip
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
-  const clue=cur.clues.length?cur.clues.slice(0,3).map(rowHTML).join('')
+  const clue=cur.clues.length?cur.clues.map(rowHTML).join('')
     :`<div class="cl"><span>지역 단서 없음</span></div>`;
-  const tip=cur.tips.length?cur.tips.map(c=>`<span class="tl"><b>${esc(c.k)}</b> ${esc(c.ko)} ${regHTML(c)}</span>`).join(''):rnd(TIPS);
-  $('clue').innerHTML=sign+clue+`<div class="tip"><b>TIP</b> ${tip}</div>`;
+  $('clue').innerHTML=sign+clue;$('clue').scrollTop=0;
   const dead=!learn()&&st.hp<=0;$('next').textContent=dead?'RESULTS':'NEXT';
   $('res').hidden=false;
   fitRes();
@@ -838,9 +839,8 @@ function finish(){
 // keep the result panel on one screen: tighten the card, then show two clues, then drop the tip
 function fitRes(){
   const r=$('res'),c=$('clue');if(r.hidden)return;
-  c.classList.remove('tight','notip','two');
-  const over=()=>r.scrollHeight-r.clientHeight>1;
-  for(const k of ['tight','two','notip']){if(!over())break;c.classList.add(k)}
+  c.classList.remove('tight');
+  if(c.scrollHeight-c.clientHeight>1)c.classList.add('tight');
 }
 addEventListener('resize',()=>{if(cur&&cur.answered)fitRes()});
 // tap a place name on the result: outline that area and zoom to it with room around it

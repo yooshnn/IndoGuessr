@@ -70,7 +70,7 @@ P = [  # id, pattern shown, regex, Korean meaning
 ]
 G = [('Air','물'),('Lebak','저지대'),('Batu','돌'),('Baru','새'),('Bukit','언덕'),('Tanah','땅'),('Padang','들판'),('Gunung','산'),
      ('Lama','옛'),('Raya','큰'),('Tinggi','높은'),('Mas','금'),('Danau','호수'),('Rawa','늪'),('Pulau','섬'),('Hulu','상류'),('Hilir','하류'),
-     ('Ulu','상류'),('Ilir','하류'),('Sungai','강'),('Muara','강어귀'),('Kuala','강어귀'),('Teluk','만'),('Lubuk','웅덩이'),('Simpang','갈림길'),
+     ('Ulu','상류'),('Ilir','하류'),('Sungai','강'),('Muara','강어귀'),('Kuala','강어귀'),('Teluk','만'),('Simpang','갈림길'),
      ('Labuhan','항구'),('Bandar','항구·시장'),('Pasir','모래'),('Banyu','물(자와어)'),('Watu','돌(자와·동부어)'),('Ujung','끝'),('Kampung','마을'),
      ('Makmur','번영'),('Jaya','영광'),('Sari','정수'),('Mulya','고귀'),('Karang','산호·바위'),('Sumber','샘'),('Sido','되다(자와어)'),('Suka','좋아하다(순다어)')]
 P += [('w_' + w.lower(), w, r'(?:^|[\s-])' + w.upper(), m) for w, m in G]

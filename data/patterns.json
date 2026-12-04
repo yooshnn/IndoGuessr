@@ -867,21 +867,6 @@
   "tier": "DROP"
  },
  {
-  "id": "w_lubuk",
-  "pat": "Lubuk",
-  "rx": "(?:^|[\\s-])LUBUK",
-  "ko": "웅덩이",
-  "regions": [
-   "sumsel",
-   "sumbar",
-   "bengkulu"
-  ],
-  "pct": 66,
-  "n": 279,
-  "kec": 187,
-  "tier": "TIP"
- },
- {
   "id": "w_simpang",
   "pat": "Simpang",
   "rx": "(?:^|[\\s-])SIMPANG",

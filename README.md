@@ -35,7 +35,7 @@ Placename patterns (`data/patterns.json`, built by `tools/patterns.py`) are word
 appear as written in real village and district names. Each pattern is scored on the districts that have
 Street View coverage, weighted by how many game locations each holds, and grouped with up to 3 adjacent
 regions. A pattern that lands in its group 85% of the time or more is shown as an explanation; 60–85% goes
-to the tip; below 60% is not used. Spelling-format clues (spacing, hyphens, numerals) are left out until
+with a grey badge; below 60% is not used. Every pattern a sign offers is listed, most reliable first. Spelling-format clues (spacing, hyphens, numerals) are left out until
 they are confirmed on Street View.
 
 `data/signs_db.json` holds the per-district village lists and neighbouring districts used for the signs.
