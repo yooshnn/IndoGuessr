@@ -18,8 +18,9 @@ import type { StartRequest } from './ig-title';
 
 type Scene = 'title' | 'game';
 
-/** Time the slabs take to cover the screen (see .wipe in title.css). */
-const WIPE_MS = 480;
+/** The slabs cover the screen and the name stamps in, then it holds a moment (see .wipe in
+ * title.css); uncovering takes WIPE_OUT_MS. */
+const WIPE_MS = 1250, WIPE_OUT_MS = 750;
 
 /** Root: loads the data, keeps the player's choices, switches scenes, starts runs. */
 export class IgApp extends LightElement {
@@ -99,7 +100,7 @@ export class IgApp extends LightElement {
     this.starting = false;
     this.scene = 'game';
     this.wipe = 'out';
-    setTimeout(() => { if (this.wipe === 'out') this.wipe = '' }, ms);
+    setTimeout(() => { if (this.wipe === 'out') this.wipe = '' }, reducedMotion() ? 0 : WIPE_OUT_MS);
     await this.updateComplete;
     await this.game.newRound();
   }
@@ -123,7 +124,7 @@ export class IgApp extends LightElement {
       <ig-licenses ?open=${this.dialog === 'licenses'} @close=${() => { this.dialog = null }}></ig-licenses>
       <ig-game-over ?open=${this.dialog === 'over'} .rounds=${this.session?.rounds ?? 0} .medal=${this.session?.medal ?? 'gold'} .distances=${this.session?.distances ?? []}
         @again=${() => this.start()} @home=${() => this.toTitle()}></ig-game-over>
-      <div class="wipe ${this.wipe}" aria-hidden="true"><i></i><i><b>${this.last.mode === 'learn' ? 'Study' : MEDALS[this.last.medal].name}</b></i></div>`;
+      <div class="wipe ${this.wipe} ${this.last.mode === 'game' ? this.last.medal : ''}" aria-hidden="true"><i></i><i><b>${this.last.mode === 'learn' ? 'Study' : MEDALS[this.last.medal].name}</b></i></div>`;
   }
 }
 customElements.define('ig-app', IgApp);

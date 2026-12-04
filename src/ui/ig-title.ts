@@ -22,7 +22,8 @@ export function whereSummary(world: World | null, regions: Set<string>): string 
 /** What START asks for: study, or play at a medal. */
 export interface StartRequest { mode: Mode; medal: Medal }
 
-/** Title scene. PLAY opens the medal list in place; a medal or STUDY starts a run.
+/** Title scene. PLAY and STUDY each open their choices in place, pushing the other out: PLAY the
+ * medals, STUDY a single start slab. Tapping the open one again closes it.
  * Events: open-where, open-licenses, start (detail: StartRequest). */
 export class IgTitle extends LightElement {
   static properties = {
@@ -34,20 +35,20 @@ export class IgTitle extends LightElement {
   declare starting: boolean;
   /** the scene is on screen */
   declare active: boolean;
-  /** the medal list is showing */
-  declare open: boolean;
+  /** which mode's choices are showing */
+  declare open: Mode | null;
 
   constructor() {
     super();
     this.world = null;
     this.starting = false;
     this.active = true;
-    this.open = false;
+    this.open = null;
   }
 
   updated(changed: Map<string, unknown>) {
     if (changed.has('active') && this.active) {
-      this.open = false;
+      this.open = null;
       this.querySelectorAll('.picked').forEach(m => m.classList.remove('picked'));
     }
   }
@@ -68,9 +69,17 @@ export class IgTitle extends LightElement {
     const { world, choices, open } = this;
     const ready = !!world && !this.starting && choices.regions.size > 0;
     const note = !world || this.starting ? 'LOADING…' : choices.regions.size ? '' : 'PICK A REGION';
+    const pick = (e: Event) => (e.currentTarget as HTMLElement).classList.add('picked');
+    const shows = (m: Mode | null) => m === open;
+    /** a fold grows or collapses with its content; off folds take no focus */
+    const fold = (on: boolean, body: unknown, cls = '') => html`<div class="fold ${cls} ${on ? 'on' : ''}" ?inert=${!on}><div>${body}</div></div>`;
+    const modeSlab = (m: Mode, label: string) => html`
+      <button class="slab mode ${m}" id=${m === 'game' ? 'play' : 'study'} ?disabled=${!ready} aria-expanded=${shows(m)}
+        @click=${() => { this.open = shows(m) ? null : m }}>
+        <b>${label}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>`;
     const medal = (m: Medal, i: number) => html`
-      <button class="medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready || !open} tabindex=${open ? 0 : -1}
-        @click=${(e: Event) => { (e.currentTarget as HTMLElement).classList.add('picked'); this.go('game', m) }}>
+      <button class="slab medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready} @click=${(e: Event) => { pick(e); this.go('game', m) }}>
         <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${medalRule(m)}</span>
       </button>`;
     return html`
@@ -84,16 +93,14 @@ export class IgTitle extends LightElement {
           <span>Where</span><span id="whereSum">${whereSummary(world, choices.regions)}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-        <div class="launch ${open ? 'shown' : ''}">
-          <div class="gobar">
-            <button class="play" id="play" ?disabled=${!ready} aria-expanded=${open} @click=${() => { this.open = !open }}>
-              Play<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
-            </button>
-            <button class="study" id="study" ?disabled=${!ready || open} tabindex=${open ? -1 : 0} @click=${() => this.go('learn')}>Study</button>
-          </div>
-          <div class="medals" role="group" aria-label="Medal" aria-hidden=${!open}>
-            <div>${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>
-          </div>
+        <div class="launch" data-open=${open ?? ''}>
+          ${fold(open !== 'learn', modeSlab('game', 'Play'))}
+          ${fold(open === 'game', html`<div role="group" aria-label="Medal">${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>`, 'choices')}
+          ${fold(open !== 'game', modeSlab('learn', 'Study'))}
+          ${fold(open === 'learn', html`
+            <button class="slab go" id="studyGo" style="--i:0" ?disabled=${!ready} @click=${(e: Event) => { pick(e); this.go('learn') }}>
+              <b>Start</b><span>No HP · no timer · clues shown</span>
+            </button>`, 'choices')}
           ${note ? html`<p class="note" id="note">${note}</p>` : null}
         </div>
       </section>`;

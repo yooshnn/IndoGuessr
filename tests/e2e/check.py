@@ -56,6 +56,8 @@ async def study(p, dist, w, h, shots):
     await pg.click('.wbtns button:nth-child(1)')
     await pg.click('#closeWhere')
     await pg.click('#study')
+    await pg.wait_for_timeout(500)
+    await pg.click('#studyGo')
     await pg.wait_for_selector('#guess:not([hidden])')
     # the game scene must actually show: the map's middle is not covered by a dark layer
     await pg.wait_for_timeout(900)
@@ -113,7 +115,7 @@ async def play(p, dist, w, h, shots):
     # PLAY opens the medals in place, pushing STUDY out
     await pg.click('#play')
     await pg.wait_for_timeout(600)
-    if await pg.evaluate("()=>document.getElementById('study').getBoundingClientRect().width") > 2:
+    if await pg.evaluate("()=>document.getElementById('study').closest('.fold').getBoundingClientRect().height") > 2:
         problems.append('STUDY still showing with the medals open')
     if not await pg.locator('[data-medal="platinum"]').is_visible():
         problems.append('medals did not open')
