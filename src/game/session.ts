@@ -1,17 +1,22 @@
 import type { LocationRow } from '../data/types';
 import type { World } from '../data/world';
-import { km, unproject, type Point } from '../lib/geo';
+import { km, project, unproject, type Point } from '../lib/geo';
 import { chance, pick, type Rng } from '../lib/random';
 import { difficulty } from './difficulty';
 import type { HintReader } from './hints';
 import { makeQuestion, type Question, type Want } from './question';
-import { HP_MAX, HP_TIMEOUT, hpDelta, MEDALS, points, type Medal } from './scoring';
+import type { Measure } from './area';
+import { HP_MAX, HP_TIMEOUT, hpDelta, points, type Medal } from './scoring';
 
 export type Mode = 'game' | 'learn';
 
 export interface RoundResult {
-  /** km from the pin to the spot; null when time ran out without a pin */
+  /** km from the pin to the answer area's edge (0 inside); null when time ran out without a pin */
   km: number | null;
+  /** the pin is inside the answer area */
+  inside: boolean;
+  /** nearest point of the area's edge, map units; null without a pin */
+  nearest: Point | null;
   /** HP change (play) */
   delta: number;
   /** points (study) */
@@ -60,15 +65,18 @@ export class Session {
     return best!;
   }
 
-  /** Scores a guess. pin is in map units, or null when time ran out. */
-  answer(q: Question, pin: Point | null): RoundResult {
-    const d = pin ? km(unproject(...pin), [q.place.lng, q.place.lat]) : null;
-    const delta = d == null ? HP_TIMEOUT : hpDelta(d, MEDALS[this.medal].zeroKm), pts = d == null ? 0 : points(d);
+  /** Scores a guess. pin is in map units, or null when time ran out; `area` is where the pin lies
+   * against the answer area (null when its outlines are missing: then the spot itself counts). */
+  answer(q: Question, pin: Point | null, area: Measure | null): RoundResult {
+    const m: Measure | null = !pin ? null
+      : area ?? { inside: false, km: km(unproject(...pin), [q.place.lng, q.place.lat]), nearest: project(q.place.lng, q.place.lat) };
+    const d = m ? m.km : null, inside = !!m?.inside;
+    const delta = m ? hpDelta(m.km, inside, this.medal) : HP_TIMEOUT, pts = m ? points(m.km, inside) : 0;
     const hpBefore = this.hp;
     this.rounds++;
     if (d != null) this.distances.push(d);
     if (this.learn) this.score += pts;
     else this.hp = Math.min(HP_MAX, this.hp + delta);
-    return { km: d, delta, points: pts, hpBefore, hpAfter: this.hp, over: !this.learn && this.hp <= 0 };
+    return { km: d, inside, nearest: m?.nearest ?? null, delta, points: pts, hpBefore, hpAfter: this.hp, over: !this.learn && this.hp <= 0 };
   }
 }

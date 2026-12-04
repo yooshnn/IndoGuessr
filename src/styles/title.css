@@ -20,23 +20,23 @@
 .isles button{border:3px solid var(--ink);border-radius:999px;padding:6px 13px;font:400 16px Anton,sans-serif;text-transform:uppercase;min-height:40px}
 .isles button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 
-/* the go panel: PLAY | STUDY; PLAY pushes STUDY out and the medal rows grow in below it */
-.go{flex:none;border-top:5px solid var(--ink);background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+/* the launch panel: PLAY | STUDY; PLAY pushes STUDY out and the medal rows grow in below it */
+.launch{flex:none;border-top:5px solid var(--ink);background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .gobar{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .32s cubic-bezier(.3,0,.2,1)}
-.go.shown .gobar{grid-template-columns:1fr 0fr}
+.launch.shown .gobar{grid-template-columns:1fr 0fr}
 .gobar button{font:400 34px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:20px 16px;min-height:78px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;gap:10px}
 .gobar .play{background:var(--red);color:#fff}
 .gobar .study{background:var(--white);color:var(--ink);border-left:5px solid var(--ink);transition:border-width .32s,padding .32s}
-.go.shown .study{border-left-width:0;padding-inline:0}
+.launch.shown .study{border-left-width:0;padding-inline:0}
 .gobar svg{width:26px;height:26px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s}
-.go.shown .gobar svg{transform:rotate(180deg)}
+.launch.shown .gobar svg{transform:rotate(180deg)}
 .gobar button:disabled{opacity:.55;cursor:default}
 .medals{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.3,0,.2,1)}
-.go.shown .medals{grid-template-rows:1fr}
+.launch.shown .medals{grid-template-rows:1fr}
 .medals>div{overflow:hidden}
 .medal{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;min-height:64px;background:var(--white);border-top:3px solid var(--ink);text-align:start;
   opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .25s cubic-bezier(.3,0,.2,1)}
-.go.shown .medal{opacity:1;transform:none;transition-delay:calc(.08s + var(--i) * .06s)}
+.launch.shown .medal{opacity:1;transform:none;transition-delay:calc(.08s + var(--i) * .06s)}
 .medal i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
 .medal b{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;font-weight:400}
 .medal span{margin-left:auto;font:600 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;opacity:.75}

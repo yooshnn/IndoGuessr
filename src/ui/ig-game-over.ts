@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { MEDALS, type Medal } from '../game/scoring';
+import { MEDALS, medalRule, type Medal } from '../game/scoring';
 import { fmt } from '../lib/format';
 import { LightElement } from './base';
 
@@ -24,7 +24,7 @@ export class IgGameOver extends LightElement {
       <div class="ov" id="overOv" ?hidden=${!this.open}>
         <div class="over" role="dialog" aria-modal="true" aria-labelledby="overH">
           <h2 id="overH">GAME<br>OVER</h2>
-          <p class="om ${this.medal}"><i aria-hidden="true"></i>${MEDALS[this.medal].name} · ±0 at ${MEDALS[this.medal].zeroKm} km</p>
+          <p class="om ${this.medal}"><i aria-hidden="true"></i>${MEDALS[this.medal].name} · ${medalRule(this.medal)}</p>
           <dl><div><dt>Rounds</dt><dd>${this.rounds}</dd></div><div><dt>Avg km</dt><dd>${avg}</dd></div><div><dt>Best km</dt><dd>${best}</dd></div></dl>
           <div class="btns"><button id="again" @click=${() => this.emit('again')}>AGAIN</button><button @click=${() => this.emit('home')}>HOME</button></div>
         </div>

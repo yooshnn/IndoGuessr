@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import type { Outlines } from '../data/types';
 import type { World } from '../data/world';
+import { measure } from '../game/area';
 import type { Question } from '../game/question';
 import { HP_MAX, ROUND_MS } from '../game/scoring';
 import type { RoundResult, Session } from '../game/session';
@@ -58,6 +59,8 @@ export class IgGame extends LightElement {
     this.average = null;
   }
 
+  private answering: Question | null = null;
+
   private get learn() { return this.session?.learn ?? false }
 
   firstUpdated() {
@@ -85,6 +88,7 @@ export class IgGame extends LightElement {
 
   private prefetch() {
     const q = this.session!.nextQuestion();
+    void this.areaPaths(q);   // outlines ready before the guess
     this.next = { q, photo: loadPhoto(this.querySelector('#sv')!, q.place.pano, q.place.heading) };
   }
 
@@ -127,14 +131,17 @@ export class IgGame extends LightElement {
 
   private async finish(): Promise<void> {
     const s = this.session, q = this.q;
-    if (!s || !q || this.result) return;
+    if (!s || !q || this.result || this.answering === q) return;
+    this.answering = q;   // the outlines may still be loading; a second tap must not answer twice
     this.stopTimer();
-    const r = s.answer(q, this.pin);
+    const pin = this.pin, paths = await this.areaPaths(q);
+    if (this.q !== q || this.result) return;
+    const r = s.answer(q, pin, pin ? measure(pin, paths) : null);
     this.result = r;
     this.prefetch();
     await this.updateComplete;
     this.querySelector<HTMLElement>('#next')?.focus({ preventScroll: true });
-    this.fitView = await this.map.showAnswer(project(q.place.lng, q.place.lat), this.pin, q.place.region);
+    this.fitView = await this.map.showAnswer(project(q.place.lng, q.place.lat), pin, q.place.region, { paths, nearest: r.nearest, inside: r.inside });
     if (this.result !== r) return;   // already moved on
     // the damage (or points) flies from the result to the HP bar (or the average) and lands there
     const chip = await this.resultPanel.play();
@@ -166,6 +173,13 @@ export class IgGame extends LightElement {
       d = target.kind === 'regency' ? b.kab[code.slice(0, 5)] : b.kec[code];
     }
     if (d && this.q === q) await this.map.highlight([d], 2.6, [24, 16]);
+  }
+
+  /** Outlines of a question's answer area (path data, map units). */
+  private async areaPaths(q: Question): Promise<string[]> {
+    const { kind, codes } = q.area;
+    const books = await Promise.all(codes.map(c => this.outlinesOf(c.slice(0, 2))));
+    return codes.map((c, i) => books[i][kind][c]).filter((d): d is string => !!d);
   }
 
   private outlinesOf(prov: string): Promise<Outlines> {
@@ -279,7 +293,7 @@ export class IgGame extends LightElement {
             <button class="home" id="home" aria-label="Home" @click=${() => this.emit('home')}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
             <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax=${HP_MAX} ?hidden=${learn}>
               <i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i>
-              <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">5,000</span></b>
+              <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">${fmt(HP_MAX)}</span></b>
             </div>
             <span class="tm" id="tm" ?hidden=${learn}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b class="mono" id="tmTxt"></b></span>
             <span class="pill" id="score" ?hidden=${!learn}>${this.average != null ? `AVG ${fmt(this.average)}` : 'STUDY'}</span>

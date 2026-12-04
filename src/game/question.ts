@@ -1,3 +1,4 @@
+import type { Area } from './area';
 import type { LocationRow, RegionId, Unit } from '../data/types';
 import type { Place, World } from '../data/world';
 import { chance, digit, pick, type Rng } from '../lib/random';
@@ -37,6 +38,8 @@ export interface Question {
   main: Segment[];
   /** what actually made it onto the sign */
   shown: { regency: boolean; province: string | null; district: string | null; village: string | null; near: string[] };
+  /** where a pin counts as right */
+  area: Area;
   clues: Clue[];
 }
 
@@ -67,7 +70,8 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
   const villages = reader.villagesOf(place);
   const kecAway = reader.pointsAway(kec, region);
   const kecPattern = !kecAway && !!reader.patternFor(kec, region);
-  const near = place.district.near.map(c => world.districtName(c)).filter(n => !reader.pointsAway(n, region)).slice(0, 2);
+  const nearCodes = place.district.near.filter(c => !reader.pointsAway(world.districtName(c), region)).slice(0, 2);
+  const near = nearCodes.map(c => world.districtName(c));
 
   // which levels go on the sign
   let K = want.regency ?? chance(rng, P_REGENCY);
@@ -106,7 +110,11 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
     village: desa && txt.includes(desa) ? desa : null,
     near: txt.includes('Dapil') ? near : [],
   };
-  const q: Question = { place, pre, main, shown, clues: [] };
+  // the answer area: the smallest unit the sign names (a village counts as its district)
+  const area: Area = shown.district || shown.village
+    ? { kind: 'kec', codes: [place.code, ...(shown.near.length ? nearCodes : [])] }
+    : { kind: 'kab', codes: [place.code.slice(0, 5)] };
+  const q: Question = { place, pre, main, shown, area, clues: [] };
   q.clues = cluesOf(world, reader, q);
   return q;
 }

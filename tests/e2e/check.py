@@ -57,6 +57,15 @@ async def study(p, dist, w, h, shots):
     await pg.click('#closeWhere')
     await pg.click('#study')
     await pg.wait_for_selector('#guess:not([hidden])')
+    # the game scene must actually show: the map's middle is not covered by a dark layer
+    await pg.wait_for_timeout(900)
+    box = await pg.locator('#map').bounding_box()
+    shot = await pg.screenshot(clip={'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': box['height']})
+    from PIL import Image
+    import io
+    px = Image.open(io.BytesIO(shot)).convert('L')
+    if sum(px.getdata()) / (px.width * px.height) < 60:
+        problems.append('game scene looks blank (map covered)')
     zoomed = stretched = False
     for i in range(40):   # hints are on about a third of signs; keep going until one has a region tag
         if zoomed and stretched and i >= 8:

@@ -5,10 +5,14 @@ Indonesian placenames.
 
 Play: https://yooshnn.github.io/indoguessr/
 
-- **Play**: 5,000 HP. Pick a medal first: a pin this close costs nothing — Silver 100 km, Gold 50 km,
-  Platinum 25 km. Every 10x farther costs 1,000 HP (up to −2,000), every 10x closer heals 1,000
-  (up to +1,000). 15 seconds per round.
-- **Study**: no HP, no timer, clues shown up front.
+- **Play**: 6,000 HP (also the cap). Every sign has an answer area: the smallest unit it names (a
+  district, or a village's district; the regency when it names only that; all listed districts on an
+  election banner). A pin inside heals 1,000. Outside, the km to the area's edge counts: the medal
+  sets where that costs nothing — Silver 206 km, Gold 43 km (the average miss for that GeoGuessr
+  Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
+  1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
+  300 m, so a pin within 1 km of the edge counts as inside. 15 seconds per round.
+- **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.
 - **Where**: pick any set of regions to be asked about.
 
 ## Layout

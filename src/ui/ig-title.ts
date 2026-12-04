@@ -1,7 +1,7 @@
 import { html, svg } from 'lit';
 import type { World } from '../data/world';
 import type { Choices } from '../game/settings';
-import { MEDALS, type Medal } from '../game/scoring';
+import { MEDALS, medalRule, type Medal } from '../game/scoring';
 import type { Mode } from '../game/session';
 import { LightElement } from './base';
 
@@ -68,7 +68,7 @@ export class IgTitle extends LightElement {
     const medal = (m: Medal, i: number) => html`
       <button class="medal ${m}" style="--i:${i}" data-medal=${m} ?disabled=${!ready || !open} tabindex=${open ? 0 : -1}
         aria-current=${choices.medal === m ? 'true' : 'false'} @click=${() => this.go('game', m)}>
-        <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>±0 at ${MEDALS[m].zeroKm} km</span>
+        <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${medalRule(m)}</span>
       </button>`;
     return html`
       <section class="scene" id="title" ?hidden=${!this.active}>
@@ -81,7 +81,7 @@ export class IgTitle extends LightElement {
           <span>Where</span><span id="whereSum">${whereSummary(world, choices.regions)}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-        <div class="go ${open ? 'shown' : ''}">
+        <div class="launch ${open ? 'shown' : ''}">
           <div class="gobar">
             <button class="play" id="play" ?disabled=${!ready} aria-expanded=${open} @click=${() => { this.open = !open }}>
               Play<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>

@@ -99,7 +99,7 @@ export class IgApp extends LightElement {
 
   render() {
     const w = this.world;
-    if (this.failed) return html`<section class="scene" id="title"><div class="go"><p class="note">COULD NOT LOAD</p></div></section>`;
+    if (this.failed) return html`<section class="scene" id="title"><div class="launch"><p class="note">COULD NOT LOAD</p></div></section>`;
     return html`
       <ig-title .world=${w} .choices=${this.choices} ?starting=${this.starting} ?active=${this.scene === 'title'}
         @open-where=${() => { this.dialog = 'where' }} @open-licenses=${() => { this.dialog = 'licenses' }}

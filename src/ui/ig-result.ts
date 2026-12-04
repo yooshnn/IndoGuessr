@@ -58,6 +58,7 @@ export class IgResult extends LightElement {
     const r = this.result!, km = this.querySelector('#km')!, chip = this.querySelector<HTMLElement>('#dmg')!;
     const ms = reducedMotion() ? 0 : COUNT_MS;
     if (r.km == null) km.textContent = 'TIME';
+    else if (r.inside) km.textContent = 'INSIDE';
     else countUp(km, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), ms, fmt);
     await new Promise(done => setTimeout(done, ms));
     // the distance converts: the chip stamps in and its number runs up to the damage, then punches
@@ -90,14 +91,14 @@ export class IgResult extends LightElement {
     const { q, result: r, learn, world } = this;
     if (!q || !r) return html`<section class="res" id="res" hidden></section>`;
     const { place } = q, city = place.regency.kind === 'kota';
-    const unit = r.km == null ? '' : r.km < 1 ? 'M' : 'KM';
+    const unit = r.km == null || r.inside ? '' : r.km < 1 ? 'M' : 'KM';
     const good = learn ? r.points >= 4500 : r.delta >= 0;
     const tag = learn ? `${fmt(r.points)} PTS` : `${r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±'}${fmt(Math.abs(r.delta))}`;
     const on = (z: string) => this.active === z ? 'tap on' : 'tap';
     return html`
       <section class="res" id="res" aria-live="polite" @click=${this.tap}>
         <div class="score" id="scoreRow">
-          <strong><span id="km">${r.km == null ? 'TIME' : '0'}</span><small>${unit}</small></strong>
+          <strong><span id="km">${r.km == null ? 'TIME' : r.inside ? 'INSIDE' : '0'}</span><small>${unit}</small></strong>
           <em id="dmg" class=${good ? 'dmg up' : 'dmg'}>${tag}</em>
         </div>
         <div class="where" id="whereBox">

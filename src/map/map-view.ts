@@ -160,31 +160,45 @@ export class MapView {
 
   /** Shades the answer's region, zooms to pin and answer, draws the line, pops the answer.
    * Resolves when the answer has landed; returns the view it settled on. */
-  async showAnswer(answer: Point, pin: Point | null, region: RegionId): Promise<ViewBox> {
+  /** Shows the answer: the answer area filled, a line from the pin to the area's nearest edge (none
+   * when the pin is inside), and the spot itself. Returns the view it settled on. */
+  async showAnswer(answer: Point, pin: Point | null, region: RegionId, area: AreaView): Promise<ViewBox> {
     this.svg.querySelector(`.land[data-k="${region}"]`)?.classList.add('ok');
-    const line = pin ? svgEl('line', { class: 'link', x1: pin[0], y1: pin[1], x2: pin[0], y2: pin[1] }, this.over) : null;
+    for (const d of area.paths) svgEl('path', { d, class: 'area' }, this.over);
+    // two legs: pin to the area's nearest edge (the km that count), then edge to the spot (inside the
+    // area, free). A pin inside has only the free leg.
+    const edge: Point | null = pin ? (area.inside ? pin : area.nearest ?? answer) : null;
+    const leg = (from: Point, cls: string) => svgEl('line', { class: cls, x1: from[0], y1: from[1], x2: from[0], y2: from[1] }, this.over);
+    const legs: [SVGElement, Point, Point][] = [];
+    if (pin && edge && !area.inside) legs.push([leg(pin, 'link'), pin, edge]);
+    if (edge) legs.push([leg(edge, 'link free'), edge, answer]);
     const pinG = this.svg.querySelector('.pin.me');
     if (pinG) this.over.appendChild(pinG);   // keep the pin above the line
     await new Promise(requestAnimationFrame);
     const [ax, ay] = answer;
-    let to: ViewBox;
-    if (pin) {
-      const x0 = Math.min(ax, pin[0]), x1 = Math.max(ax, pin[0]), y0 = Math.min(ay, pin[1]), y1 = Math.max(ay, pin[1]);
-      const w = Math.max(x1 - x0, 30), h = Math.max(y1 - y0, 30);
-      to = [(x0 + x1) / 2 - w * .65, (y0 + y1) / 2 - h * .65, w * 1.3, h * 1.3];
-    } else to = [ax - 60, ay - 40, 120, 80];
+    // frame the area, the spot and the pin
+    const xs = [ax, ...(pin ? [pin[0]] : [])], ys = [ay, ...(pin ? [pin[1]] : [])];
+    for (const d of area.paths) {
+      const n = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      for (let i = 0; i + 1 < n.length; i += 2) { xs.push(n[i]); ys.push(n[i + 1]) }
+    }
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = Math.max(x1 - x0, 30), h = Math.max(y1 - y0, 30);
+    let to: ViewBox = [(x0 + x1) / 2 - w * .65, (y0 + y1) / 2 - h * .65, w * 1.3, h * 1.3];
     to = this.fit(to);
     await this.animateTo(to, 600);
-    // the line draws from the pin to the answer, then the answer pops
-    await new Promise<void>(done => {
-      const t0 = performance.now(), ms = reducedMotion() ? 0 : 450;
-      const step = (now: number) => {
-        const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - Math.pow(1 - t, 3);
-        if (line && pin) { line.setAttribute('x2', String(pin[0] + (ax - pin[0]) * e)); line.setAttribute('y2', String(pin[1] + (ay - pin[1]) * e)) }
-        if (t < 1) requestAnimationFrame(step); else done();
-      };
-      requestAnimationFrame(step);
-    });
+    // the legs draw one after the other, then the spot pops
+    for (const [el, [fx, fy], [tx, ty]] of legs) {
+      await new Promise<void>(done => {
+        const t0 = performance.now(), ms = reducedMotion() ? 0 : 320;
+        const step = (now: number) => {
+          const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - Math.pow(1 - t, 3);
+          el.setAttribute('x2', String(fx + (tx - fx) * e)); el.setAttribute('y2', String(fy + (ty - fy) * e));
+          if (t < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      });
+    }
     const g = svgEl('g', { class: 'ans', 'data-x': ax, 'data-y': ay }, this.over);
     svgEl('circle', { class: 'ring', cx: 0, cy: 0, r: 15.4 }, g);
     const dot = svgEl('circle', { class: 'dot', cx: 0, cy: 0, r: reducedMotion() ? 7 : 0 }, g);
@@ -210,3 +224,6 @@ export class MapView {
 
   regionPath(r: RegionId): string | undefined { return this.geo.regions[r] }
 }
+
+/** The answer area as the map draws it. */
+export interface AreaView { paths: string[]; nearest: Point | null; inside: boolean }
