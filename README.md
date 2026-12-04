@@ -13,25 +13,36 @@ Play: https://yooshnn.github.io/indoguessr/
 ## Layout
 
 ```
-index.html          the game, built from src/ (one page, no framework)
-src/game.html       page, styles and game code
-src/hangul.js       Korean readings of Indonesian names
-data/places.json    where rounds are and the real names around them   (built)
-data/hints.json     what a name can tell you, and how sure it is        (built)
-data/geo.json       map shapes                                          (built)
-data/bnd/NN.json    regency and district outlines, one file per province (built)
-tools/              builds everything in data/ and index.html
-tests/check.py      headless-browser checks
-research/           Street View survey and the full hint score table
+index.html              page shell (Vite entry)
+src/
+  main.ts               styles + <ig-app>
+  data/                 types of the data files, World (loading and lookups)
+  game/                 rules, no DOM: hints.ts reads names, question.ts builds a sign and its
+                        clues, sign.ts holds the made-up wording, session.ts scores a run,
+                        scoring.ts, settings.ts (saved choices)
+  map/map-view.ts       the SVG map: pan, pinch, pins, answer animation, outlines
+  ui/                   Lit components: ig-app, ig-title, ig-dialogs, ig-game, ig-result,
+                        ig-game-over; text.ts renders signs, Korean readings and clue chips
+  lib/                  hangul.ts (Korean readings), geo.ts, random.ts, format.ts
+  styles/               one stylesheet per screen
+public/data/            places.json, hints.json, geo.json, bnd/ (built by tools/)
+tools/                  Python: builds public/data from the source datasets
+tests/unit/             Vitest: question rules over every location, scoring
+tests/e2e/check.py      Playwright: plays the built site on phone sizes
+research/               Street View survey and the full hint score table
 ```
 
 Facts and judgements are kept apart. `places.json` holds only facts (names, codes, which district a
 location is in). `hints.json` holds what those names suggest. The game combines the two at run time;
-nothing like "this name points to another region" is stored with a location.
+nothing like "this name points to another region" is stored with a location. Game rules (`src/game`)
+do not touch the DOM, so they are tested in Node against the real data.
+
+Components render into the light DOM (no Shadow DOM), so the stylesheets in `src/styles` apply as
+plain CSS. Reactive properties use `static properties` with `declare` fields; no decorators.
 
 ## Data
 
-### places.json
+### public/data/places.json
 
 ```
 islands     {id: name}                              title map and area picker, in order
@@ -48,11 +59,11 @@ locations   {fields: [lat, lng, pano, heading, district], rows: [...]}
 ```
 
 A location names only its district; district → regency → province and region. Districts are keyed by
-the code of their boundary polygon (Kemendagri), which is also the key of the outlines in `data/bnd/`;
+the code of their boundary polygon (Kemendagri), which is also the key of the outlines in `public/data/bnd/`;
 names and regency membership come from BPS, matched by name, because the two code systems differ in
 some provinces.
 
-### hints.json
+### public/data/hints.json
 
 ```
 patterns    [{id, lang, words: [{text, ko, rx}], regions, pct, tier, names}]
@@ -96,7 +107,18 @@ first, and shows only the words that are on the sign.
 
 ## Building
 
-Source datasets (not in this repository) go in one folder:
+```
+npm install
+npm run dev            # local server with reload
+npm run check          # type check + unit tests
+npm run build          # dist/, with the Street View key from .env.production
+python3 tests/e2e/check.py --shots /tmp/shots   # after a build; needs playwright
+```
+
+Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). Without
+`VITE_SV_KEY` the game runs without photos.
+
+The data in `public/data` is built from source datasets (not in this repository), in one folder:
 
 ```
 worldguessr/data/world-*.json          github.com/codergautam/worldguessr
@@ -107,13 +129,11 @@ provinces.geojson                      indonesia-en.geojson from github.com/supe
 
 ```
 pip install shapely
-python3 tools/build.py --sources SOURCES --key STREET_VIEW_KEY   # data and page
-python3 tools/build.py --only page --key STREET_VIEW_KEY         # page only
-python3 tests/check.py --shots /tmp/shots                         # needs playwright
+python3 tools/build.py --sources SOURCES
 ```
 
-Without a key the game runs without photos. `tools/reference.py` holds the hand-kept tables (regions,
-provinces, religion, village words); `tools/hints.py` holds the pattern list.
+`tools/reference.py` holds the hand-kept tables (regions, provinces, religion, village words);
+`tools/hints.py` holds the pattern list. Types in `src/data/types.ts` follow the files they write.
 
 ## Data and licenses
 
@@ -122,4 +142,4 @@ provinces, religion, village words); `tools/hints.py` holds the pattern list.
 - Districts and outlines: [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
 - Map: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
 - Hints: first ideas from the r/geoguessr post "A guide to region guessing: Indonesia placenames"; Gorontalo sound rules after J. Noorduyn, *Sound changes in the Gorontalo language* (Pacific Linguistics).
-- Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.
+- Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `.env.production` is restricted to this site.

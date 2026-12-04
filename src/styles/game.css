@@ -1,0 +1,87 @@
+/* Game scene: Street View stage with HUD and sign, the map, GUESS, damage effects */
+#game{background:var(--white)}
+/* stage: Street View photo with the sign as a caption, or a red board when there is no photo */
+.stage{flex:none;position:relative;background:var(--red);color:#fff;overflow:hidden}
+#game.ph .stage{height:46dvh;background:var(--ink)}
+.sv{position:absolute;inset:0;overflow:hidden;display:none;background:var(--ink)}
+#game.ph .sv{display:block}
+.sv iframe{position:absolute;left:0;top:-120px;width:100%;height:calc(100% + 120px);border:0}
+.sv iframe.wait{visibility:hidden}
+#game.ph .cap{pointer-events:none}
+#game.ph .hud{pointer-events:none}#game.ph .hud>*{pointer-events:auto}
+.hud{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0}
+.home{width:40px;height:40px;border-radius:50%;background:rgb(20 20 20/.55);display:grid;place-items:center;flex:none}
+.home svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hp{flex:1;max-width:200px;margin:0 auto;height:30px;position:relative;background:rgb(20 20 20/.6);border:2px solid #fff;border-radius:999px;overflow:hidden;box-shadow:0 3px 10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hp .ghost,.hp .fill{position:absolute;inset:0;transform-origin:left}
+.hp .ghost{background:rgb(255 255 255/.55);transition:transform .7s cubic-bezier(.3,.7,.2,1) .45s}
+.hp .fill{background:var(--red);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font:400 16px/1 Anton,sans-serif;color:#fff;text-shadow:0 1px 0 var(--deep)}
+.hp b svg{width:14px;height:14px;fill:#fff;flex:none}
+.hp.heal .fill{background:var(--yel)}
+.hp.heal b{color:var(--ink);text-shadow:none}.hp.heal b svg{fill:var(--ink)}
+.hp[hidden],.tm[hidden],.pill[hidden]{display:none}
+.tm{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;width:84px;padding:0;background:rgb(20 20 20/.6);border:2px solid #fff;border-radius:999px;color:#fff;box-shadow:0 3px 10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tm svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;flex:none}
+.tm b{font:400 16px/1 Anton,sans-serif}
+.tm.low{background:var(--red);animation:tick 1s ease-in-out infinite}
+.mono .dg{display:inline-block;width:.56em;text-align:center}
+.mono .sp{display:inline-block;width:.3em;text-align:center}
+@keyframes tick{0%,100%{transform:scale(1)}10%{transform:scale(1.12)}}
+.pill{margin-left:auto;height:30px;display:flex;align-items:center;background:rgb(20 20 20/.6);border:2px solid #fff;color:#fff;font:400 15px/1 Anton,sans-serif;padding:0 12px;border-radius:999px;box-shadow:0 3px 10px rgb(0 0 0/.3);white-space:nowrap}
+.cap{position:relative;z-index:3;padding:8px 16px 14px}
+#game.ph .cap{position:absolute;left:0;right:0;bottom:0;padding-top:40px;background:linear-gradient(transparent,rgb(10 10 10/.82) 45%)}
+.sign{display:inline-block;max-width:100%}
+#game.ph .sign{background:#0f6b45;border:3px solid #fff;outline:3px solid #0f6b45;border-radius:6px;padding:2px 12px 4px;box-shadow:0 6px 14px rgb(0 0 0/.5)}
+.pre{font:800 clamp(16px,4.6vw,22px)/1.75 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.name{font:400 var(--fs,64px)/1.32 Anton,sans-serif;text-transform:uppercase;overflow-wrap:break-word}
+.name ruby,.pre ruby{white-space:nowrap}
+#game.ph .name{font-size:calc(var(--fs,64px)*.72)}
+.pre rt,.name rt{color:#ffd0d0}
+#game.ph .pre rt,#game.ph .name rt{color:#c9f2d9}
+.name rt{font-size:max(13px,.24em)}
+.cap b,.cap i{font-style:normal;font-weight:inherit;color:var(--yel)}
+.pre i{background:var(--yel);color:var(--ink);padding:0 3px}
+.hint{margin-top:8px;background:var(--ink);color:#fff;padding:7px 11px;font:400 15px/1.6 'Gothic A1',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.hint[hidden]{display:none}
+.chipk{display:inline-block;font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
+.chipk rt{color:var(--red)}
+/* map */
+.mapw{flex:1;min-height:110px;position:relative;background:#fff;overflow:hidden;border-top:4px solid var(--ink)}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ctx{fill:var(--grey)}
+.land{fill:#fff;stroke:#e7b9b9;stroke-width:.8;vector-effect:non-scaling-stroke}
+.coast{fill:none;stroke:var(--red);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.land.ok{fill:#ffd6d6}
+.pin .body{fill:var(--red);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin circle.eye{fill:#fff}
+.pin ellipse{fill:rgb(0 0 0/.25)}
+.pin .drop{animation:pindrop .42s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pindrop{0%{transform:translateY(-34px);opacity:0}55%{transform:translateY(1px);opacity:1}75%{transform:translateY(-3px)}100%{transform:none}}
+.pin ellipse{animation:shadow .42s ease-out}
+@keyframes shadow{from{opacity:0}}
+.ans .ring{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:ping 1.2s ease-out infinite}
+.ans .dot{fill:var(--yel);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.link{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;fill:none}
+.guess{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--ink);color:var(--yel);font:400 26px/1 Anton,sans-serif;letter-spacing:.03em;padding:15px 10px;border-radius:14px;box-shadow:0 6px 0 #000;text-transform:uppercase}
+.guess:disabled{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);font-size:20px}
+.guess[hidden]{display:none}
+.guess:not(:disabled){animation:gpop .25s ease-out}
+@keyframes gpop{0%{transform:scale(.92)}60%{transform:scale(1.04)}}
+.guess:not(:disabled):active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+/* result: map shrinks into a card on the photo */
+#game.done .cap{display:none}
+#game.done.ph .mapw{position:absolute;z-index:6;left:10px;top:calc(46dvh - 10px);transform:translateY(-100%);width:min(48%,270px);aspect-ratio:16/10;flex:none;min-height:0;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.open{position:absolute;right:10px;bottom:10px;z-index:5;display:none;background:var(--ink);color:#fff;font:400 15px/1 Anton,sans-serif;padding:7px 10px;letter-spacing:.03em;text-decoration:none}
+#game.done.ph .open{display:block}
+/* damage feedback */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0}
+.fx.hit{background:radial-gradient(transparent 45%,rgb(215 20 26/.65));animation:fx .7s ease-out}
+.fx.heal{background:radial-gradient(transparent 45%,rgb(255 212 59/.6));animation:fx .9s ease-out}
+@keyframes fx{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.float{position:absolute;z-index:9;font:400 34px/1 Anton,sans-serif;color:#fff;text-shadow:0 3px 0 var(--ink),0 0 12px rgb(0 0 0/.4);pointer-events:none;animation:float 1.4s ease-out forwards}
+.float.up{color:var(--yel)}
+@keyframes float{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.2)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}

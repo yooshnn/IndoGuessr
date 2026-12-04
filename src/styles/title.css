@@ -1,0 +1,27 @@
+/* Title scene: hero map, mode switch, area picker button, START */
+#title .hero{flex:1;min-height:190px;background:var(--red);color:#fff;position:relative;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#title .hero svg{position:absolute;inset:8% -6% 22% -6%;width:112%;height:70%}
+#title .hero .i{fill:#fff}#title .hero .x{fill:var(--deep)}#title .hero .on{fill:var(--ink)}
+#title h1{position:relative;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
+#title .lic{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
+.modes{display:grid;grid-template-columns:1fr 1fr;border-bottom:5px solid var(--ink)}
+.modes button{padding:12px 14px;text-align:start;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;min-height:66px}
+.modes button+button{border-left:5px solid var(--ink)}
+.modes [aria-pressed=true]{background:var(--ink);color:#fff}
+.range{display:flex;align-items:center;gap:10px;width:100%;border-bottom:3px solid var(--ink);padding:12px 14px;min-height:54px;text-align:start}
+.range>span:first-child{font:400 17px/1 Anton,sans-serif;text-transform:uppercase}
+.range #whereSum{flex:1;font:400 17px/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);text-align:end}
+.range svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wg{border-top:2px solid #eee;padding:10px 0 8px}
+.wg:first-of-type{border-top:0}
+.wi{font:400 20px/1 Anton,sans-serif;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:32px}
+.wi i{width:20px;height:20px;border:3px solid var(--ink);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px}
+.wi[aria-pressed=true] i{background:var(--red);border-color:var(--red);color:#fff}
+.wi[aria-pressed=mixed] i{background:#ffd6d6;border-color:var(--red)}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wbtns button{border:3px solid var(--ink);font:400 18px Anton,sans-serif;padding:9px;border-radius:10px}
+.isles{display:flex;flex-wrap:wrap;gap:6px}
+.isles button{border:3px solid var(--ink);border-radius:999px;padding:6px 13px;font:400 16px Anton,sans-serif;text-transform:uppercase;min-height:40px}
+.isles button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.start{flex:none;background:var(--red);color:#fff;font:400 34px/1 Anton,sans-serif;letter-spacing:.04em;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:5px solid var(--ink)}
+.start:disabled{opacity:.6}

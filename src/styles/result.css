@@ -1,0 +1,47 @@
+/* Result panel: distance and HP/score, where it was, the sign and its clues, NEXT */
+.res{flex:none;background:var(--red);color:#fff;padding:10px 14px calc(12px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:62dvh;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.res[hidden]{display:none}
+#game.ph .res{flex:1;max-height:none}
+.score{display:flex;align-items:flex-end;gap:12px}
+.score strong{font:400 clamp(46px,14vw,68px)/.9 Anton,sans-serif;color:var(--ink);animation:slam .32s ease-out both;font-variant-numeric:tabular-nums}
+.score strong small{font-size:.45em;margin-left:4px}
+#game.ph .score strong{font-size:clamp(40px,11vw,54px)}
+#game.ph .where h3{font-size:clamp(22px,6vw,28px)}
+.score .meter{flex:1;padding-bottom:4px}
+.meter .lbl{display:flex;justify-content:space-between;font:400 15px/1 Anton,sans-serif;letter-spacing:.03em;margin-bottom:5px}
+.meter .lbl em{font-style:normal;background:var(--ink);color:#fff;padding:2px 6px}
+.meter .lbl em.up{background:var(--yel);color:var(--ink)}
+.bar{height:16px;background:var(--deep);border:2px solid #fff;border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:left}
+.bar .ghost{background:#fff;transition:transform .8s cubic-bezier(.3,.7,.2,1) .5s}
+.bar .fill{background:var(--ink);transition:transform .4s ease-out .15s}
+.bar.heal .fill{background:var(--yel)}
+.where{border-top:2px solid rgb(255 255 255/.35);padding-top:8px}
+.where h3{font:400 clamp(24px,7vw,32px)/1 Anton,sans-serif;text-transform:uppercase}
+.where p{font:400 14px/1.9 'Gothic A1',system-ui,sans-serif;opacity:.92}
+.tap{background:rgb(255 255 255/.16);border-radius:6px;padding:0 6px;margin:0 -2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap.on{background:rgb(255 255 255/.38)}
+.hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
+/* lower half: white sheet to the edges, red NEXT (red over white, like the flag) */
+.sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+/* the card scrolls, which also clips sideways: a small gutter keeps region tags and their % badge whole
+   at the start of a line, while the text stays aligned with the panel */
+.card{color:var(--ink);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 6px;margin:0 -6px}
+.card .sg{font:800 clamp(14px,3.9vw,17px)/1.45 "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:2px dashed #ddd;padding-bottom:3px;margin-bottom:4px}
+.card .sg .p{font-size:.7em;color:#555}
+.card .sg b{background:var(--yel);font-weight:inherit;padding:0 2px}
+.card .sg i{font-style:normal;background:var(--yel);padding:0 2px}
+.card .sg rt{color:var(--red);font-size:9px}
+.card .cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;font:700 13.5px/1.55 'Gothic A1',system-ui,sans-serif}
+.card .cl .chipk{font-size:15px;padding:2px 6px;background:var(--ink);color:#fff}
+.card .cl .chipk rt{color:#ffd0d0}
+.card rt{color:var(--red)}
+.card .rg{position:relative;margin:3px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px}
+.card .rg.on{background:#ffe48a}
+.pct{position:absolute;left:-3px;top:-10px;font:800 8px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:6px;padding:1px 3px;pointer-events:none;z-index:1}
+.pct.lo{background:#888}
+.card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
+.card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
+.next{margin-top:auto;width:100%;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
+.next:active{transform:translateY(3px);box-shadow:none}
+@media (max-height:720px){.res{gap:7px}.score strong{font-size:44px}.where h3{font-size:22px}.card .sg{font-size:17px}.next{padding:11px;font-size:22px}}
