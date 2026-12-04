@@ -6,6 +6,8 @@ import { reducedMotion } from '../lib/format';
 export const TITLE_HOME: ViewBox = [330, 60, 820, 560];
 /** What there is to look at; dragging past it pulls back. */
 const EXTENT: ViewBox = [-20, 0, 1450, 730];
+/** The part of the hero a picked island fits in, and where its middle goes (shares of the height). */
+const FRAME_H = 0.42, FRAME_Y = 0.3;
 /** A drag starts after this many pixels; less is a tap. */
 const TAP_PX = 6;
 /** A tap within this many map units of an island's box counts for it. */
@@ -33,14 +35,17 @@ export class TitleMap {
     svg.addEventListener('pointercancel', e => this.release(e));
   }
 
-  /** A view framing these islands, or home. */
+  /** A view framing these islands in the open red above the slab (the top FRAME_H of the hero,
+   * centred at FRAME_Y), or home. The map is pinned to the top and as wide as the hero, so the
+   * view's width sets the scale and the hero shows more below it. */
   around(islands: IslandId[]): ViewBox {
     if (!islands.length) return [...TITLE_HOME];
     const b = islands.map(i => this.boxes[i]);
     const x0 = Math.min(...b.map(v => v[0])), y0 = Math.min(...b.map(v => v[1]));
     const x1 = Math.max(...b.map(v => v[2])), y1 = Math.max(...b.map(v => v[3]));
-    const w = Math.max(x1 - x0, 120) * 1.25, h = Math.max(y1 - y0, 80) * 1.25;
-    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
+    const tall = this.svg.clientHeight / Math.max(1, this.svg.clientWidth);
+    const w = Math.max((x1 - x0) * 1.25, (y1 - y0) * 1.25 / (tall * FRAME_H), 160);
+    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * tall * FRAME_Y, w, w * tall];
   }
 
   goTo(to: ViewBox, ms = 700): void {
