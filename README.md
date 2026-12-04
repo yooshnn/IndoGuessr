@@ -1,12 +1,16 @@
 # IndoGuessr
 
-Read an Indonesian roadside sign, guess where it is. A GeoGuessr region-guessing drill for Indonesian placenames.
+Read an Indonesian roadside sign, drop a pin where you think it is. A GeoGuessr-style drill for Indonesian placenames.
 
-Play: https://yooshnn.github.io/IndoGuessr/
+Play: https://yooshnn.github.io/indoguessr/
+
+- **Play**: 5,000 HP. A pin 50 km from the spot costs nothing; every 10x farther costs 1,000 HP (up to −2,000), every 10x closer heals 1,000 (up to +1,000). 15 seconds per round.
+- **Study**: no HP, no timer, clues shown up front. Optionally limited to one island.
 
 ## Data and licenses
 
-- `items.json`: placenames from [Wilayah Administratif Indonesia](https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia) (source: Badan Pusat Statistik, 2018), licensed ODbL 1.0. This derived file is shared under the same ODbL 1.0. Coordinates are district and regency centre points from [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
+- `locs.json`: Street View locations in Indonesia from [WorldGuessr](https://github.com/codergautam/worldguessr), used under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Required Notice: Copyright Gautam Anand (https://worldguessr.com). This project is non-commercial.
+- Sign text in `locs.json` uses real village, district and regency names from [Wilayah Administratif Indonesia](https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia) (source: Badan Pusat Statistik, 2018), licensed ODbL 1.0; the derived names are shared under the same ODbL 1.0. Districts were matched with boundaries from [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
 - `geo.json`: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
 - Placename rules follow the r/geoguessr post "A guide to region guessing: Indonesia placenames".
 - Street View images are loaded live from the Google Street View Static API. The key in `index.html` is restricted to this site.

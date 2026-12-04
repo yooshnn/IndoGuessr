@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Indonesia Sign Guess</title>
+<title>IndoGuessr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Gothic+A1:wght@400;700&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 큰 소리, 빠른 템포, 시간 압박 없는 게임
-   IDEA: 국기 빨강 위에 길가 포스터처럼 박힌 지명
-   PICTURE: 거대한 지명 글자 + 꽉 찬 흰 지도
-   COLOUR and TYPE: #D7141A 빨강, 흰색, 먹색 / Anton + Barlow Condensed, 인도네시아어 위 한글 루비
-   LAYOUT: 여백 없는 두 씬, 떠 있는 스탯, 지도를 밀어 올리는 결과 판 */
-:root{--red:#D7141A;--deep:#A50E13;--ink:#141414;--white:#fff;--grey:#ebe7e2;color-scheme:light}
+/* VOICE: 큰 소리, 빠른 템포의 생존 게임
+   IDEA: 국기 빨강 위에 길가 포스터처럼 박힌 지명, 핀 하나로 승부
+   PICTURE: 손가락으로 움직이는 흰 지도 + 결과의 스트리트뷰
+   COLOUR and TYPE: #D7141A 빨강, 흰색, 먹색, 노랑 강조 / Anton + Barlow Condensed + Gothic A1, 인도네시아어 위 한글 루비
+   LAYOUT: 두 씬, 떠 있는 체력바, 지도를 밀어 올리는 결과 판 */
+:root{--red:#D7141A;--deep:#A50E13;--ink:#141414;--white:#fff;--grey:#ebe7e2;--yel:#FFD43B;color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
 body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--ink);overflow:hidden}
@@ -23,7 +23,7 @@ ruby{ruby-position:over}
 rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;text-transform:none}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;max-width:620px;margin:0 auto;background:var(--white)}
 .scene[hidden]{display:none}
-.tagb{display:inline-block;background:var(--ink);color:#fff;font:400 17px/1 Anton,sans-serif;letter-spacing:.03em;padding:8px 11px;transform:rotate(-2deg)}
+.tagb{display:inline-block;background:var(--ink);color:#fff;font:400 17px/1 Anton,sans-serif;letter-spacing:.03em;padding:8px 11px;transform:rotate(-2deg);white-space:nowrap}
 @keyframes rise{from{transform:translateY(60%);opacity:0}}
 @keyframes slam{0%{transform:scale(2) rotate(-6deg);opacity:0}60%{transform:scale(.96) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,23 +32,21 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 <body>
 
 <style>
-#title .hero{flex:1;min-height:200px;background:var(--red);color:#fff;position:relative;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-#title .hero svg{position:absolute;inset:8% -6% 22% -6%;width:112%;height:70%;opacity:.95}
+#title .hero{flex:1;min-height:190px;background:var(--red);color:#fff;position:relative;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#title .hero svg{position:absolute;inset:8% -6% 22% -6%;width:112%;height:70%}
 #title .hero .i{fill:#fff}#title .hero .x{fill:var(--deep)}#title .hero .on{fill:var(--ink)}
-#title h1{position:relative;font:400 clamp(52px,16vw,96px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
+#title h1{position:relative;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
 #title .lic{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
 .modes{display:grid;grid-template-columns:1fr 1fr;border-bottom:5px solid var(--ink)}
-.modes button{padding:12px 14px;text-align:start;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;min-height:64px}
+.modes button{padding:12px 14px;text-align:start;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;min-height:66px}
 .modes button small{display:block;font:700 13px Barlow,sans-serif;text-transform:none;opacity:.7;margin-top:4px}
 .modes button+button{border-left:5px solid var(--ink)}
 .modes [aria-pressed=true]{background:var(--ink);color:#fff}
-.range button.r{width:100%;display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:3px solid var(--ink);font:400 26px/1 Anton,sans-serif;text-transform:uppercase;text-align:start;min-height:56px}
-.range button.r span{font:700 13px Barlow,sans-serif;text-transform:none;border:2px solid currentColor;border-radius:999px;padding:1px 8px}
-.range button.r[aria-pressed=true]{color:var(--red)}
-.range button.r[aria-pressed=true]::before{content:"";width:12px;height:12px;background:var(--red);align-self:center;transform:rotate(45deg)}
-.isles{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;border-bottom:3px solid var(--ink);background:#fff4f4}
-.isles[hidden]{display:none}
-.isles button{flex:none;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font:400 17px Anton,sans-serif;text-transform:uppercase}
+.range{border-bottom:3px solid var(--ink);padding:10px 14px 12px}
+.range[hidden]{display:none}
+.range p{font:400 17px/1 Anton,sans-serif;text-transform:uppercase;margin-bottom:8px}
+.isles{display:flex;flex-wrap:wrap;gap:6px}
+.isles button{border:3px solid var(--ink);border-radius:999px;padding:6px 13px;font:400 16px Anton,sans-serif;text-transform:uppercase;min-height:40px}
 .isles button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .start{flex:none;background:var(--red);color:#fff;font:400 34px/1 Anton,sans-serif;letter-spacing:.04em;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:5px solid var(--ink)}
 .start:disabled{opacity:.6}
@@ -56,129 +54,122 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 <section class="scene" id="title">
   <div class="hero"><svg id="art" aria-hidden="true"></svg>
     <button class="lic" id="openLic">Sources &amp; licenses</button>
-    <h1>Indonesia<br>Sign Guess</h1>
+    <h1>Indo<br>Guessr</h1>
   </div>
   <div class="modes" role="group" aria-label="Mode">
-    <button data-m="game" aria-pressed="true">Play<small>no hints</small></button>
-    <button data-m="learn" aria-pressed="false">Study<small>hints on</small></button>
+    <button data-m="game" aria-pressed="true">Play<small>HP · 15 s</small></button>
+    <button data-m="learn" aria-pressed="false">Study<small>hints · no limit</small></button>
   </div>
-  <div class="range" role="group" aria-label="Range">
-    <button class="r" data-r="island" aria-pressed="true">Islands <span>warm-up</span></button>
-    <button class="r" data-r="focus" aria-pressed="false">One island <span>drill</span></button>
-    <div class="isles" id="isles" hidden role="group" aria-label="Island"></div>
-    <button class="r" data-r="all" aria-pressed="false">Every province <span>hard</span></button>
-  </div>
+  <div class="range" id="range" hidden><p>Where</p><div class="isles" id="isles" role="group" aria-label="Island"></div></div>
   <button class="start" id="start" disabled>LOADING…</button>
 </section>
 
 <style>
 #game .top{flex:none;background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 14px;position:relative}
-.row1{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.row1{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .home{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none}
 .home svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.stats{margin-left:auto;display:flex;gap:6px}
-.stats span{background:#fff;color:var(--red);font:400 18px/1 Anton,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 5px 0 var(--deep);transform:rotate(3deg)}
-.stats span:first-child{transform:rotate(-3deg)}
-.pre{font:800 clamp(17px,4.8vw,24px)/1.75 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.side{margin-left:auto;display:flex;align-items:center;gap:6px;position:relative}
+.tm{background:var(--ink);color:var(--yel);font:400 18px/1 Anton,sans-serif;padding:8px 10px;border-radius:999px;min-width:42px;text-align:center;box-shadow:0 4px 0 #000}
+.tm.low{background:var(--yel);color:var(--ink)}
+.tm[hidden]{display:none}
+.hp{width:clamp(110px,32vw,170px);height:30px;background:var(--deep);border:3px solid #fff;border-radius:999px;position:relative;overflow:hidden;box-shadow:0 4px 0 var(--deep)}
+.hp i{position:absolute;inset:0;background:#fff;transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hp b{position:absolute;inset:0;display:grid;place-items:center;font:400 16px/1 Anton,sans-serif;color:var(--red);letter-spacing:.03em}
+.hp.low i{background:var(--yel)}
+.hp[hidden]{display:none}
+.pill{background:#fff;color:var(--red);font:400 17px/1 Anton,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 4px 0 var(--deep);white-space:nowrap}
+.pill[hidden]{display:none}
+.dmg{position:absolute;right:6px;top:34px;font:400 26px/1 Anton,sans-serif;color:var(--ink);text-shadow:0 2px 0 #fff;pointer-events:none;animation:dmg 1.3s ease-out forwards;z-index:5}
+.dmg.up{color:var(--yel);text-shadow:0 2px 0 var(--ink)}
+@keyframes dmg{0%{opacity:0;transform:translateY(-6px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translateY(18px)}}
+.pre{font:800 clamp(17px,4.8vw,24px)/1.75 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .pre rt,.name rt{color:#ffd0d0}
 .name{margin-top:2px;font:400 var(--fs,64px)/1.32 Anton,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .name rt{font-size:max(13px,.24em)}
 .top b,.top i{font-style:normal;font-weight:inherit;color:var(--ink)}
 .pre b,.pre i{background:#fff;color:var(--red);padding:0 3px}
-.rev .name b{color:#FFD43B}
-.rev .pre b,.rev .pre i{background:#FFD43B;color:var(--ink)}
+.hint{margin-top:8px;background:var(--ink);color:#fff;padding:7px 11px;font:400 15px/1.6 'Gothic A1',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.hint[hidden]{display:none}
+.chipk{display:inline-block;font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
+.chipk rt{color:#ffd0d0}
 .tbar{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--deep)}
 .tbar[hidden]{display:none}
-.tbar i{display:block;height:100%;width:100%;background:#FFD43B;transform-origin:left;will-change:transform}
+.tbar i{display:block;height:100%;background:var(--yel);transform-origin:left}
 .tbar.low i{background:#fff;animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-.stats .tm{background:var(--ink);color:#FFD43B;box-shadow:0 5px 0 #000;min-width:46px;text-align:center}
-.stats .tm.low{background:#FFD43B;color:var(--ink)}
-.hint{margin-top:8px;background:var(--ink);color:#fff;padding:8px 12px;font:400 15px/1.6 'Gothic A1',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
-.hint[hidden]{display:none}
-.chipk{font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
-.chipk rt{color:#ffd0d0}
-.hint em{font:400 17px Anton,sans-serif;font-style:normal;color:#ffd0d0;text-transform:uppercase}
-.mapw{flex:1;min-height:110px;position:relative;background:#fff}
-.mapw svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
-.ctx{fill:var(--grey)}
-.land{fill:#dcd6cf}
-.sel{fill:#fff;stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s}
-.sel:hover,.sel.hov{fill:#ffdede}
-.hit{fill:none;stroke:transparent;stroke-width:24;cursor:pointer;vector-effect:non-scaling-stroke;pointer-events:stroke}
-.done .sel{cursor:default}.done .hit{pointer-events:none}
-.sel.ok{fill:var(--red);stroke:var(--ink);stroke-width:2.4}
-.sel.bad{fill:var(--ink);stroke:var(--ink)}
-.sel.mute{fill:#f6f3f0;stroke:#e3b5b5}
-.cross{pointer-events:none}
-.lblin .lbl{animation:lblin .3s ease-out .55s both}
-@keyframes lblin{from{opacity:0;transform:translateY(4px)}}
-.ch-w{stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke}
-.ch{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-20}}
-.cross .dot{fill:#FFD43B;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
-.cross .ring{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:ping 1.2s ease-out infinite}
-@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
-.lbl{font-family:Anton,sans-serif;fill:#fff;stroke:var(--ink);stroke-width:.17em;paint-order:stroke;text-anchor:middle;dominant-baseline:middle;pointer-events:none;text-transform:uppercase}
-.chips{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:4px 14px 8px}
-.chips[hidden]{display:none}
-.chips button{flex:none;background:#fff;border:3px solid var(--red);color:var(--red);font:400 18px/1 Anton,sans-serif;text-transform:uppercase;padding:10px 16px;border-radius:999px;box-shadow:0 5px 0 var(--red)}
-.chips button:hover{background:#ffdede}
-.sel.pick{fill:#FFD43B;stroke:var(--ink);stroke-width:2.6}
-.chips button[aria-pressed=true]{background:#FFD43B;border-color:var(--ink);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
-.guess{position:absolute;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));background:var(--ink);color:#FFD43B;font:400 26px/1 Anton,sans-serif;letter-spacing:.03em;padding:14px 10px;border-radius:14px;box-shadow:0 6px 0 #000;animation:gpop .18s ease-out;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.guess[hidden]{display:none}
-.guess:active{transform:translateY(3px);box-shadow:0 3px 0 #000}
-@keyframes gpop{from{transform:scale(.9);opacity:0}}
-.chips button.back{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 5px 0 #555}
-.res{flex:none;background:var(--red);color:#fff;padding:14px 18px calc(14px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:52dvh;overflow-y:auto}
-.res[hidden]{display:none}
-.verdict{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}
-.verdict strong{font:400 clamp(46px,14vw,70px)/1 Anton,sans-serif;display:inline-block;animation:slam .32s ease-out forwards}
-.verdict.no strong,.verdict.time strong{color:var(--ink)}
-.verdict span{font:400 clamp(22px,6vw,30px)/1 Anton,sans-serif;text-transform:uppercase}
-.res p{font:400 16px/1.9 'Gothic A1',system-ui,sans-serif;margin:4px 0}
-.photo{display:none;position:relative;flex:none;height:50dvh;background:var(--ink);overflow:hidden}
-.photo img{display:block;width:100%;height:100%;object-fit:cover;animation:phin .45s ease-out}
-@keyframes phin{from{opacity:0;transform:scale(1.06)}}
-.photo span{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font:400 15px/1 Anton,sans-serif;padding:7px 10px;letter-spacing:.03em}
-#game.ph .top{display:none}
-#game.ph .photo{display:block}
-#game.ph .mapw{position:absolute;z-index:3;left:10px;top:calc(50dvh - 10px);transform:translateY(-100%);width:min(46%,260px);aspect-ratio:16/10;flex:none;min-height:0;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
-#game.ph .lbl{display:none}
-#game.ph .res{flex:1;max-height:none;display:flex;flex-direction:column}
-#game.ph .next{margin-top:auto}
-.rname{display:none;font:800 clamp(22px,6.5vw,30px)/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:-2px 0 2px}
-.rname b{color:#FFD43B}
-.rpre{font-size:.62em;opacity:.9}
-.rpre i{font-style:normal;background:#FFD43B;color:var(--ink);padding:0 3px}
-#game.ph .rname{display:block}
-.res .chipk{margin-right:6px}
-.res rt{color:#ffd0d0}
-.next{margin-top:12px;width:100%;background:#fff;color:var(--red);font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep)}
-.next:active,.chips button:active{transform:translateY(3px);box-shadow:none}
-@media (max-height:720px){.row1{margin-bottom:4px}#game .top{padding-bottom:10px}.pre{font-size:15px;line-height:1.65}.hint{font-size:14px;padding:6px 10px}.res{padding-top:10px;max-height:56dvh}.verdict{margin-bottom:4px}.verdict strong{font-size:42px}.verdict span{font-size:20px}.res p{font-size:14px;margin:2px 0;line-height:1.85}.next{margin-top:8px;padding:11px;font-size:22px}.mapw{min-height:84px}.chips button{padding:8px 13px;font-size:16px}}
-.flash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
-.flash span{font:400 clamp(44px,13vw,96px)/1 Anton,sans-serif;background:var(--ink);color:#fff;padding:6px 18px;opacity:0}
-.flash.go span{animation:stamp .7s ease-out forwards}
-@keyframes stamp{0%{opacity:0;transform:scale(.5) rotate(-8deg)}30%{opacity:1;transform:scale(1.05) rotate(-3deg)}75%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.2) rotate(-3deg)}}
+@media (max-height:720px){.row1{margin-bottom:4px}#game .top{padding-bottom:10px}.pre{font-size:15px;line-height:1.65}.hint{font-size:14px;padding:6px 10px}}
 </style>
 <section class="scene" id="game" hidden>
   <div class="top">
     <div class="row1">
       <button class="home" id="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="tagb" id="cmd"></span>
-      <div class="stats" id="stats"></div>
+      <span class="tagb" id="cmd">WHERE IS THIS?</span>
+      <div class="side" id="side">
+        <span class="tm" id="tm" hidden>15</span>
+        <div class="hp" id="hp" hidden><i id="hpFill"></i><b id="hpTxt">5000</b></div>
+        <span class="pill" id="score" hidden>0</span>
+      </div>
     </div>
     <p class="pre" id="pre"></p>
     <p class="name" id="name"></p>
     <div class="hint" id="hint" hidden></div>
     <div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
   </div>
-  <a class="photo" id="photo" target="_blank" rel="noopener"><img id="phImg" alt="Street View near the answer"><span>STREET VIEW ↗</span></a>
-  <div class="mapw"><svg id="map" role="img" aria-label="Map of Indonesia" preserveAspectRatio="xMidYMid meet"></svg>
-    <button class="guess" id="guess" hidden>GUESS</button>
-    <div class="chips" id="chips"></div>
+
+<style>
+.photo{display:none;position:relative;flex:none;height:50dvh;background:var(--ink);overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;animation:phin .45s ease-out}
+@keyframes phin{from{opacity:0;transform:scale(1.06)}}
+.photo span{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font:400 15px/1 Anton,sans-serif;padding:7px 10px;letter-spacing:.03em}
+.mapw{flex:1;min-height:110px;position:relative;background:#fff;overflow:hidden}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ctx{fill:var(--grey)}
+.land{fill:#fff;stroke:#e7b9b9;stroke-width:.8;vector-effect:non-scaling-stroke}
+.coast{fill:none;stroke:var(--red);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.land.ok{fill:#ffd6d6}
+.pin path{fill:var(--red);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin circle{fill:#fff}
+.ans .ring{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:ping 1.2s ease-out infinite}
+.ans .dot{fill:var(--yel);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.link{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;fill:none}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;background:#fff;border:3px solid var(--ink);border-radius:10px;font:400 22px/1 Anton,sans-serif}
+.guess{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--ink);color:var(--yel);font:400 26px/1 Anton,sans-serif;letter-spacing:.03em;padding:15px 10px;border-radius:14px;box-shadow:0 6px 0 #000;text-transform:uppercase}
+.guess:disabled{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);opacity:.9;font-size:20px}
+.guess[hidden]{display:none}
+.guess:not(:disabled):active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+#game.ph .top{display:none}
+#game.ph .photo{display:block}
+#game.ph .mapw{position:absolute;z-index:3;left:10px;top:calc(50dvh - 10px);transform:translateY(-100%);width:min(46%,260px);aspect-ratio:16/10;flex:none;min-height:0;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+#game.ph .zoom{display:none}
+.res{flex:none;background:var(--red);color:#fff;padding:12px 18px calc(14px + env(safe-area-inset-bottom));animation:rise .22s ease-out;max-height:56dvh;overflow-y:auto}
+.res[hidden]{display:none}
+#game.ph .res{flex:1;max-height:none;display:flex;flex-direction:column}
+#game.ph .next{margin-top:auto}
+.verdict{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:4px}
+.verdict strong{font:400 clamp(46px,14vw,70px)/1 Anton,sans-serif;display:inline-block;color:var(--ink);animation:slam .32s ease-out forwards}
+.verdict span{font:400 clamp(20px,5.6vw,28px)/1 Anton,sans-serif;text-transform:uppercase}
+.verdict em{font:400 clamp(20px,5.6vw,28px)/1 Anton,sans-serif;font-style:normal;background:var(--ink);color:#fff;padding:3px 8px}
+.verdict em.up{background:var(--yel);color:var(--ink)}
+.rname{font:800 clamp(22px,6.5vw,30px)/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 2px}
+.rname b{color:var(--yel)}
+.rpre{font-size:.62em;opacity:.9}
+.rpre i{font-style:normal;background:var(--yel);color:var(--ink);padding:0 3px}
+.res p{font:400 16px/1.9 'Gothic A1',system-ui,sans-serif;margin:3px 0}
+.res .rname{font:800 clamp(22px,6.5vw,30px)/1.5 "Barlow Condensed",sans-serif}
+.res .chipk{margin-right:6px}
+.res rt{color:#ffd0d0}
+.next{margin-top:12px;width:100%;background:#fff;color:var(--red);font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep)}
+.next:active{transform:translateY(3px);box-shadow:none}
+@media (max-height:720px){.res p{font-size:14px;line-height:1.8;margin:2px 0}.verdict strong{font-size:42px}.next{padding:11px;font-size:22px;margin-top:8px}}
+</style>
+  <a class="photo" id="photo" target="_blank" rel="noopener"><img id="phImg" alt="Street View at the answer"><span>STREET VIEW ↗</span></a>
+  <div class="mapw" id="mapw">
+    <svg id="map" role="img" aria-label="Map of Indonesia. Tap to drop a pin."></svg>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+    <button class="guess" id="guess" disabled>DROP A PIN</button>
   </div>
   <section class="res" id="res" hidden aria-live="polite">
     <div class="verdict" id="verdict"></div>
@@ -189,7 +180,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 </section>
 
 <style>
-.ov{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:14px;z-index:20}
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:14px;z-index:20}
 .ov[hidden]{display:none}
 .dlg{background:#fff;border:5px solid var(--ink);width:min(520px,100%);max-height:88dvh;overflow-y:auto;padding:16px 18px}
 .dlg h2{font:400 30px/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 12px;color:var(--red)}
@@ -197,27 +188,45 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .dlg p{font-size:15px;margin:0 0 6px}
 .dlg a{color:inherit}
 .dclose{width:100%;margin-top:14px;background:var(--ink);color:#fff;font:400 22px Anton,sans-serif;padding:12px}
+.over{background:var(--red);color:#fff;border:5px solid var(--ink);width:min(440px,100%);padding:20px 20px 18px;box-shadow:0 8px 0 var(--ink);text-align:center}
+.over h2{font:400 clamp(54px,16vw,80px)/.95 Anton,sans-serif;color:var(--ink);transform:rotate(-3deg);animation:slam .35s ease-out}
+.over dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:18px 0}
+.over dt{font:700 12px Barlow,sans-serif;text-transform:uppercase;opacity:.85}
+.over dd{font:400 30px/1.1 Anton,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+.over .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.over button{background:#fff;color:var(--red);font:400 24px/1 Anton,sans-serif;padding:14px;border-radius:12px;box-shadow:0 5px 0 var(--deep)}
+.over button+button{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
+.flash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
+.flash span{font:400 clamp(44px,13vw,96px)/1 Anton,sans-serif;background:var(--ink);color:#fff;padding:6px 18px;opacity:0}
+.flash.go span{animation:stamp .7s ease-out forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(.5) rotate(-8deg)}30%{opacity:1;transform:scale(1.05) rotate(-3deg)}75%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.2) rotate(-3deg)}}
 </style>
+<div class="ov" id="overOv" hidden>
+  <div class="over" role="dialog" aria-modal="true" aria-labelledby="overH">
+    <h2 id="overH">GAME<br>OVER</h2>
+    <dl><div><dt>Rounds</dt><dd id="oRounds">0</dd></div><div><dt>Avg km</dt><dd id="oAvg">0</dd></div><div><dt>Best km</dt><dd id="oBest">0</dd></div></dl>
+    <div class="btns"><button id="again">AGAIN</button><button id="overHome">HOME</button></div>
+  </div>
+</div>
 <div class="ov" id="licOv" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="licH">
     <h2 id="licH">Sources &amp; licenses</h2>
+    <h3>Street View locations</h3>
+    <p>Indonesian locations from <a href="https://github.com/codergautam/worldguessr">WorldGuessr</a>, used under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Required Notice: Copyright Gautam Anand (https://worldguessr.com). This game is non-commercial.</p>
     <h3>Placenames</h3>
-    <p><a href="https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia">Wilayah Administratif Indonesia</a> by Edward Samuel Pasaribu. Source data: Badan Pusat Statistik (Statistics Indonesia), collected January 2018.</p>
-    <p>Licensed <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. The question data here (items.json) is derived from it and shared under the same license.</p>
+    <p><a href="https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia">Wilayah Administratif Indonesia</a> by Edward Samuel Pasaribu. Source data: Badan Pusat Statistik (Statistics Indonesia), collected January 2018. Licensed <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>; the question data here is derived from it and shared under the same license.</p>
+    <h3>Districts</h3>
+    <p>District boundaries from <a href="https://github.com/cahyadsn/wilayah_boundaries">cahyadsn/wilayah_boundaries</a> (MIT), used to find which district each location is in. The sign shows a real village or district name from that district.</p>
     <h3>Map</h3>
     <p>Simplified from indonesia-en.geojson in <a href="https://github.com/superpikar/indonesia-geojson">superpikar/indonesia-geojson</a>. The repository states no license; it credits info-geospasial.com, Highcharts map data and Vizzuality growasia.</p>
-    <h3>Locations</h3>
-    <p>District and regency centre points from <a href="https://github.com/cahyadsn/wilayah_boundaries">cahyadsn/wilayah_boundaries</a> (MIT). A village is marked at the centre of its district, so the crosshair is approximate.</p>
     <h3>Street View</h3>
-    <p>Imagery from Google Street View, the nearest outdoor panorama within 3 km of the marked point.</p>
+    <p>Images from Google Street View, loaded live.</p>
     <h3>Placename patterns</h3>
     <p>From the r/geoguessr post <a href="https://www.reddit.com/r/geoguessr/comments/1fnyi06/a_guide_to_region_guessing_indonesia_placenames/">A guide to region guessing: Indonesia placenames</a>.</p>
     <h3>Korean readings</h3>
     <p>Made by rule, loosely after the National Institute of Korean Language’s Malay-Indonesian transcription. Regional languages are approximate.</p>
     <h3>Fonts</h3>
     <p>Anton, Barlow, Barlow Condensed, Gothic A1 via Google Fonts, SIL Open Font License 1.1.</p>
-    <h3>Coverage</h3>
-    <p>Islands with official Google Street View only. No Maluku or Papua.</p>
     <button class="dclose" id="closeLic">CLOSE</button>
   </div>
 </div>
@@ -288,15 +297,14 @@ function toHangul(word){
   }).join('');
 }
 
+const SV_KEY='AIzaSyBbj_Ejy0YQtdIKLF4cNCBZ56KMmwgGYig';
 const ISL={sumatra:'Sumatra',java:'Java',bali:'Bali',nusa:'Nusa Tenggara',kalimantan:'Kalimantan',sulawesi:'Sulawesi'};
 const REG={aceh:['Aceh','sumatra'],sumut:['North Sumatra','sumatra'],sumbar:['West Sumatra','sumatra'],riau:['Riau','sumatra'],jambi:['Jambi','sumatra'],sumsel:['South Sumatra','sumatra'],bengkulu:['Bengkulu','sumatra'],lampung:['Lampung','sumatra'],
 banten:['Banten','java'],jabar:['West Java','java'],jateng:['Central Java','java'],diy:['Yogyakarta','java'],jatim:['East Java','java'],bali:['Bali','bali'],
 lombok:['Lombok','nusa'],sumbawa:['Sumbawa','nusa'],sumba:['Sumba','nusa'],flores:['Flores','nusa'],timor:['Timor','nusa'],
 kalbar:['West Kalimantan','kalimantan'],kalteng:['Central Kalimantan','kalimantan'],kalsel:['South Kalimantan','kalimantan'],kaltim:['East Kalimantan','kalimantan'],
 sulut:['North Sulawesi','sulawesi'],gorontalo:['Gorontalo','sulawesi'],sulteng:['Central Sulawesi','sulawesi'],sulbar:['West Sulawesi','sulawesi'],sulsel:['South Sulawesi','sulawesi'],sultra:['Southeast Sulawesi','sulawesi']};
-const REGNOTE={riau:'이 게임의 리아우는 리아우 제도 포함',sumsel:'이 게임의 남수마트라는 방카 블리퉁 포함',jabar:'이 게임의 서자바는 자카르타 포함',kaltim:'이 게임의 동칼리만탄은 북칼리만탄 포함',timor:'이 게임의 티모르는 서티모르'};
 const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시'};
-const FOCUS=['sumatra','java','nusa','kalimantan','sulawesi'];
 const DBL=/(bb|dd|gg|jj|kk|ll|mm|nn|pp|rr|ss|tt)/gi;
 const RX={aceh_eu:/eu|oe|ee/gi,batak:/\b(Aek|Dolok|Huta)\b/gi,nias:/[fz]/gi,talang:/\bTalang\b/gi,way:/\bWay\b/gi,
 malay:/^(Sungai|Tanjung|Muara|Kuala|Padang|Rantau|Hulu|Hilir)\b/gi,sunda_ci:/^(Tji|Ci)/gi,sunda_eu:/eu/gi,sunda_w:/(Bojong|Curug|Ranca|Kaler)/gi,
@@ -316,19 +324,28 @@ const TPL={
  c:['Selamat Datang di Kota','Pemerintah Kota','Kantor Wali Kota']};
 const ACEH_CORE=new Set([1103,1105,1107,1108,1109,1110,1111,1112,1115,1116,1118,1171,1172,1174]);
 const TEMPLATE_RULES=new Set(['gampong','nagari','kapanewon','bali']);
-const KABW=.25,NS='http://www.w3.org/2000/svg';
-const SV_KEY='AIzaSyBbj_Ejy0YQtdIKLF4cNCBZ56KMmwgGYig';
+const REGNOTE={riau:'이 게임의 리아우는 리아우 제도 포함',sumsel:'이 게임의 남수마트라는 방카 블리퉁 포함',jabar:'이 게임의 서자바는 자카르타 포함',kaltim:'이 게임의 동칼리만탄은 북칼리만탄 포함'};
+const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
+const FULL=[0,30,1330,680];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-let G,D,byIsl={},cur=null,mode='game',range='island',focusIsl='java';
-const st={n:0,ok:0,streak:0};
-try{mode=localStorage.getItem('idn-m')||mode;range=localStorage.getItem('idn-r')||range;focusIsl=localStorage.getItem('idn-f')||focusIsl}catch(e){}
-if(!['island','focus','all'].includes(range))range='island';if(!FOCUS.includes(focusIsl))focusIsl='java';if(mode!=='learn')mode='game';
-const isKota=reg=>reg%100>=71,learn=()=>mode==='learn',islOf=r=>REG[r][1];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let G,D,cur=null,mode='game',where='all',pool=[];
+const st={n:0,hp:HP_MAX,score:0,dists:[]};
+try{mode=localStorage.getItem('ig-m')||mode;where=localStorage.getItem('ig-w')||where}catch(e){}
+if(mode!=='learn')mode='game';if(where!=='all'&&!ISL[where])where='all';
+const learn=()=>mode==='learn',isKota=reg=>reg%100>=71;
+const proj=(lon,lat)=>[(lon-94.5)*40,(6.5-lat)*40];
+const unproj=(x,y)=>[x/40+94.5,6.5-y/40];
+function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[1]-a[1])*r,dLo=(b[0]-a[0])*r;
+  const h=Math.sin(dLa/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+// 50 km = ±0; every 10x farther costs 1000 HP; capped at +1000 / -2000
+const hpDelta=d=>Math.round(Math.max(-2000,Math.min(1000,1000*Math.log10(50/Math.max(d,.05))))/10)*10;
+const points=d=>Math.round(5000*Math.exp(-d*Math.log(5000/4500)/50));
 
-// Indonesian text -> ruby html. mark: regex to box inside words; kw: box whole template keywords
 function ruby(text,mark,kw){
   return text.split(' ').map(w=>{
     const h=/\.$/.test(w)?'':toHangul(w);
@@ -339,37 +356,31 @@ function ruby(text,mark,kw){
     return h?`<ruby>${b}<rt>${h}</rt></ruby>`:b;
   }).join(' ');
 }
-function patHTML(r){return r.letters?esc(r.pat):r.pat.split(' · ').map(t=>ruby(t)).join(' · ')}
+const patHTML=r=>r.letters?esc(r.pat):r.pat.split(' · ').map(t=>ruby(t)).join(' · ');
 
-function pickItem(isls){
-  for(let t=0;t<200;t++){
-    const g=byIsl[rnd(isls)];let it;
-    if(!g.rules.length||Math.random()<KABW){const k=rnd(g.kab);it={kab:true,name:k[0],kind:k[1],region:k[2],reg:k[3],lon:k[4],lat:k[5]};}
-    else{const x=rnd(rnd(g.rules));it={name:x[0],rule:D.rules[x[1]],level:x[2],region:x[3],extra:x[4],reg:x[5],lon:x[6],lat:x[7]};}
-    if(it.rule&&TEMPLATE_RULES.has(it.rule.id)&&isKota(it.reg)&&it.rule.id!=='kapanewon')continue;
-    return it;
-  }
+// ---- question from a real location ----
+function makeQ(L){
+  const [lat,lng,pano,heading,region,reg,kab,kind,kec,cands]=L;
+  const ok=cands.filter(c=>{const r=D.rules[c[1]];return !(TEMPLATE_RULES.has(r.id)&&isKota(reg)&&r.id!=='kapanewon')});
+  const q={lat,lng,pano,heading,region,reg,kab,kind,kec};
+  if(ok.length&&Math.random()<.75){const c=rnd(ok);Object.assign(q,{name:c[0],rule:D.rules[c[1]],level:c[2]})}
+  else Object.assign(q,{name:kab,kabq:true});
+  q.pre=templateFor(q).replace('{k}',1+Math.floor(Math.random()*5));
+  return q;
 }
-function templateFor(it){
-  if(it.kab)return rnd(TPL[it.kind]);
-  if(it.level==='d')return rnd(it.region==='diy'&&it.rule.id==='kapanewon'?TPL.diy:TPL.d);
-  if(it.region==='aceh'&&ACEH_CORE.has(it.reg))return rnd(TPL.gampong);
-  if(isKota(it.reg))return rnd(TPL.kel);
-  if(it.region==='sumbar')return rnd(TPL.nagari);
-  if(it.region==='bali')return rnd(TPL.bali);
+function templateFor(q){
+  if(q.kabq)return rnd(TPL[q.kind]);
+  if(q.level==='d')return rnd(q.region==='diy'&&q.rule.id==='kapanewon'?TPL.diy:TPL.d);
+  if(q.region==='aceh'&&ACEH_CORE.has(q.reg))return rnd(TPL.gampong);
+  if(isKota(q.reg))return rnd(TPL.kel);
+  if(q.region==='sumbar')return rnd(TPL.nagari);
+  if(q.region==='bali')return rnd(TPL.bali);
   return rnd(TPL.v);
-}
-function ansName(){
-  const r=REG[cur.region];
-  if(cur.type==='island')return ISL[r[1]];
-  if(cur.type==='all'&&r[0]!==ISL[r[1]])return `${r[0]}, ${ISL[r[1]]}`;
-  return r[0];
 }
 function sizeName(){
   const w=$('game').clientWidth-32,h=innerHeight;
-  const longest=Math.max(...cur.name.split(' ').map(s=>s.length));
-  const words=cur.name.split(' ').length;
-  let fs=Math.min(w/(longest*.5),h*(words>2?.07:h<720?.08:.1),110);
+  const longest=Math.max(...cur.name.split(' ').map(s=>s.length)),words=cur.name.split(' ').length;
+  const fs=Math.min(w/(longest*.58),h*(words>2?.07:h<720?.08:.1),110);
   $('name').style.setProperty('--fs',Math.max(30,fs)+'px');
 }
 function renderQ(){
@@ -378,285 +389,233 @@ function renderQ(){
   $('name').innerHTML=ruby(cur.name,on&&cur.rule&&RX[cur.rule.id]);
   sizeName();
   const h=$('hint');h.hidden=!(learn()&&!cur.answered);
-  if(!h.hidden)h.innerHTML=cur.kab?`<span class="chipk">${ruby(cur.kind==='k'?'Kabupaten':'Kota')}</span> ${cur.kind==='k'?'현':'시'} 이름 (암기)`
+  if(!h.hidden)h.innerHTML=cur.kabq?`<span class="chipk">${ruby(cur.kind==='k'?'Kabupaten':'Kota')}</span> ${cur.kind==='k'?'현':'시'} 이름 (암기)`
     :`<span class="chipk">${patHTML(cur.rule)}</span> ${esc(cur.rule.meaning)}`;
-  $('game').querySelector('.top').classList.toggle('rev',cur.answered);
 }
 
-function P(d,cls,k){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',cls);if(k)p.dataset.k=k;return p}
-function drawArt(){
-  const s=$('art');s.innerHTML='';s.setAttribute('viewBox','0 20 1330 690');s.setAttribute('preserveAspectRatio','xMidYMin meet');
-  s.appendChild(P(G.context,'x'));
-  Object.entries(G.islands).forEach(([k,d])=>s.appendChild(P(d,'i'+((range==='focus'&&k===focusIsl)?' on':''))));
-}
-function vbOf(isls){
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  isls.forEach(i=>{const b=G.bbox[i];x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])});
-  const pw=(x1-x0)*.05+12,ph=(y1-y0)*.05+12;return [x0-pw,y0-ph,x1-x0+2*pw,y1-y0+2*ph];
-}
-function drawMap(view){
-  const svg=$('map');svg.innerHTML='';svg.classList.remove('done','lblin');
-  const add=(d,cls,k)=>{if(d)svg.appendChild(P(d,cls,k))};
-  let keys=[],vb;
-  add(G.context,'ctx');
-  if(view.kind==='islands'){
-    vb=[0,30,1330,680];keys=Object.keys(ISL);
-    keys.forEach(k=>add(G.islands[k],'sel',k));
-  }else{
-    vb=vbOf(view.isls);
-    Object.keys(ISL).forEach(k=>{if(!view.isls.includes(k))add(G.islands[k],'land')});
-    if(view.isls.includes('nusa'))add(G.nusa_rest,'land');
-    view.isls.forEach(i=>{
-      if(i==='bali'){add(G.islands.bali,'sel','bali');keys.push('bali');return}
-      Object.keys(REG).filter(k=>REG[k][1]===i).forEach(k=>{add(G.regions[k],'sel',k);keys.push(k)});
-    });
-  }
-  svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
-  svg.dataset.w=vb[2];svg.dataset.view=view.kind;
-  // outline samples for nearest-region picking
-  samples=[...svg.querySelectorAll('.sel')].map(p=>{const L=p.getTotalLength(),n=Math.min(500,Math.max(80,L/2|0)),pts=[];
-    for(let i=0;i<n;i++){const q=p.getPointAtLength(L*i/n);pts.push(q.x,q.y)}return {p,k:p.dataset.k,pts}});
-  return keys;
-}
-let samples=[];
-// tap anywhere: the region containing the point, else the closest one
-function nearest(e){
-  const svg=$('map'),m=svg.getScreenCTM();if(!m||!samples.length)return null;
-  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-  let best=null,bd=Infinity;
-  for(const s of samples){
-    if(s.p.isPointInFill(pt))return s.k;
-    for(let i=0;i<s.pts.length;i+=2){const dx=s.pts[i]-pt.x,dy=s.pts[i+1]-pt.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=s.k}}
-  }
-  return best;
-}
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function vbGet(){const v=$('map').viewBox.baseVal;return [v.x,v.y,v.width,v.height]}
-function vbSet(v){$('map').setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '))}
-function zoomTarget(v,px,py){
-  const inPh=$('game').classList.contains('ph'),isl=$('map').dataset.view==='islands';
-  const f=inPh?(isl?.45:.85):(isl?.55:.68),w=v[2]*f,h=v[3]*f;
-  const cx=v[0]+v[2]/2,cy=v[1]+v[3]/2,k=inPh?1:.75;
-  return [cx+(px-cx)*k-w/2,cy+(py-cy)*k-h/2,w,h];
-}
-function animVB(from,to,ms,done){
-  if(RM){vbSet(to);return done()}
-  const t0=performance.now();
-  const step=now=>{const t=Math.min(1,(now-t0)/ms),e=ease(t);vbSet(from.map((a,i)=>a+(to[i]-a)*e));t<1?requestAnimationFrame(step):done()};
-  requestAnimationFrame(step);
-}
+// ---- map: pan / pinch / wheel / tap ----
+const svg=$('map');let vb=FULL.slice(),home=FULL.slice();
 const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
-// crosshair: lines grow out from the point, then the dot pops
-function cross(px,py,r){
-  const svg=$('map'),g=mk('g',{class:'cross',transform:`translate(${px},${py})`},svg),anims=[];
-  const grow=(el,from,to,delay)=>{if(RM)return;el.setAttribute('transform',`scale(${from})`);
-    anims.push([mk('animateTransform',{attributeName:'transform',type:'scale',from,to,dur:'0.5s',begin:'indefinite',fill:'freeze',calcMode:'spline',keyTimes:'0;1',keySplines:'.2 .8 .2 1'},el),delay])};
-  ['ch-w','ch'].forEach(c=>{
-    grow(mk('line',{class:c,x1:-9999,y1:0,x2:9999,y2:0},g),'0 1','1 1',0);
-    grow(mk('line',{class:c,x1:0,y1:-9999,x2:0,y2:9999},g),'1 0','1 1',120);
-  });
-  const ring=mk('circle',{class:'ring',cx:0,cy:0,r:r*2.2},g),dot=mk('circle',{class:'dot',cx:0,cy:0,r:RM?r:0},g);
-  if(!RM)anims.push([mk('animate',{attributeName:'r',values:`0;${r*1.6};${r}`,keyTimes:'0;0.6;1',dur:'0.35s',begin:'indefinite',fill:'freeze'},dot),300]);
-  ring.style.opacity=0;
-  return ()=>{anims.forEach(([a,d])=>setTimeout(()=>a.beginElement(),d));setTimeout(()=>{ring.style.opacity=''},RM?0:350)};
+function vbSet(v){vb=v;svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));scalePins()}
+function upp(){const r=svg.getBoundingClientRect();return Math.max(vb[2]/r.width,vb[3]/r.height)}// map units per screen px
+function clampVB(v){
+  const w=Math.min(Math.max(v[2],14),1700),h=w*v[3]/v[2],cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
+  const x=Math.min(Math.max(cx,0),1330),y=Math.min(Math.max(cy,30),710);
+  return [x-w/2,y-h/2,w,h];
 }
-// labels: avoid the dot and each other, sit above the crosshair
-function placeLabels(keys,px,py,r){
-  const svg=$('map'),isles=svg.dataset.view==='islands',fs=+svg.dataset.w/(isles?20:15);
-  const v=vbGet(),view={x:+svg.dataset.tx,y:+svg.dataset.ty,w:+svg.dataset.w,h:+svg.dataset.h};
-  const avoid=[{x:px-r*2.8,y:py-r*2.8,w:r*5.6,h:r*5.6}];
-  const box=e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}};
-  const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
-  keys.forEach((k,ki)=>{
-    const p=svg.querySelector(`.sel[data-k="${k}"]`);if(!p)return;
-    const bb=p.getBBox(),t=mk('text',{class:'lbl'},svg);t.style.fontSize=fs+'px';
-    t.textContent=(isles?ISL[k]:REG[k][0]).toUpperCase();
-    t.setAttribute('x',0);t.setAttribute('y',0);const m=box(t);
-    const R=r*2.8+3,oy=R+m.h/2,ox=R+m.w/2,cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
-    const own=[[cx,cy],[cx,bb.y-m.h/2],[cx,bb.y+bb.height+m.h/2]];
-    const near=[[px,py-oy],[px,py+oy],[px-ox,py],[px+ox,py],[px-ox,py-oy],[px+ox,py-oy],[px-ox,py+oy],[px+ox,py+oy]];
-    const clampX=x=>Math.min(Math.max(x,view.x+m.w/2+4),view.x+view.w-m.w/2-4),clampY=y=>Math.min(Math.max(y,view.y+m.h/2+4),view.y+view.h-m.h/2-4);
-    const edge=[[clampX(cx),clampY(cy)],[clampX(cx),clampY(cy)-oy],[clampX(cx),clampY(cy)+oy]];
-    const cand=ki===0?own.concat(near):own.concat(edge);
-    const dotBox=avoid[0];let best=null,fallback=null;
-    for(const [x,y] of cand){
-      t.setAttribute('x',x);t.setAttribute('y',y);
-      const b=box(t);
-      const inView=b.x>=view.x&&b.y>=view.y&&b.x+b.w<=view.x+view.w&&b.y+b.h<=view.y+view.h;
-      if(hit(dotBox,b))continue;
-      if(!avoid.some(a=>hit(a,b))&&inView){best=b;break}
-      if(!fallback&&inView)fallback=[x,y];
-    }
-    if(!best){const [x,y]=fallback||(ki===0?[px,py-oy]:edge[1]);t.setAttribute('x',x);t.setAttribute('y',y);best=box(t)}
-    avoid.push(best);
-  });
+function fitAspect(v){const r=svg.getBoundingClientRect();if(!r.width)return v;const a=r.width/r.height,cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
+  let w=v[2],h=v[3];if(w/h<a)w=h*a;else h=w/a;return [cx-w/2,cy-h/2,w,h]}
+function toMap(cx,cy){const m=svg.getScreenCTM();const p=new DOMPoint(cx,cy).matrixTransform(m.inverse());return [p.x,p.y]}
+function zoomAt(f,cx,cy){
+  const [mx,my]=toMap(cx,cy),w=vb[2]*f,h=vb[3]*f;
+  const nx=mx-(mx-vb[0])*f,ny=my-(my-vb[1])*f;vbSet(clampVB([nx,ny,w,h]));
 }
-function reveal(target,k){
-  const svg=$('map'),from=vbGet();
-  const px=(cur.lon-94.5)*40,py=(6.5-cur.lat)*40;
-  const to=cur.lon==null?from:zoomTarget(from,px,py);
-  svg.dataset.w=to[2];svg.dataset.h=to[3];svg.dataset.tx=to[0];svg.dataset.ty=to[1];
-  const r=to[2]/70;
-  const go=cur.lon==null?()=>{}:cross(px,py,r);
-  placeLabels([target],px,py,cur.lon==null?0:r);
-  svg.classList.add('lblin');
-  animVB(from,to,650,go);
+const ptrs=new Map();let gest=null;
+svg.addEventListener('pointerdown',e=>{
+  svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)gest={t:performance.now(),x:e.clientX,y:e.clientY,moved:0,multi:false};
+  else if(gest)gest.multi=true;
+});
+svg.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(ptrs.size===1){
+    if(gest)gest.moved+=Math.abs(dx)+Math.abs(dy);
+    const u=upp();vbSet(clampVB([vb[0]-dx*u,vb[1]-dy*u,vb[2],vb[3]]));
+  }else if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);
+    p.x=e.clientX;p.y=e.clientY;
+    const [c,d]=[...ptrs.values()],d1=Math.hypot(c.x-d.x,c.y-d.y);
+    if(d0>0&&d1>0)zoomAt(d0/d1,(c.x+d.x)/2,(c.y+d.y)/2);
+    return;
+  }
+  p.x=e.clientX;p.y=e.clientY;
+});
+const endPtr=e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(ptrs.size===0&&gest){const g=gest;gest=null;
+    if(!g.multi&&g.moved<8&&performance.now()-g.t<600&&e.type==='pointerup')dropPin(e.clientX,e.clientY);}
+};
+svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+$('zin').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(.6,r.left+r.width/2,r.top+r.height/2)};
+$('zout').onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(1/.6,r.left+r.width/2,r.top+r.height/2)};
+
+function drawBase(){
+  svg.innerHTML='';
+  mk('path',{d:G.context,class:'ctx'},svg);
+  const gl=mk('g',{id:'lands'},svg);
+  Object.entries(G.regions).forEach(([k,d])=>mk('path',{d,class:'land','data-k':k},gl));
+  mk('path',{d:G.islands.bali,class:'land','data-k':'bali'},gl);
+  mk('path',{d:G.nusa_rest,class:'land'},gl);
+  Object.values(G.islands).forEach(d=>mk('path',{d,class:'coast'},svg));
+  mk('g',{id:'over'},svg);
 }
-function setChips(keys,isles,back){
-  $('chips').innerHTML=(back?'<button class="back" data-back="1">← Islands</button>':'')+keys.map(k=>`<button data-k="${k}">${esc(isles?ISL[k]:REG[k][0])}</button>`).join('');
-  $('chips').scrollLeft=0;
+function pinEl(x,y,cls){
+  const g=mk('g',{class:cls,'data-x':x,'data-y':y},$('over'));
+  mk('path',{d:'M0 0 C-3 -6 -9 -10 -9 -16 A9 9 0 1 1 9 -16 C9 -10 3 -6 0 0Z'},g);mk('circle',{cx:0,cy:-16,r:3.5},g);
+  return g;
 }
-function stats(){$('stats').innerHTML=(learn()?'':'<span class="tm" id="tm">15</span>')+`<span>${st.ok}/${st.n}</span><span>×${st.streak}</span>`}
-const LIMIT=15000;let tRaf=0;
+function scalePins(){const s=upp();svg.querySelectorAll('.pin').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${s*1.3})`))}
+function dropPin(cx,cy){
+  if(!cur||cur.answered)return;
+  const [x,y]=toMap(cx,cy);cur.pin=[x,y];
+  svg.querySelectorAll('.pin.me').forEach(p=>p.remove());pinEl(x,y,'pin me');scalePins();
+  const g=$('guess');g.disabled=false;g.textContent='GUESS';
+}
+
+// ---- timer ----
+let tRaf=0;
 function stopTimer(){cancelAnimationFrame(tRaf);tRaf=0}
 function startTimer(){
-  stopTimer();const bar=$('tbar');bar.hidden=learn();if(learn())return;
+  stopTimer();$('tbar').hidden=learn();$('tm').hidden=learn();if(learn())return;
   cur.deadline=performance.now()+LIMIT;
   const tick=now=>{
     if(!cur||cur.answered)return;
     const left=Math.max(0,cur.deadline-now),low=left<=5000;
-    $('tfill').style.transform=`scaleX(${left/LIMIT})`;bar.classList.toggle('low',low);
-    const tm=$('tm');if(tm){tm.textContent=Math.ceil(left/1000);tm.classList.toggle('low',low)}
-    if(left<=0){cur.auto=!!cur.sel;return finish(cur.sel||null)}
+    $('tfill').style.transform=`scaleX(${left/LIMIT})`;$('tbar').classList.toggle('low',low);
+    $('tm').textContent=Math.ceil(left/1000);$('tm').classList.toggle('low',low);
+    if(left<=0){cur.auto=!!cur.pin;return finish()}
     tRaf=requestAnimationFrame(tick);
   };tRaf=requestAnimationFrame(tick);
 }
-function flash(t){const f=$('flash');$('flashTxt').textContent=t;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
-function phaseIslands(){
-  cur.phase='island';
-  $('cmd').textContent=cur.type==='island'?'WHICH ISLAND?':'WHICH PROVINCE?';
-  setChips(drawMap({kind:'islands'}),true,false);select(null);
-}
-function phaseRegions(isl){
-  cur.phase='region';
-  $('cmd').textContent=`WHERE IN ${ISL[isl].toUpperCase()}?`;
-  setChips(drawMap({kind:'regions',isls:[isl]}),false,cur.type==='all');select(null);
-}
-function newRound(){
-  const type=range,isls=type==='focus'?[focusIsl]:Object.keys(ISL);
-  cur=pickItem(isls);cur.type=type;cur.pre=templateFor(cur).replace('{k}',1+Math.floor(Math.random()*5));cur.answered=false;
-  $('res').hidden=true;$('chips').hidden=false;
-  $('game').classList.remove('ph');$('map').setAttribute('preserveAspectRatio','xMidYMid meet');
-  preloadPhoto(cur.lat,cur.lon);
-  renderQ();
-  if(type==='focus'){phaseRegions(focusIsl);flash(ISL[focusIsl].toUpperCase()+'!')}
-  else{phaseIslands();flash(type==='island'?'ISLAND!':'GO!')}
-  stats();startTimer();
-}
-function select(k){
-  cur.sel=k;
-  $('map').querySelectorAll('.sel').forEach(p=>p.classList.toggle('pick',!!k&&p.dataset.k===k));
-  $('chips').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  const g=$('guess');g.hidden=!k;
-  if(k)g.textContent='GUESS · '+(($('map').dataset.view==='islands')?ISL[k]:REG[k][0]);
-}
-function pick(k){
-  if(!cur||cur.answered)return;
-  if(cur.type==='all'&&cur.phase==='island'&&k!=='bali')return phaseRegions(k);
-  select(k);
-}
-function confirmGuess(){if(cur&&!cur.answered&&cur.sel)finish(cur.sel)}
-// nearest outdoor panorama within 3 km; hidden when there is none or images can't load
-// preload the photo when the round starts; the result screen uses it only if it loaded
+
+// ---- photo ----
 let ph={state:'none',wait:null};
-function preloadPhoto(lat,lon){
+function preloadPhoto(q){
   const img=$('phImg');img.onload=img.onerror=null;img.removeAttribute('src');ph={state:'none',wait:null};
-  if(lat==null||!SV_KEY)return;
+  if(!SV_KEY||!q.pano)return;
   const W=Math.min(innerWidth,620),H=innerHeight*.5,w=640,h=Math.min(640,Math.round(w*H/W));
-  const ll=`${lat},${lon}`,mine=ph;mine.state='loading';
-  const done=st=>{if(ph!==mine)return;mine.state=st;if(mine.wait){const f=mine.wait;mine.wait=null;f()}};
+  const mine=ph;mine.state='loading';
+  const done=s=>{if(ph!==mine)return;mine.state=s;if(mine.wait){const f=mine.wait;mine.wait=null;f()}};
   img.onload=()=>done('ok');img.onerror=()=>done('fail');
-  img.src=`https://maps.googleapis.com/maps/api/streetview?size=${w}x${h}&location=${ll}&radius=3000&source=outdoor&fov=90&pitch=0&return_error_code=true&key=${SV_KEY}`;
-  $('photo').href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll}`;
+  img.src=`https://maps.googleapis.com/maps/api/streetview?size=${w}x${h}&pano=${encodeURIComponent(q.pano)}&heading=${q.heading}&fov=90&pitch=0&return_error_code=true&key=${SV_KEY}`;
+  $('photo').href=`https://www.google.com/maps/@?api=1&map_action=pano&pano=${encodeURIComponent(q.pano)}&heading=${q.heading}`;
 }
-function whenPhoto(cb){
-  if(ph.state!=='loading')return cb();
-  let fired=false;const go=()=>{if(!fired){fired=true;cb()}};
-  ph.wait=go;setTimeout(go,900);
+function whenPhoto(cb){if(ph.state!=='loading')return cb();let f=false;const go=()=>{if(!f){f=true;cb()}};ph.wait=go;setTimeout(go,900)}
+
+// ---- view animation ----
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function animVB(to,ms,done){
+  const from=vb.slice();if(RM){vbSet(to);return done&&done()}
+  const t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/ms),e=ease(t);vbSet(from.map((a,i)=>a+(to[i]-a)*e));t<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);
 }
-function finish(k){
+
+// ---- rounds ----
+function hud(){
+  $('hp').hidden=learn();$('score').hidden=!learn();
+  if(learn()){$('score').textContent=st.n?`${fmt(st.score/st.n)} AVG`:'STUDY';return}
+  $('hpFill').style.transform=`scaleX(${Math.max(0,st.hp)/HP_MAX})`;$('hpTxt').textContent=fmt(Math.max(0,st.hp));
+  $('hp').classList.toggle('low',st.hp<=1500);
+}
+function popDelta(v){const e=document.createElement('span');e.className='dmg'+(v>0?' up':'');e.textContent=(v>0?'+':v<0?'−':'±')+fmt(Math.abs(v));$('side').appendChild(e);setTimeout(()=>e.remove(),1400)}
+function flash(t){const f=$('flash');$('flashTxt').textContent=t;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function newRound(){
+  cur=makeQ(rnd(pool));cur.answered=false;cur.pin=null;
+  $('game').classList.remove('ph');$('res').hidden=true;
+  const g=$('guess');g.hidden=false;g.disabled=true;g.textContent='DROP A PIN';
+  drawBase();
+  requestAnimationFrame(()=>vbSet(fitAspect(home)));
+  renderQ();hud();preloadPhoto(cur);
+  flash(learn()?'GO!':`ROUND ${st.n+1}`);
+  startTimer();
+}
+function finish(){
+  if(!cur||cur.answered)return;
   cur.answered=true;stopTimer();$('guess').hidden=true;
-  $('map').querySelectorAll('.pick').forEach(p=>p.classList.remove('pick'));
-  const tIsl=islOf(cur.region);
-  const res=k==null?'time':cur.type==='island'?(k===tIsl?'ok':'no'):(k===cur.region?'ok':(cur.type==='all'&&islOf(k)===tIsl?'half':'no'));
-  st.n++;if(res==='ok'){st.ok++;st.streak++}else st.streak=0;stats();if($('tm'))$('tm').textContent=Math.max(0,Math.ceil((cur.deadline-performance.now())/1000));
-  const target=cur.type==='island'?tIsl:cur.region;
-  if(cur.type==='all')drawMap({kind:'regions',isls:[...new Set(k?[tIsl,islOf(k)]:[tIsl])]});
-  const svg=$('map');svg.classList.add('done');svg.querySelectorAll('.hov').forEach(p=>p.classList.remove('hov'));
-  svg.querySelectorAll('.sel').forEach(p=>{if(p.dataset.k===target)p.classList.add('ok');else if(p.dataset.k===k)p.classList.add('bad');else p.classList.add('mute')});
+  const A=[cur.lng,cur.lat],[ax,ay]=proj(cur.lng,cur.lat);
+  const d=cur.pin?km(unproj(...cur.pin),A):null;
+  const delta=d==null?-2000:hpDelta(d),pts=d==null?0:points(d);
+  st.n++;if(d!=null)st.dists.push(d);
+  if(learn())st.score+=pts;else{st.hp=Math.min(HP_MAX,st.hp+delta)}
   renderQ();
   $('rname').innerHTML=`<span class="rpre">${ruby(cur.pre,null,TEMPLATE_RULES.has(cur.rule?.id)||cur.region==='aceh')}</span> `+ruby(cur.name,cur.rule&&RX[cur.rule.id]);
-  $('verdict').className='verdict '+res;
-  $('verdict').innerHTML=`<strong>${res==='ok'?'YES!':res==='half'?'CLOSE!':res==='time'?'TIME!':'NOPE.'}</strong><span>${esc(ansName())}</span>`;
+  const big=d==null?'TIME!':d<1?`${Math.round(d*1000)} M`:`${fmt(d)} KM`;
+  const tagTxt=learn()?`${fmt(pts)} PTS`:`${delta>0?'+':delta<0?'−':'±'}${fmt(Math.abs(delta))} HP`;
+  $('verdict').innerHTML=`<strong>${big}</strong><em class="${(learn()?pts>=4500:delta>=0)?'up':''}">${tagTxt}</em><span>${esc(REG[cur.region][0])}</span>`;
   const L=[];
-  if(cur.kab){
-    L.push(`<span class="chipk">${ruby(cur.kind==='k'?'Kabupaten':'Kota')}</span>${ruby(cur.name)} ${cur.kind==='k'?'현':'시'} · ${REGKO[cur.region]}`);
-    L.push('패턴 없음 (암기)');
-  }else{
-    L.push(`<span class="chipk">${patHTML(cur.rule)}</span>${esc(cur.rule.meaning)}`);
-    L.push(esc(cur.rule.where));
-    const ex=cur.extra.match(/^(Kab\.|Kota) (.+)$/);
-    L.push(cur.level==='v'?`${ruby(cur.name)} · ${ruby(cur.extra)} 군의 마을`
-      :`${ruby(cur.name)} · ${ex?ruby(ex[2])+(ex[1]==='Kota'?' 시':' 현'):ruby(cur.extra)}의 군`);
+  if(cur.kabq){L.push(`<span class="chipk">${ruby(cur.kind==='k'?'Kabupaten':'Kota')}</span>${ruby(cur.name)} ${cur.kind==='k'?'현':'시'} · ${REGKO[cur.region]}`);L.push('패턴 없음 (암기)')}
+  else{
+    L.push(`<span class="chipk">${patHTML(cur.rule)}</span>${esc(cur.rule.meaning)}`);L.push(esc(cur.rule.where));
+    L.push(cur.level==='v'?`${ruby(cur.name)} · ${ruby(cur.kec)} 군의 마을`:`${ruby(cur.name)} · ${ruby(cur.kab)} ${cur.kind==='k'?'현':'시'}의 군`);
   }
-  if(res==='half')L.push('섬은 정답, 주는 오답');
-  if(res==='time')L.push('시간 초과 · 정답 공개');
-  if(cur.auto)L.push('시간 종료 · 선택한 답으로 확정');
+  L.push(`사진 위치 · ${ruby(cur.kec)} 군, ${ruby(cur.kab)} ${cur.kind==='k'?'현':'시'}`);
+  if(d==null)L.push('시간 초과 · 핀 없음');
+  if(cur.auto)L.push('시간 종료 · 꽂아둔 핀으로 확정');
   if(REGNOTE[cur.region])L.push(esc(REGNOTE[cur.region]));
   $('explain').innerHTML=L.map(x=>`<p>${x}</p>`).join('');
-  $('chips').hidden=true;
+  const dead=!learn()&&st.hp<=0;$('next').textContent=dead?'RESULTS':'NEXT';
   const me=cur;
   whenPhoto(()=>{
     if(cur!==me)return;
-    const usePh=ph.state==='ok';
-    $('game').classList.toggle('ph',usePh);
-    if(usePh)$('map').setAttribute('preserveAspectRatio','xMidYMid slice');
+    const usePh=ph.state==='ok';$('game').classList.toggle('ph',usePh);
     $('res').hidden=false;
-    reveal(target,k);
+    // answer marker, link line, highlight
+    const over=$('over');
+    svg.querySelector(`.land[data-k="${cur.region}"]`)?.classList.add('ok');
+    if(cur.pin)mk('line',{class:'link',x1:cur.pin[0],y1:cur.pin[1],x2:ax,y2:ay},over);
+    over.appendChild(svg.querySelector('.pin.me')||document.createComment(''));
+    requestAnimationFrame(()=>{
+      let to;
+      if(cur.pin){const x0=Math.min(ax,cur.pin[0]),x1=Math.max(ax,cur.pin[0]),y0=Math.min(ay,cur.pin[1]),y1=Math.max(ay,cur.pin[1]);
+        const w=Math.max(x1-x0,30),h=Math.max(y1-y0,30),pad=.25;to=[(x0+x1)/2-w*(1+pad)/2,(y0+y1)/2-h*(1+pad)/2,w*(1+pad),h*(1+pad)]}
+      else to=[ax-60,ay-40,120,80];
+      to=fitAspect(to);
+      const r=to[2]/80,g=mk('g',{class:'ans'},over);mk('circle',{class:'ring',cx:ax,cy:ay,r:r*2.2},g);mk('circle',{class:'dot',cx:ax,cy:ay,r},g);
+      animVB(to,650,()=>{const rr=upp()*7;g.querySelector('.dot').setAttribute('r',rr);g.querySelector('.ring').setAttribute('r',rr*2.2)});
+    });
+    hud();if(!learn())popDelta(delta);
     $('next').focus({preventScroll:true});
   });
 }
+function gameOver(){
+  const ds=st.dists;$('oRounds').textContent=st.n;
+  $('oAvg').textContent=ds.length?fmt(ds.reduce((a,b)=>a+b,0)/ds.length):'—';
+  $('oBest').textContent=ds.length?fmt(Math.min(...ds)):'—';
+  $('overOv').hidden=false;$('again').focus();
+}
+function start(){
+  Object.assign(st,{n:0,hp:HP_MAX,score:0,dists:[]});
+  pool=learn()&&where!=='all'?D.locs.filter(l=>REG[l[4]][1]===where):D.locs;
+  home=learn()&&where!=='all'?pad(G.bbox[where]):FULL.slice();
+  $('overOv').hidden=true;scene('game');newRound();
+}
+const pad=b=>{const w=b[2]-b[0],h=b[3]-b[1];return [b[0]-w*.06-10,b[1]-h*.06-10,w*1.12+20,h*1.12+20]};
 
+// ---- title ----
+function drawArt(){
+  const s=$('art');s.innerHTML='';s.setAttribute('viewBox','0 20 1330 690');s.setAttribute('preserveAspectRatio','xMidYMin meet');
+  mk('path',{d:G.context,class:'x'},s);
+  Object.entries(G.islands).forEach(([k,d])=>mk('path',{d,class:'i'+(learn()&&where===k?' on':'')},s));
+}
 function syncTitle(){
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===range));
-  $('isles').hidden=range!=='focus';
-  $('isles').innerHTML=FOCUS.map(k=>`<button data-f="${k}" aria-pressed="${k===focusIsl}">${ISL[k]}</button>`).join('');
+  $('range').hidden=!learn();
+  $('isles').innerHTML=[['all','All Indonesia'],...Object.entries(ISL)].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===where}">${n}</button>`).join('');
   if(G)drawArt();
-  try{localStorage.setItem('idn-m',mode);localStorage.setItem('idn-r',range);localStorage.setItem('idn-f',focusIsl)}catch(e){}
+  try{localStorage.setItem('ig-m',mode);localStorage.setItem('ig-w',where)}catch(e){}
 }
 function scene(id){$('title').hidden=id!=='title';$('game').hidden=id!=='game'}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncTitle()});
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=b.dataset.r;syncTitle()});
-$('isles').onclick=e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f){focusIsl=f;syncTitle()}};
-$('start').onclick=()=>{Object.assign(st,{n:0,ok:0,streak:0});stats();scene('game');newRound()};
+$('isles').onclick=e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f){where=f;syncTitle()}};
+$('start').onclick=start;
 $('home').onclick=()=>{stopTimer();scene('title')};
+$('guess').onclick=()=>{if(cur&&cur.pin)finish()};
+$('next').onclick=()=>{if(!learn()&&st.hp<=0)gameOver();else newRound()};
+$('again').onclick=start;$('overHome').onclick=()=>{$('overOv').hidden=true;scene('title')};
 $('openLic').onclick=()=>{$('licOv').hidden=false;$('licOv').querySelector('.dlg').scrollTop=0;$('closeLic').focus({preventScroll:true})};
 const closeLic=()=>{$('licOv').hidden=true};
 $('closeLic').onclick=closeLic;$('licOv').onclick=e=>{if(e.target===$('licOv'))closeLic()};
-$('chips').onclick=e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.back)phaseIslands();else pick(c.dataset.k)};
-const svg=$('map');
-svg.onclick=e=>{if(!cur||cur.answered)return;const k=nearest(e);if(k)pick(k)};
-let hovRaf=0;
-svg.onpointermove=e=>{if(e.pointerType!=='mouse'||hovRaf)return;hovRaf=requestAnimationFrame(()=>{hovRaf=0;
-  const k=cur&&!cur.answered?nearest(e):null;svg.querySelectorAll('.sel').forEach(p=>p.classList.toggle('hov',!!k&&p.dataset.k===k))})};
-svg.onpointerleave=()=>svg.querySelectorAll('.hov').forEach(p=>p.classList.remove('hov'));
-$('next').onclick=newRound;
-$('guess').onclick=confirmGuess;
-addEventListener('resize',()=>{if(cur&&!$('game').hidden)sizeName()});
+addEventListener('resize',()=>{if(cur&&!$('game').hidden){sizeName();if(!cur.answered)vbSet(fitAspect(vb))}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeLic();
-  else if(e.key==='Enter'&&!$('game').hidden&&cur&&!e.repeat){e.preventDefault();cur.answered?newRound():confirmGuess()}
+  else if(e.key==='Enter'&&!$('game').hidden&&cur&&!e.repeat&&$('overOv').hidden){e.preventDefault();cur.answered?$('next').click():(cur.pin&&finish())}
 });
 syncTitle();
-Promise.all([fetch('geo.json').then(r=>r.json()),fetch('items.json').then(r=>r.json())]).then(([g,d])=>{
-  G=g;D=d;
-  Object.keys(ISL).forEach(k=>byIsl[k]={m:{},rules:[],kab:[]});
-  D.items.forEach(x=>{if(!REG[x[3]])return;const g=byIsl[REG[x[3]][1]];(g.m[x[1]]=g.m[x[1]]||[]).push(x)});
-  D.kab.forEach(k=>{if(REG[k[2]])byIsl[REG[k[2]][1]].kab.push(k)});
-  Object.values(byIsl).forEach(g=>g.rules=Object.values(g.m));
-  drawArt();const s=$('start');s.disabled=false;s.textContent='START';
+Promise.all([fetch('geo.json').then(r=>r.json()),fetch('locs.json').then(r=>r.json())]).then(([g,d])=>{
+  G=g;D=d;drawArt();const s=$('start');s.disabled=false;s.textContent='START';
 }).catch(err=>{$('start').textContent='COULD NOT LOAD';console.error(err)});
 }
 </script>
