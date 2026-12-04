@@ -224,6 +224,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card .tip{margin-top:4px;border-top:2px dashed #ddd;padding-top:4px;font:400 12.5px/1.5 'Gothic A1',system-ui,sans-serif;color:#444}
 .card .tip>b:first-child{font:400 12px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
 .card .tip b{font-weight:800}
+.card .tip small{font-size:inherit;color:#888}
 .card.notip .tip{display:none}
 .card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
 .card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
@@ -419,7 +420,9 @@ const WORDS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',T
  Hulu:'상류',Hilir:'하류',Ulu:'상류(Hulu)',Ilir:'하류(Hilir)',Sungai:'강',Muara:'강어귀',Kuala:'강어귀',Tanjung:'곶',Teluk:'만',Pulau:'섬',Kepulauan:'제도',
  Pesisir:'해안',Pantai:'해변',Laut:'바다',Tanah:'땅',Gunung:'산',Bukit:'언덕',Batu:'돌',Air:'물',Banyu:'물(자와어)',Danau:'호수',
  Lebak:'저지대',Padang:'들판',Rawa:'늪',Kota:'도시',Baru:'새',Lama:'옛',Raya:'큰',Besar:'큰',Kecil:'작은',Tinggi:'높은',Mas:'금',
- 'Lima Puluh':'50',Seribu:'천(1000)',Tiga:'3',Dua:'2'};
+ 'Lima Puluh':'50',Seribu:'천(1000)'};
+// where each word shows up in real village/district/regency names (tools/wordwhere.py)
+const WHERE={"Utara":"도 안의 위치","Selatan":"도 안의 위치","Timur":"도 안의 위치","Barat":"도 안의 위치","Tengah":"도 안의 위치","Tenggara":"도 안의 위치","Barat Daya":"도 안의 위치","Timur Laut":"도 안의 위치","Hulu":"칼리만탄 · 수마트라에 많음","Hilir":"칼리만탄 · 수마트라에 많음","Ulu":"수마트라 · 칼리만탄에 많음","Ilir":"남수마트라 · 동칼리만탄 · 잠비에 많음","Sungai":"수마트라 · 칼리만탄에 많음","Muara":"수마트라 · 칼리만탄에 많음","Kuala":"아체 · 리아우 · 서칼리만탄에 많음","Tanjung":"수마트라 · 자바에 많음","Teluk":"수마트라 · 칼리만탄에 많음","Pulau":"수마트라에 많음","Kepulauan":"전국 공통","Pesisir":"리아우 · 중부 술라웨시 · 람풍에 많음","Pantai":"전국 공통","Laut":"수마트라 · 칼리만탄에 많음","Tanah":"수마트라 · 칼리만탄에 많음","Gunung":"수마트라 · 자바에 많음","Bukit":"수마트라 · 칼리만탄에 많음","Batu":"전국 공통","Air":"븡쿨루 · 남수마트라 · 리아우에 많음","Banyu":"중부 자바 · 동부 자바 · 서자바에 많음","Danau":"수마트라 · 칼리만탄에 많음","Lebak":"반텐 · 서자바 · 중부 자바에 많음","Padang":"수마트라에 많음","Rawa":"수마트라 · 자바에 많음","Kota":"수마트라 · 칼리만탄에 많음","Baru":"수마트라 · 칼리만탄에 많음","Lama":"수마트라에 많음","Raya":"수마트라 · 칼리만탄에 많음","Besar":"수마트라 · 칼리만탄에 많음","Kecil":"수마트라 · 칼리만탄에 많음","Tinggi":"수마트라에 많음","Mas":"수마트라에 많음"};
 // names shared by several regencies: an island, river or region; one name covers a whole cluster.
 // Used on regency names only: the same word in a district name elsewhere (Way Serdang in Lampung) would mislead.
 const ANCHOR={Aceh:'아체(도)',Lampung:'람풍(도)',Bengkulu:'븡쿨루(도)',Lombok:'롬복섬',Sumbawa:'숨바와섬',Sumba:'숨바섬',Flores:'플로레스섬',
@@ -560,6 +563,9 @@ function makeQ(L){
   const seen=new Set();q.gloss=[];
   [q.shown.kab&&kab,q.shown.kec&&kec,q.shown.desa&&desa,...(txt.includes('Dapil')?nb:[])].filter(Boolean)
     .forEach(nm=>glossOf(nm,nm===kab).forEach(([w,m])=>{if(!seen.has(w)){seen.add(w);q.gloss.push([w,m])}}));
+  // a word already explained by a placename pattern on this sign is not repeated as a tip
+  const pr=[q.kabRule,q.desaRule,q.kecRule].filter(Boolean).map(r=>RX[r.id]).filter(Boolean);
+  q.gloss=q.gloss.filter(([w])=>!pr.some(rx=>new RegExp(rx.source,'i').test(w)&&rx.source.includes(w)));
   return q;
 }
 function cluesOf(q){
@@ -779,7 +785,7 @@ function finish(){
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
   const clue=cur.clues.length?cur.clues.slice(0,3).map(c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span></div>`).join('')
     :`<div class="cl"><span>지역 단서 없음</span></div>`;
-  const tip=cur.gloss.length?cur.gloss.map(([w,m])=>`<b>${esc(w)}</b> ${esc(m)}`).join(' · '):rnd(TIPS);
+  const tip=cur.gloss.length?cur.gloss.map(([w,m])=>`<b>${esc(w)}</b> ${esc(m)}`+(WHERE[w]&&!ANCHOR[w]?` <small>${esc(WHERE[w])}</small>`:'')).join('<br>'):rnd(TIPS);
   $('clue').innerHTML=sign+clue+`<div class="tip"><b>TIP</b> ${tip}</div>`;
   const dead=!learn()&&st.hp<=0;$('next').textContent=dead?'RESULTS':'NEXT';
   $('res').hidden=false;
