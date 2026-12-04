@@ -564,7 +564,7 @@ function cluesOf(q){
   const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
   if(s.kab){const r=q.kabRule,kk=q.kind==='k'?'군':'시';
     const bits=r?[`${r.pat.replace(/ · /g,'/')}: ${r.meaning}`]:[];
-    c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${kk}`+(bits.length?` · ${bits.join(' · ')}`:''),hint:`${kk} 이름`+(bits.length?` · ${bits.join(' · ')}`:'')})}
+    c.push({rid:r&&r.id,k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${kk}`+(bits.length?` · ${bits.join(' · ')}`:''),hint:`${kk} 이름`+(bits.length?` · ${bits.join(' · ')}`:'')})}
   if(s.prov){const ab=s.prov===P[1];
     if(s.kab&&!ab){}// the regency line already names the province
     else if(s.kab)c[0].ko+=` · ${s.prov} = ${P[0]}`;
