@@ -7,15 +7,13 @@
 .score strong small{font-size:.45em;margin-left:4px}
 #game.ph .score strong{font-size:clamp(40px,11vw,54px)}
 #game.ph .where h3{font-size:clamp(22px,6vw,28px)}
-.score .meter{flex:1;padding-bottom:4px}
-.meter .lbl{display:flex;justify-content:space-between;font:400 15px/1 Anton,sans-serif;letter-spacing:.03em;margin-bottom:5px}
-.meter .lbl em{font-style:normal;background:var(--ink);color:#fff;padding:2px 6px}
-.meter .lbl em.up{background:var(--yel);color:var(--ink)}
-.bar{height:16px;background:var(--deep);border:2px solid #fff;border-radius:6px;position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0;transform-origin:left}
-.bar .ghost{background:#fff;transition:transform .8s cubic-bezier(.3,.7,.2,1) .5s}
-.bar .fill{background:var(--ink);transition:transform .4s ease-out .15s}
-.bar.heal .fill{background:var(--yel)}
+.dmg{margin-left:auto;align-self:center;font:400 26px/1 Anton,sans-serif;font-style:normal;background:var(--ink);color:#fff;padding:6px 10px;letter-spacing:.02em;white-space:nowrap}
+.dmg.up{background:var(--yel);color:var(--ink)}
+/* hidden until the distance has counted up, then stamped in */
+.dmg:not(.shown){visibility:hidden}
+.dmg.shown{animation:slam .26s ease-out both}
+/* the copy that flies to the HP bar */
+.dmg.flying{position:fixed;z-index:30;margin:0;pointer-events:none;will-change:transform}
 .where{border-top:2px solid rgb(255 255 255/.35);padding-top:8px}
 .where h3{font:400 clamp(24px,7vw,32px)/1 Anton,sans-serif;text-transform:uppercase}
 .where p{font:400 14px/1.9 'Gothic A1',system-ui,sans-serif;opacity:.92}

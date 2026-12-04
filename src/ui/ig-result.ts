@@ -1,9 +1,10 @@
 import { html, nothing } from 'lit';
 import type { World } from '../data/world';
 import type { Question } from '../game/question';
-import { HP_MAX, POINTS_MAX } from '../game/scoring';
 import type { RoundResult } from '../game/session';
-import { countUp, fmt } from '../lib/format';
+import { countUp, fmt, reducedMotion } from '../lib/format';
+
+const COUNT_MS = 500, POP_MS = 260;
 import { LightElement } from './base';
 import { chip, regionTag, ruby, segments } from './text';
 
@@ -51,26 +52,17 @@ export class IgResult extends LightElement {
 
   private get metas() { return this.q?.clues.filter(c => c.kind === 'meta') ?? [] }
 
-  private bars() {
-    const { result: r, learn } = this;
-    const before = learn ? 0 : Math.max(0, r!.hpBefore) / HP_MAX;
-    const after = learn ? r!.points / POINTS_MAX : Math.max(0, r!.hpAfter) / HP_MAX;
-    return { before, after };
-  }
-
-  /** The numbers count up and the bar moves once the answer has landed on the map. */
-  play() {
-    const r = this.result!, { before, after } = this.bars();
-    const km = this.querySelector('#km')!, bar = this.querySelector('#rbar')!;
-    const fill = bar.querySelector<HTMLElement>('.fill')!, ghost = bar.querySelector<HTMLElement>('.ghost')!;
+  /** Once the answer has landed: the distance counts up, then turns into the damage (or points)
+   * chip. Resolves with the chip, which the game sends flying to the HP bar (or the average). */
+  async play(): Promise<HTMLElement> {
+    const r = this.result!, km = this.querySelector('#km')!, chip = this.querySelector<HTMLElement>('#dmg')!;
+    const ms = reducedMotion() ? 0 : COUNT_MS;
     if (r.km == null) km.textContent = 'TIME';
-    else countUp(km, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), 500, fmt);
-    fill.style.transform = `scaleX(${after})`;
-    ghost.style.transform = `scaleX(${Math.max(before, after)})`;
-    if (!this.learn) {
-      setTimeout(() => { ghost.style.transform = `scaleX(${after})` }, 200);
-      countUp(this.querySelector('#hpNow')!, Math.max(0, r.hpAfter), 700, fmt);
-    }
+    else countUp(km, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), ms, fmt);
+    await new Promise(done => setTimeout(done, ms));
+    chip.classList.add('shown');
+    await new Promise(done => setTimeout(done, reducedMotion() ? 0 : POP_MS));
+    return chip;
   }
 
   /** Shrinks the card's type when the clues overflow; past that the card scrolls and NEXT stays put. */
@@ -95,16 +87,12 @@ export class IgResult extends LightElement {
     const unit = r.km == null ? '' : r.km < 1 ? 'M' : 'KM';
     const good = learn ? r.points >= 4500 : r.delta >= 0;
     const tag = learn ? `${fmt(r.points)} PTS` : `${r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±'}${fmt(Math.abs(r.delta))}`;
-    const { before } = this.bars();
     const on = (z: string) => this.active === z ? 'tap on' : 'tap';
     return html`
       <section class="res" id="res" aria-live="polite" @click=${this.tap}>
         <div class="score" id="scoreRow">
           <strong><span id="km">${r.km == null ? 'TIME' : '0'}</span><small>${unit}</small></strong>
-          <div class="meter">
-            <div class="lbl"><span>${learn ? 'SCORE' : 'HP'} <span id="hpNow">${learn ? fmt(r.points) : fmt(Math.max(0, r.hpBefore))}</span>${learn ? ' / 5,000' : ''}</span><em class=${good ? 'up' : ''}>${tag}</em></div>
-            <div class="bar ${!learn && r.delta > 0 ? 'heal' : ''}" id="rbar"><i class="ghost" style="transform:scaleX(${before})"></i><i class="fill" style="transform:scaleX(${before})"></i></div>
-          </div>
+          <em id="dmg" class=${good ? 'dmg up' : 'dmg'}>${tag}</em>
         </div>
         <div class="where" id="whereBox">
           <h3><span class=${on('prov')} data-z="prov">${world.regionName(place.region)}</span></h3>

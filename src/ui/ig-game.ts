@@ -4,7 +4,7 @@ import type { World } from '../data/world';
 import type { Question } from '../game/question';
 import { HP_MAX, ROUND_MS } from '../game/scoring';
 import type { RoundResult, Session } from '../game/session';
-import { fmt } from '../lib/format';
+import { fmt, reducedMotion } from '../lib/format';
 import { project, WHOLE_MAP, type Point, type ViewBox } from '../lib/geo';
 import { MapView } from '../map/map-view';
 import { LightElement } from './base';
@@ -25,6 +25,7 @@ export class IgGame extends LightElement {
   static properties = {
     world: { attribute: false }, active: { type: Boolean },
     q: { state: true }, result: { state: true }, pin: { state: true }, photo: { state: true }, loading: { state: true },
+    average: { state: true },
   };
   declare world: World;
   /** the scene is on screen */
@@ -34,6 +35,8 @@ export class IgGame extends LightElement {
   declare pin: Point | null;
   declare photo: boolean;
   declare loading: boolean;
+  /** study mode: the average on the pill, updated when the points land on it */
+  declare average: number | null;
 
   private session: Session | null = null;
   private map!: MapView;
@@ -52,6 +55,7 @@ export class IgGame extends LightElement {
     this.photo = false;
     this.loading = true;
     this.active = false;
+    this.average = null;
   }
 
   private get learn() { return this.session?.learn ?? false }
@@ -74,6 +78,7 @@ export class IgGame extends LightElement {
     this.session = session;
     this.home = home;
     this.setHP(session.hp, true);
+    this.average = null;
     this.prefetch();
     await this.next!.photo;
   }
@@ -131,9 +136,12 @@ export class IgGame extends LightElement {
     this.querySelector<HTMLElement>('#next')?.focus({ preventScroll: true });
     this.fitView = await this.map.showAnswer(project(q.place.lng, q.place.lat), this.pin, q.place.region);
     if (this.result !== r) return;   // already moved on
-    this.resultPanel.play();
-    if (!s.learn) { this.setHP(r.hpAfter); this.hitFX(r.delta) }
-    this.requestUpdate();
+    // the damage (or points) flies from the result to the HP bar (or the average) and lands there
+    const chip = await this.resultPanel.play();
+    await this.fly(chip, this.querySelector<HTMLElement>(s.learn ? '#score' : '#hp')!);
+    if (this.result !== r) return;
+    if (s.learn) this.average = s.average;
+    else { this.setHP(r.hpAfter); this.hitFX(r.delta) }
   }
 
   private onNext() {
@@ -209,14 +217,26 @@ export class IgGame extends LightElement {
       fx.className = 'fx hit';
       game.classList.remove('shake'); void game.offsetWidth; game.classList.add('shake');
     } else if (delta > 0) fx.className = 'fx heal';
-    const hr = hp.getBoundingClientRect(), gr = game.getBoundingClientRect(), f = document.createElement('span');
-    f.className = 'float' + (delta > 0 ? ' up' : '');
-    f.textContent = (delta > 0 ? '+' : delta < 0 ? '−' : '±') + fmt(Math.abs(delta));
-    f.style.left = `${hr.left - gr.left + hr.width / 2}px`;
-    f.style.top = `${hr.bottom - gr.top + 6}px`;
-    game.appendChild(f);
-    setTimeout(() => f.remove(), 1500);
     hp.classList.toggle('heal', delta > 0);
+  }
+
+  /** Sends a copy of `from` in an arc onto `to`. */
+  private fly(from: HTMLElement, to: HTMLElement): Promise<void> {
+    if (reducedMotion()) return Promise.resolve();
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    const copy = from.cloneNode(true) as HTMLElement;
+    copy.removeAttribute('id');
+    copy.classList.add('flying');
+    Object.assign(copy.style, { left: `${a.left}px`, top: `${a.top}px` });
+    document.body.appendChild(copy);
+    from.style.visibility = 'hidden';
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const flight = copy.animate([
+      { transform: 'translate(0,0) scale(1)' },
+      { transform: `translate(${dx * .35}px,${dy * .35 - 50}px) scale(1.3)`, offset: .4 },
+      { transform: `translate(${dx}px,${dy}px) scale(.7)` },
+    ], { duration: 560, easing: 'cubic-bezier(.45,0,.8,.6)' });
+    return flight.finished.then(() => { copy.remove(); from.style.visibility = '' });
   }
 
   private flash(text: string) {
@@ -246,7 +266,7 @@ export class IgGame extends LightElement {
   }
 
   render() {
-    const { q, result, learn } = this, s = this.session, on = learn || !!result;
+    const { q, result, learn } = this, on = learn || !!result;
     const guess = this.loading ? 'LOADING…' : this.pin ? 'GUESS' : 'TAP THE MAP';
     const cls = ['scene', this.photo ? 'ph' : '', result ? 'done' : ''].filter(Boolean).join(' ');
     return html`
@@ -260,7 +280,7 @@ export class IgGame extends LightElement {
               <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">5,000</span></b>
             </div>
             <span class="tm" id="tm" ?hidden=${learn}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b class="mono" id="tmTxt"></b></span>
-            <span class="pill" id="score" ?hidden=${!learn}>${s && s.rounds ? `AVG ${fmt(s.average)}` : 'STUDY'}</span>
+            <span class="pill" id="score" ?hidden=${!learn}>${this.average != null ? `AVG ${fmt(this.average)}` : 'STUDY'}</span>
           </div>
           <div class="cap" id="cap">
             <div class="sign"><p class="pre" id="pre">${q ? segments(q.pre, on, q.clues) : null}</p><p class="name" id="name">${q ? segments(q.main, on, q.clues) : null}</p></div>
