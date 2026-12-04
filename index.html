@@ -412,7 +412,34 @@ function unitOf(q){
   if(q.region==='bali')return {v:'Desa Adat',head:'Perbekel',kec:'Kec.',k:'bali'};
   return u;
 }
-const DIRS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',Daya:'남서(Barat Daya)',Laut:'북동(Timur Laut)',Hulu:'상류',Hilir:'하류'};
+// Indonesian words that recur in regency names; reading them turns a name into a description
+const WORDS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',Tenggara:'남동','Barat Daya':'남서','Timur Laut':'북동',
+ Hulu:'상류',Hilir:'하류',Sungai:'강',Muara:'강어귀',Kuala:'강어귀',Tanjung:'곶',Teluk:'만',Pulau:'섬',Kepulauan:'제도',
+ Pesisir:'해안',Pantai:'해변',Laut:'바다',Tanah:'땅',Gunung:'산',Bukit:'언덕',Batu:'돌',Air:'물',Banyu:'물(자와어)',Danau:'호수',
+ Lebak:'저지대',Padang:'들판',Rawa:'늪',Kota:'도시',Baru:'새',Lama:'옛',Raya:'큰',Besar:'큰',Kecil:'작은',Tinggi:'높은',Mas:'금',
+ 'Lima Puluh':'50',Seribu:'천(1000)',Tiga:'3',Dua:'2'};
+// names shared by several regencies: an island, river or region; one name covers a whole cluster
+const ANCHOR={Aceh:'아체(도)',Lampung:'람풍(도)',Bengkulu:'븡쿨루(도)',Lombok:'롬복섬',Sumbawa:'숨바와섬',Sumba:'숨바섬',Flores:'플로레스섬',
+ Timor:'티모르섬',Nias:'니아스섬',Bangka:'방카섬',Belitung:'블리퉁섬',Halmahera:'할마헤라섬',Buton:'부톤섬',Muna:'무나섬',Selayar:'슬라야르섬',
+ Bintan:'빈탄섬',Karimun:'카리문섬',Lingga:'링가 제도',Natuna:'나투나 제도',Anambas:'아남바스 제도',Simeulue:'시믈루에섬(아체)',Mentawai:'믄타와이 제도(서수마트라)',
+ Sangihe:'상이헤 제도(북술라웨시)',Talaud:'탈라우드 제도(북술라웨시)',Banggai:'방가이(중부 술라웨시 동부)',Minahasa:'미나하사(북술라웨시)',
+ 'Bolaang Mongondow':'볼랑몽온도우(북술라웨시)',Toraja:'토라자(남술라웨시 북부)',Tapanuli:'타파눌리(북수마트라)',Serdang:'스르당(북수마트라 동해안)',
+ Kutai:'쿠타이(동칼리만탄)',Barito:'바리토강(칼리만탄 남부)',Kapuas:'카푸아스강(서·중부 칼리만탄)',Musi:'무시강(남수마트라)',Ogan:'오간강(남수마트라)',
+ Komering:'코므링강(남수마트라)',Indragiri:'인드라기리강(리아우)',Rokan:'로칸강(리아우)',Kampar:'캄파르강(리아우)','Batang Hari':'바탕하리강(잠비)',
+ Konawe:'코나웨(남동 술라웨시)',Kolaka:'콜라카(남동 술라웨시)',Mamuju:'마무주(서술라웨시)',Manggarai:'망가라이(플로레스 서부)',
+ Pasaman:'파사만(서수마트라)',Solok:'솔록(서수마트라)',Gayo:'가요 고원(아체)',Kotawaringin:'코타와링인(중부 칼리만탄)'};
+function glossOf(name){
+  const w=name.split(/[\s-]+/),out=[];
+  for(let i=0;i<w.length;i++){
+    const two=w[i]+' '+(w[i+1]||'');
+    if(ANCHOR[two]){out.push(`${two}=${ANCHOR[two]}`);i++;continue}
+    if(ANCHOR[w[i]]){out.push(`${w[i]}=${ANCHOR[w[i]]}`);continue}
+    if(WORDS[two]){out.push(`${two}=${WORDS[two]}`);i++;continue}
+    if(WORDS[w[i]])out.push(`${w[i]}=${WORDS[w[i]]}`);
+    else{const m=['Banyu','Batu','Kota','Gunung','Tanah','Padang','Sungai','Muara','Kuala','Tanjung'].find(k=>w[i].startsWith(k)&&w[i].length>k.length+2);if(m)out.push(`${m}=${WORDS[m]}`)}
+  }
+  return out;
+}
 const MOSQ=['Al-Ikhlas','Al-Huda','Nurul Iman','Baitul Rahman','Al-Muttaqin','Nurul Huda','Al-Falah','At-Taqwa','Baiturrahim','Al-Hidayah','Darussalam','Al-Amin','Al-Furqon','Nurul Falah'];
 const CHURCH=['Imanuel','Bethel','Efata','Sion','Getsemani','Elim','Pniel','Maranatha'];
 const SAINT=['Santo Yosef','Santo Paulus','Santo Petrus','Santa Maria','Santo Mikael'];
@@ -492,7 +519,8 @@ function makeQ(L){
   q.parts=parts;q.desaRule=desaRule;q.kecRule=C&&kPat?D.rules[kPat[1]]:null;
   // segments
   const KK=kind==='k'?'Kab.':'Kota',KF=kind==='k'?'Kabupaten':'Kota';
-  const sKab=(long)=>[[`${long?KF:KK} ${kab}`,true]];
+  const kr=D.kabRule&&D.kabRule[reg]!=null?D.rules[D.kabRule[reg]]:null;q.kabRule=kr;
+  const sKab=(long)=>[[`${long?KF:KK} ${kab}`,true,kr&&RX[kr.id]]];
   const sProv=()=>provTxt?[[provTxt,true]]:[];
   const sDesa=bare=>desa?[...(bare?[]:[[u.v,!!u.k]]),[desa,false,desaRule&&RX[desaRule.id]]]:[];
   const sKec=()=>C?[[u.kec,u.kec==='Kapanewon'],[kec,false,q.kecRule&&RX[q.kecRule.id]]]:[];
@@ -530,8 +558,9 @@ function makeQ(L){
 }
 function cluesOf(q){
   const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
-  if(s.kab){const dir=q.kab.split(/[\s-]/).filter(w=>DIRS[w]);
-    c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${q.kind==='k'?'군':'시'} (암기)`+(dir.length?` · 이름 속 ${dir.map(w=>`${w}=${DIRS[w]}`).join(', ')}`:''),hint:`${q.kind==='k'?'군':'시'} 이름 (암기)`})}
+  if(s.kab){const g=glossOf(q.kab),r=q.kabRule,kk=q.kind==='k'?'군':'시';
+    const bits=[...(g.length?[g.join(', ')]:[]),...(r?[`${r.pat.replace(/ · /g,'/')}: ${r.meaning}`]:[])];
+    c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${kk}`+(bits.length?` · ${bits.join(' · ')}`:' (암기)'),hint:`${kk} 이름`+(bits.length?` · ${bits.join(' · ')}`:' (암기)')})}
   if(s.prov){const ab=s.prov===P[1];
     if(s.kab&&!ab){}// the regency line already names the province
     else if(s.kab)c[0].ko+=` · ${s.prov} = ${P[0]}`;

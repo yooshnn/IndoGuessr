@@ -58,3 +58,25 @@ for loc in L['locs']:
 json.dump(L, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('locs', len(L['locs']), 'no kec entry', miss,
       'with nb', sum(1 for l in L['locs'] if l[12]), 'with vs', sum(1 for l in L['locs'] if l[11]))
+
+# regency names read like place names too: tag the first pattern rule valid for the regency's region
+rule_ids = [r['id'] for r in L['rules']]
+kab_rule = {}
+for loc in L['locs']:
+    reg, kab = loc[5], loc[6]
+    if str(reg) in kab_rule:
+        continue
+    rg = ns['region_of'](reg)
+    for R in ns['RULES']:
+        if R['id'] in UNIT or rg not in (R['regions'] or ()):
+            continue
+        try:
+            hit = R['test'](kab.upper(), reg)
+        except Exception:
+            hit = False
+        if hit:
+            kab_rule[str(reg)] = rule_ids.index(R['id'])
+            break
+L['kabRule'] = kab_rule
+json.dump(L, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('regencies with a pattern', len(kab_rule), sorted({L['locs'][0][6]}) and [k for k in list(kab_rule)[:0]])
