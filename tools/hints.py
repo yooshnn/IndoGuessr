@@ -33,7 +33,7 @@ PATTERNS = [  # id, language, words
     ('batak2', '바탁어', [word('Julu', '위쪽'), word('Jae', '아래쪽'), word('Nauli', '아름다운'),
                          word('Tonga', '가운데'), word('Pardomuan', '만나는 곳')]),
     ('karo', '카로·시말룽운어', [word('Lau', '물'), word('Bah', '물')]),
-    ('nias', '니아스어', [('Hili-', '언덕 · Hilir 제외', r'^HILI(?!R)')]),
+    ('nias', '니아스어', [('Hili-', '언덕 (Hilir 제외)', r'^HILI(?!R)')]),
     ('aceh', '아체어', [word('Alue', '개울'), word('Blang', '들판'), word('Buket', '언덕'), word('Seuneubok', '개간지'),
                       word('Lhok', '만·깊은 곳'), word('Krueng', '강'), word('Cot', '언덕'), word('Meunasah', '마을 기도소')]),
     ('minang', '미낭어', [word('Koto', '마을'), word('Gadang', '큰'), word('Kampuang', '마을')]),
@@ -41,12 +41,12 @@ PATTERNS = [  # id, language, words
     ('renah', '잠비 말레이어', [word('Renah', '강가 단구')]),   # KBBI: a terrace a few metres high along a river
     ('pematang', '말레이어', [word('Pematang', '둔덕·논둑'), word('Tebing', '벼랑')]),
     ('way', '람풍어', [word('Way', '강')]),
-    ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 · 지명 맨 앞일 때', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁')]),
+    ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 (지명 맨 앞일 때)', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁')]),
     ('ci', '순다어', [stem('Ci-', '물', r'(CI|TJI)(?=[A-Z])')]),
     ('sunda', '순다어', [stem('Bojong', '곶·돌출지', r'BOJONG'), stem('Ranca', '늪', r'RANCA'), stem('Curug', '폭포', r'CURUG'),
                        stem('Leuwi', '깊은 웅덩이', r'LEUWI'),
                        stem('Sirna-', '사라진', r'SIRNA')]),
-    ('jawa_ng', '자와어', [stem('Ng-', '비음 첫소리 · Ngg·Ngk 제외', r'NG(?![GK])(?=[A-Z])'), stem('Tl- · Ml-', '자음 겹친 첫소리', r'(TL|ML)'),
+    ('jawa_ng', '자와어', [stem('Ng-', '비음 첫소리 (Ngg·Ngk 제외)', r'NG(?![GK])(?=[A-Z])'), stem('Tl- · Ml-', '자음 겹친 첫소리', r'(TL|ML)'),
                          stem('Kedung', '깊은 웅덩이', r'KEDUNG')]),
     ('jawa_o', '자와어', [stem('Suko-', '기쁨', r'SUKO'), stem('Wono-', '숲', r'WONO'), stem('Mojo-', '마자나무 열매', r'MOJO'),
                         stem('Purwo-', '처음', r'PURWO'), ('-rejo · -harjo', '번영', r'(REJO|HARJO)\b')]),
@@ -67,7 +67,7 @@ PATTERNS = [  # id, language, words
     ('bonto', '마카사르어', [stem('Bonto', '언덕', r'BONTO')]),
     ('bugis', '부기스어', [('Patt- · Matt- · Pall- · Lapp-', '겹자음 접두사', r'^(PATT|MATT|PALL|LAPP)')]),
     ('dbl', '부기스·마카사르어', [('cc · bb · pp', '겹자음 (단어 안)', r'(?<=[A-Z])(CC|BB|PP)')]),
-    ('toraja', '토라자어', [('Lembang', '마을 · 뒤에 이름이 이어질 때', W + r'LEMBANG\s'), stem('Rante', '평지·의례장', r'RANTE')]),
+    ('toraja', '토라자어', [('Lembang', '마을 (뒤에 이름이 이어질 때)', W + r'LEMBANG\s'), stem('Rante', '평지·의례장', r'RANTE')]),
     # Gorontalo: old final consonants gained -o and b before u became h, so words with Hu that end in o
     # (Noorduyn, Sound changes in the Gorontalo language; Usup 1986)
     ('gor_sound', '고론탈로어 소리', [('Hu…o', 'Hu가 들어가고 o로 끝남', r'\b[A-Z]*HU[A-Z]*O\b'),
@@ -76,7 +76,7 @@ PATTERNS = [  # id, language, words
     ('gor_du', '고론탈로 지명', [('Dula- · Dulo- · Dutu-', '첫소리', r'^DU(LA|LO|TU)')]),
     ('gor_mol', '고론탈로·북술라웨시 지명', [('Mol-', '첫소리', r'^MOL')]),
     ('sultra_lalo', '남동술라웨시 지명', [stem('Lalo-', '첫소리', r'LALO')]),
-    ('sultra_lamo', '남동술라웨시 지명', [stem('Lamo-', '첫소리 · 붙여 쓴 것만', r'LAMO(?=[A-Z])')]),
+    ('sultra_lamo', '남동술라웨시 지명', [stem('Lamo-', '첫소리 (붙여 쓴 것만)', r'LAMO(?=[A-Z])')]),
     ('sultra', '톨라키·무나어', [stem('Puu-', '밑동·근원', r'PUU'), stem('Wawo-', '위쪽', r'WAWO')]),
 ]
 # everyday words; most are spread everywhere and get dropped by the score, which is the point
