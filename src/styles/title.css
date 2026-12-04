@@ -1,13 +1,9 @@
-/* Title scene: hero map, mode switch, area picker button, START */
+/* Title scene: hero map, area picker button, PLAY (opens the medals in place) and STUDY */
 #title .hero{flex:1;min-height:190px;background:var(--red);color:#fff;position:relative;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 #title .hero svg{position:absolute;inset:8% -6% 22% -6%;width:112%;height:70%}
 #title .hero .i{fill:#fff}#title .hero .x{fill:var(--deep)}#title .hero .on{fill:var(--ink)}
 #title h1{position:relative;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
 #title .lic{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
-.modes{display:grid;grid-template-columns:1fr 1fr;border-bottom:5px solid var(--ink)}
-.modes button{padding:12px 14px;text-align:start;font:400 30px/1 Anton,sans-serif;text-transform:uppercase;min-height:66px}
-.modes button+button{border-left:5px solid var(--ink)}
-.modes [aria-pressed=true]{background:var(--ink);color:#fff}
 .range{display:flex;align-items:center;gap:10px;width:100%;border-bottom:3px solid var(--ink);padding:12px 14px;min-height:54px;text-align:start}
 .range>span:first-child{font:400 17px/1 Anton,sans-serif;text-transform:uppercase}
 .range #whereSum{flex:1;font:400 17px/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--red);text-align:end}
@@ -23,5 +19,30 @@
 .isles{display:flex;flex-wrap:wrap;gap:6px}
 .isles button{border:3px solid var(--ink);border-radius:999px;padding:6px 13px;font:400 16px Anton,sans-serif;text-transform:uppercase;min-height:40px}
 .isles button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.start{flex:none;background:var(--red);color:#fff;font:400 34px/1 Anton,sans-serif;letter-spacing:.04em;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:5px solid var(--ink)}
-.start:disabled{opacity:.6}
+
+/* the go panel: PLAY | STUDY; PLAY pushes STUDY out and the medal rows grow in below it */
+.go{flex:none;border-top:5px solid var(--ink);background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.gobar{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .32s cubic-bezier(.3,0,.2,1)}
+.go.shown .gobar{grid-template-columns:1fr 0fr}
+.gobar button{font:400 34px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:20px 16px;min-height:78px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;gap:10px}
+.gobar .play{background:var(--red);color:#fff}
+.gobar .study{background:var(--white);color:var(--ink);border-left:5px solid var(--ink);transition:border-width .32s,padding .32s}
+.go.shown .study{border-left-width:0;padding-inline:0}
+.gobar svg{width:26px;height:26px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s}
+.go.shown .gobar svg{transform:rotate(180deg)}
+.gobar button:disabled{opacity:.55;cursor:default}
+.medals{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.3,0,.2,1)}
+.go.shown .medals{grid-template-rows:1fr}
+.medals>div{overflow:hidden}
+.medal{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;min-height:64px;background:var(--white);border-top:3px solid var(--ink);text-align:start;
+  opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .25s cubic-bezier(.3,0,.2,1)}
+.go.shown .medal{opacity:1;transform:none;transition-delay:calc(.08s + var(--i) * .06s)}
+.medal i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
+.medal b{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;font-weight:400}
+.medal span{margin-left:auto;font:600 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;opacity:.75}
+.medal[aria-current=true]{box-shadow:inset 8px 0 0 var(--yel)}
+.medal:active{background:var(--grey)}
+.silver{--c:linear-gradient(135deg,#f1f2f4,#9aa0a8)}
+.gold{--c:linear-gradient(135deg,#ffe066,#c99212)}
+.platinum{--c:linear-gradient(135deg,#f4fbfa,#8fc7c0 60%,#d8eeeb)}
+.note{background:var(--ink);color:#fff;text-align:center;font:400 15px/1 Anton,sans-serif;letter-spacing:.06em;padding:8px 0 10px}

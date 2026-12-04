@@ -5,7 +5,7 @@ import { chance, pick, type Rng } from '../lib/random';
 import { difficulty } from './difficulty';
 import type { HintReader } from './hints';
 import { makeQuestion, type Question, type Want } from './question';
-import { HP_MAX, HP_TIMEOUT, hpDelta, points } from './scoring';
+import { HP_MAX, HP_TIMEOUT, hpDelta, MEDALS, points, type Medal } from './scoring';
 
 export type Mode = 'game' | 'learn';
 
@@ -34,7 +34,7 @@ export class Session {
 
   constructor(
     private world: World, private reader: HintReader, private pool: LocationRow[],
-    readonly mode: Mode, private rng: Rng = Math.random,
+    readonly mode: Mode, private rng: Rng = Math.random, readonly medal: Medal = 'gold',
   ) {
     if (!pool.length) throw new Error('empty pool');
   }
@@ -63,7 +63,7 @@ export class Session {
   /** Scores a guess. pin is in map units, or null when time ran out. */
   answer(q: Question, pin: Point | null): RoundResult {
     const d = pin ? km(unproject(...pin), [q.place.lng, q.place.lat]) : null;
-    const delta = d == null ? HP_TIMEOUT : hpDelta(d), pts = d == null ? 0 : points(d);
+    const delta = d == null ? HP_TIMEOUT : hpDelta(d, MEDALS[this.medal].zeroKm), pts = d == null ? 0 : points(d);
     const hpBefore = this.hp;
     this.rounds++;
     if (d != null) this.distances.push(d);

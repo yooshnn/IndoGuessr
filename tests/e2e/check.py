@@ -33,7 +33,7 @@ async def open_site(p, dist, w, h):
     pg.on('pageerror', lambda e: errors.append(str(e)))
     await pg.route('**/*', server(dist))
     await pg.goto('http://site.test/index.html')
-    await pg.wait_for_selector('#start:not([disabled])')
+    await pg.wait_for_selector('#study:not([disabled])')
     return b, pg, errors
 
 
@@ -50,12 +50,12 @@ async def study(p, dist, w, h, shots):
     # area picker: pick Java only, then everything again
     await pg.click('#openWhere')
     await pg.click('.wbtns button:nth-child(2)')   # NONE
-    if await pg.locator('#start').text_content() != 'PICK A REGION':
+    if not await pg.locator('#note').count() or await pg.locator('#note').text_content() != 'PICK A REGION' \
+            or not await pg.locator('#play[disabled]').count():
         problems.append('NONE did not empty the picker')
     await pg.click('.wbtns button:nth-child(1)')
     await pg.click('#closeWhere')
-    await pg.click('[data-m="learn"]')
-    await pg.click('#start')
+    await pg.click('#study')
     await pg.wait_for_selector('#guess:not([hidden])')
     zoomed = stretched = False
     for i in range(40):   # hints are on about a third of signs; keep going until one has a region tag
@@ -99,8 +99,18 @@ async def study(p, dist, w, h, shots):
 async def play(p, dist, w, h, shots):
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
-    await pg.click('[data-m="game"]')
-    await pg.click('#start')
+    if shots:
+        await pg.screenshot(path=f'{shots}/title_{w}x{h}.png')
+    # PLAY opens the medals in place, pushing STUDY out
+    await pg.click('#play')
+    await pg.wait_for_timeout(600)
+    if await pg.evaluate("()=>document.getElementById('study').getBoundingClientRect().width") > 2:
+        problems.append('STUDY still showing with the medals open')
+    if not await pg.locator('[data-medal="platinum"]').is_visible():
+        problems.append('medals did not open')
+    if shots:
+        await pg.screenshot(path=f'{shots}/medals_{w}x{h}.png')
+    await pg.click('[data-medal="platinum"]')
     await pg.wait_for_selector('#guess:not([hidden])')
     for i in range(30):
         # guess far away (top-left corner of the map) to lose HP fast
@@ -116,6 +126,8 @@ async def play(p, dist, w, h, shots):
         await pg.wait_for_timeout(400)
     if not await pg.locator('#overOv:not([hidden])').count():
         problems.append('play mode never reached GAME OVER')
+    elif 'Platinum' not in (await pg.locator('#overOv .om').text_content() or ''):
+        problems.append('GAME OVER does not show the medal')
     elif shots:
         await pg.screenshot(path=f'{shots}/over_{w}x{h}.png')
     await b.close()

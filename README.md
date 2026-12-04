@@ -5,8 +5,9 @@ Indonesian placenames.
 
 Play: https://yooshnn.github.io/indoguessr/
 
-- **Play**: 5,000 HP. A pin 50 km from the spot costs nothing; every 10x farther costs 1,000 HP
-  (up to −2,000), every 10x closer heals 1,000 (up to +1,000). 15 seconds per round.
+- **Play**: 5,000 HP. Pick a medal first: a pin this close costs nothing — Silver 100 km, Gold 50 km,
+  Platinum 25 km. Every 10x farther costs 1,000 HP (up to −2,000), every 10x closer heals 1,000
+  (up to +1,000). 15 seconds per round.
 - **Study**: no HP, no timer, clues shown up front.
 - **Where**: pick any set of regions to be asked about.
 
