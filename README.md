@@ -1,20 +1,69 @@
 # IndoGuessr
 
-Read an Indonesian roadside sign, drop a pin where you think it is. A GeoGuessr-style drill for Indonesian placenames.
+Read an Indonesian roadside sign, drop a pin where you think it is. A GeoGuessr-style drill for
+Indonesian placenames.
 
 Play: https://yooshnn.github.io/indoguessr/
 
-- **Play**: 5,000 HP. A pin 50 km from the spot costs nothing; every 10x farther costs 1,000 HP (up to −2,000), every 10x closer heals 1,000 (up to +1,000). 15 seconds per round.
-- **Study**: no HP, no timer, clues shown up front. Optionally limited to one island.
+- **Play**: 5,000 HP. A pin 50 km from the spot costs nothing; every 10x farther costs 1,000 HP
+  (up to −2,000), every 10x closer heals 1,000 (up to +1,000). 15 seconds per round.
+- **Study**: no HP, no timer, clues shown up front.
+- **Where**: pick any set of regions to be asked about.
 
-## Data and licenses
+## Layout
 
-- `locs.json`: Street View locations in Indonesia from [WorldGuessr](https://github.com/codergautam/worldguessr), used under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Required Notice: Copyright Gautam Anand (https://worldguessr.com). This project is non-commercial.
-- Sign text in `locs.json` uses real village, district and regency names from [Wilayah Administratif Indonesia](https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia) (source: Badan Pusat Statistik, 2018), licensed ODbL 1.0; the derived names are shared under the same ODbL 1.0. Districts were matched with boundaries from [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
-- `bnd/*.json`: simplified regency and district outlines per province from [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT), shown when you tap a place name on the result.
-- `geo.json`: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
-- Placename rules follow the r/geoguessr post "A guide to region guessing: Indonesia placenames".
-- Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.
+```
+index.html          the game, built from src/ (one page, no framework)
+src/game.html       page, styles and game code
+src/hangul.js       Korean readings of Indonesian names
+data/places.json    where rounds are and the real names around them   (built)
+data/hints.json     what a name can tell you, and how sure it is        (built)
+data/geo.json       map shapes                                          (built)
+data/bnd/NN.json    regency and district outlines, one file per province (built)
+tools/              builds everything in data/ and index.html
+tests/check.py      headless-browser checks
+research/           Street View survey and the full hint score table
+```
+
+Facts and judgements are kept apart. `places.json` holds only facts (names, codes, which district a
+location is in). `hints.json` holds what those names suggest. The game combines the two at run time;
+nothing like "this name points to another region" is stored with a location.
+
+## Data
+
+### places.json
+
+```
+islands     {id: name}                              title map and area picker, in order
+regions     {id: {name, ko, island}}                the areas a player picks; hints are counted per region
+provinces   {BPS code: {name, short, ko, bank}}     short form on signs ("Sumut"), regional bank name
+regencies   {BPS code: {name, kind, region, religion, unit}}
+              kind      kab | kota
+              religion  I H K P X (main religion, for the worship-place sign)
+              unit      key into hints.units: what villages are called there
+districts   {Kemendagri code: {name, regency, villages, near}}
+              villages  all village names (BPS)
+              near      covered districts of the same regency within 30 km, nearest first
+locations   {fields: [lat, lng, pano, heading, district], rows: [...]}
+```
+
+A location names only its district; district → regency → province and region. Districts are keyed by
+the code of their boundary polygon (Kemendagri), which is also the key of the outlines in `data/bnd/`;
+names and regency membership come from BPS, matched by name, because the two code systems differ in
+some provinces.
+
+### hints.json
+
+```
+patterns    [{id, lang, words: [{text, ko, rx}], regions, pct, tier, names}]
+units       {id: {village, head, district, hall?, label?, head_clue?, ko?, district_ko?, regions?}}
+words       {word: meaning}       common words in regency names (Utara = 북)
+joined_words [word]               also read when joined to the rest of a name (Gunungkidul)
+anchors     {name: meaning}       islands, rivers and old regions several regency names share
+```
+
+A unit with `regions` is itself a clue (Nagari is only used in West Sumatra); `desa` and `kelurahan`
+are national defaults and are not.
 
 ## How questions are made
 
@@ -23,22 +72,54 @@ village office, school, shop, bank, anniversary or election banner); the place n
 village, district, regency and province of that location.
 
 How often each level of name appears follows a survey of 100 random game locations on Street View
-(`data/streetview_survey.json`): 63 had no readable text, 9 showed place names. Of those 9, the
+(`research/streetview_survey.json`): 63 had no readable text, 9 showed place names. Of those 9, the
 regency or city name appeared in 8, the province in 3 (always next to a regency), districts in 5 and
 villages in 3. Island names never appeared, so they are never used. Phone area codes, church names and
 direction signs were not seen and are not used.
 
-Names that look like another region (for example a Javanese-style name in Lampung) are only shown next
-to the regency name, so a sign never points somewhere else.
+A village name that carries a pattern counted for another region is never put on a sign; a district
+name like that appears only next to its regency name. So a sign never teaches the wrong place.
 
-Placename patterns (`data/patterns.json`, built by `tools/patterns.py`) are words from a regional language
-with a stated meaning (Way = river in Lampungese), or a sound feature with a stated reason (Bugis double
-consonants), or a start that is itself heavily concentrated in one region (Du- in Gorontalo, 91%), as written in real village and district names. The result shows only the words the sign has. Each pattern is scored on the districts that have
-Street View coverage, weighted by how many game locations each holds, and grouped with up to 3 adjacent
-regions. A pattern that lands in its group 85% of the time or more is shown as an explanation; 50–85% goes
-with a grey badge; below 50% is not used. Every pattern a sign offers is listed, most reliable first. Spelling-format clues (spacing, hyphens, numerals) are left out until
-they are confirmed on Street View.
+## How hints are scored
 
-`data/signs_db.json` holds the per-district village lists and neighbouring districts used for the signs.
+A pattern is a word from a regional language with a stated meaning (Way = river in Lampungese), a sound
+feature with a stated reason (Bugis double consonants), or a start concentrated in one place on its own
+(Du- in Gorontalo, 91%). Spelling-format clues (spacing, hyphens, numerals) are left out until they are
+confirmed on Street View.
 
-`tools/` holds the scripts that build the map, question and boundary data.
+Each pattern is scored on every village and district name in districts that have game locations,
+weighted so each district counts as much as the locations in it, and grouped with up to 3 adjacent
+regions (`tools/reference.py`). The smallest group holding at least 85% makes a strong hint (red badge);
+50–85% a weak one (grey badge); below 50% is dropped. `research/patterns.tsv` lists every pattern with
+its top regions, dropped ones included. The result screen lists every hint a sign offers, most reliable
+first, and shows only the words that are on the sign.
+
+## Building
+
+Source datasets (not in this repository) go in one folder:
+
+```
+worldguessr/data/world-*.json          github.com/codergautam/worldguessr
+wilayah_boundaries/db/{kab,kec}/*.sql  github.com/cahyadsn/wilayah_boundaries
+bps/{regencies,districts,villages}.csv github.com/edwardsamuel/Wilayah-Administratif-Indonesia
+provinces.geojson                      indonesia-en.geojson from github.com/superpikar/indonesia-geojson
+```
+
+```
+pip install shapely
+python3 tools/build.py --sources SOURCES --key STREET_VIEW_KEY   # data and page
+python3 tools/build.py --only page --key STREET_VIEW_KEY         # page only
+python3 tests/check.py --shots /tmp/shots                         # needs playwright
+```
+
+Without a key the game runs without photos. `tools/reference.py` holds the hand-kept tables (regions,
+provinces, religion, village words); `tools/hints.py` holds the pattern list.
+
+## Data and licenses
+
+- Locations: Street View locations in Indonesia from [WorldGuessr](https://github.com/codergautam/worldguessr), used under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Required Notice: Copyright Gautam Anand (https://worldguessr.com). This project is non-commercial.
+- Names: real village, district and regency names from [Wilayah Administratif Indonesia](https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia) (source: Badan Pusat Statistik, 2018), licensed ODbL 1.0; `data/places.json` and `data/hints.json` are derived and shared under the same ODbL 1.0.
+- Districts and outlines: [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
+- Map: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
+- Hints: first ideas from the r/geoguessr post "A guide to region guessing: Indonesia placenames"; Gorontalo sound rules after J. Noorduyn, *Sound changes in the Gorontalo language* (Pacific Linguistics).
+- Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.

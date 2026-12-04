@@ -23,7 +23,6 @@ ruby{ruby-position:over}
 rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;text-transform:none}
 .scene{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;max-width:620px;margin:0 auto;background:var(--white)}
 .scene[hidden]{display:none}
-.tagb{display:inline-block;background:var(--ink);color:#fff;font:400 17px/1 Anton,sans-serif;letter-spacing:.03em;padding:8px 11px;transform:rotate(-2deg);white-space:nowrap}
 @keyframes rise{from{transform:translateY(60%);opacity:0}}
 @keyframes slam{0%{transform:scale(2) rotate(-6deg);opacity:0}60%{transform:scale(.96) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -83,7 +82,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .sv iframe.wait{visibility:hidden}
 #game.ph .cap{pointer-events:none}
 #game.ph .hud{pointer-events:none}#game.ph .hud>*{pointer-events:auto}
-@keyframes phin{from{opacity:0;transform:scale(1.06)}}
 .hud{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0}
 .home{width:40px;height:40px;border-radius:50%;background:rgb(20 20 20/.55);display:grid;place-items:center;flex:none}
 .home svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -121,7 +119,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .hint[hidden]{display:none}
 .chipk{display:inline-block;font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
 .chipk rt{color:var(--red)}
-@keyframes blink{50%{opacity:.35}}
 /* map */
 .mapw{flex:1;min-height:110px;position:relative;background:#fff;overflow:hidden;border-top:4px solid var(--ink)}
 .mapw svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
@@ -206,7 +203,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .tap{background:rgb(255 255 255/.16);border-radius:6px;padding:0 6px;margin:0 -2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tap.on{background:rgb(255 255 255/.38)}
 .hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
-.where h3 small{font:700 13px 'Gothic A1',system-ui,sans-serif;opacity:.85;margin-left:6px;vertical-align:4px}
 /* lower half: white sheet to the edges, red NEXT (red over white, like the flag) */
 .sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
 .card{color:var(--ink);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -216,20 +212,13 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .card .sg i{font-style:normal;background:var(--yel);padding:0 2px}
 .card .sg rt{color:var(--red);font-size:9px}
 .card .cl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;font:700 13.5px/1.55 'Gothic A1',system-ui,sans-serif}
-.card .cl .chipk{font-size:15px;padding:2px 6px}
-.card .cl .chipk{background:var(--ink);color:#fff}
+.card .cl .chipk{font-size:15px;padding:2px 6px;background:var(--ink);color:#fff}
 .card .cl .chipk rt{color:#ffd0d0}
-.card .wh{font:400 14px/1.7 'Gothic A1',system-ui,sans-serif;color:#555}
 .card rt{color:var(--red)}
-.card .rg{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px;margin:0}.card .rg.on{background:#ffe48a}
-.card .rg{position:relative;margin-top:3px}
+.card .rg{position:relative;margin-top:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:#f1f1f1;color:#333;font-weight:700;padding:0 6px}
+.card .rg.on{background:#ffe48a}
 .pct{position:absolute;left:-3px;top:-10px;font:800 8px/1 'Gothic A1',system-ui,sans-serif;color:#fff;background:#c8102e;border-radius:6px;padding:1px 3px;pointer-events:none;z-index:1}
 .pct.lo{background:#888}
-.card .tip{margin-top:4px;border-top:2px dashed #ddd;padding-top:4px;font:400 12.5px/1.5 'Gothic A1',system-ui,sans-serif;color:#444}
-.card .tip>b:first-child{font:400 12px/1 Anton,sans-serif;background:var(--red);color:#fff;padding:2px 6px;margin-right:4px;letter-spacing:.04em}
-.card .tip b{font-weight:800}
-.card .tip small{font-size:inherit;color:#888}
-.card.notip .tip{display:none}
 .card.tight .sg{font-size:13.5px;line-height:1.3}.card.tight .sg rt{display:none}
 .card.tight .cl{font-size:12.5px;line-height:1.45}.card.tight .cl .chipk{font-size:13px;padding:1px 5px}
 .next{margin-top:auto;width:100%;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;letter-spacing:.04em;padding:15px;border-radius:14px;box-shadow:0 6px 0 var(--deep);flex:none}
@@ -295,7 +284,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <h3>Street View</h3>
     <p>Google Street View through the Maps Embed API. This site uses Google Maps APIs; see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
     <h3>Placename patterns</h3>
-    <p>From the r/geoguessr post <a href="https://www.reddit.com/r/geoguessr/comments/1fnyi06/a_guide_to_region_guessing_indonesia_placenames/">A guide to region guessing: Indonesia placenames</a>.</p>
+    <p>Scored on the village and district names above, counted where Street View has coverage. First ideas from the r/geoguessr post <a href="https://www.reddit.com/r/geoguessr/comments/1fnyi06/a_guide_to_region_guessing_indonesia_placenames/">A guide to region guessing: Indonesia placenames</a>; Gorontalo sound rules after J. Noorduyn, <i>Sound changes in the Gorontalo language</i> (Pacific Linguistics).</p>
     <h3>Korean readings</h3>
     <p>Made by rule, loosely after the National Institute of Korean Language’s Malay-Indonesian transcription. Regional languages are approximate.</p>
     <h3>Fonts</h3>
@@ -371,116 +360,17 @@ function toHangul(word){
 }
 
 const SV_KEY='AIzaSyBbj_Ejy0YQtdIKLF4cNCBZ56KMmwgGYig';
-const ISL={sumatra:'Sumatra',java:'Java',bali:'Bali',nusa:'Nusa Tenggara',kalimantan:'Kalimantan',sulawesi:'Sulawesi',maluku:'North Maluku'};
-const REG={aceh:['Aceh','sumatra'],sumut:['North Sumatra','sumatra'],sumbar:['West Sumatra','sumatra'],riau:['Riau','sumatra'],jambi:['Jambi','sumatra'],sumsel:['South Sumatra','sumatra'],babel:['Bangka Belitung','sumatra'],bengkulu:['Bengkulu','sumatra'],lampung:['Lampung','sumatra'],
-banten:['Banten','java'],jabar:['West Java','java'],jateng:['Central Java','java'],diy:['Yogyakarta','java'],jatim:['East Java','java'],bali:['Bali','bali'],
-lombok:['Lombok','nusa'],sumbawa:['Sumbawa','nusa'],sumba:['Sumba','nusa'],flores:['Flores','nusa'],timor:['Timor','nusa'],
-kalbar:['West Kalimantan','kalimantan'],kalteng:['Central Kalimantan','kalimantan'],kalsel:['South Kalimantan','kalimantan'],kaltim:['East Kalimantan','kalimantan'],
-sulut:['North Sulawesi','sulawesi'],gorontalo:['Gorontalo','sulawesi'],sulteng:['Central Sulawesi','sulawesi'],sulbar:['West Sulawesi','sulawesi'],sulsel:['South Sulawesi','sulawesi'],sultra:['Southeast Sulawesi','sulawesi'],malut:['North Maluku','maluku']};
-const REGKO={aceh:'아체',sumut:'북수마트라',sumbar:'서수마트라',riau:'리아우',jambi:'잠비',sumsel:'남수마트라',babel:'방카 블리퉁',bengkulu:'븡쿨루',lampung:'람풍',banten:'반텐',jabar:'서자바',jateng:'중부 자바',diy:'욕야카르타',jatim:'동부 자바',bali:'발리',lombok:'롬복',sumbawa:'숨바와',sumba:'숨바',flores:'플로레스',timor:'티모르',kalbar:'서칼리만탄',kalteng:'중부 칼리만탄',kalsel:'남칼리만탄',kaltim:'동칼리만탄',sulut:'북술라웨시',gorontalo:'고론탈로',sulteng:'중부 술라웨시',sulbar:'서술라웨시',sulsel:'남술라웨시',sultra:'남동 술라웨시',malut:'북말루쿠'};
-const DBL=/(bb|dd|gg|jj|kk|ll|mm|nn|pp|rr|ss|tt)/gi;
-const RX={aceh_eu:/eu|oe|ee/gi,batak:/\b(Aek|Dolok|Huta)\b/gi,nias:/[fz]/gi,talang:/\bTalang\b/gi,way:/\bWay\b/gi,
-malay:/^(Sungai|Tanjung|Muara|Kuala|Padang|Rantau|Hulu|Hilir)\b/gi,sunda_ci:/^(Tji|Ci)/gi,sunda_eu:/eu/gi,sunda_w:/(Bojong|Curug|Ranca|Kaler)/gi,
-sunda_a:/^(Suka|Purwa|Wana)|(harja|reja)$/gi,jawa_o:/^(Suko|Purwo|Wono)|(harjo|rejo)$/gi,jawa_lor:/\bLor\b/gi,madura:DBL,bali:/^Yeh/gi,
-gili:/\bGili\b/gi,doro:/Doro/gi,wae:/Wae/gi,wolo:/Wolo/gi,nanga_f:/Nanga/gi,wai:/Wair?/gi,oe:/\bOe/gi,nanga_k:/Nangah?/gi,long:/^Long\b/gi,
-bugis:/(ngng|kk|ll|pp|tt|ss|mm|nn|rr|gg|dd|bb|jj)/gi,rante:/Rante/gi,malut_f:/f/gi,gorontalo:/o/gi};
-const ACEH_CORE=new Set([1103,1105,1107,1108,1109,1110,1111,1112,1115,1116,1118,1171,1172,1174]);
-// rules that describe a village unit word rather than the shape of a name; handled by UNIT below
-const UNIT_RULES=new Set(['gampong','nagari','kapanewon','bali']);
-// province by BPS code: [name, short form or '', Korean]
-const PROV={11:['Aceh','','아체'],12:['Sumatera Utara','Sumut','북수마트라'],13:['Sumatera Barat','Sumbar','서수마트라'],14:['Riau','','리아우'],
- 15:['Jambi','','잠비'],16:['Sumatera Selatan','Sumsel','남수마트라'],17:['Bengkulu','','븡쿨루'],18:['Lampung','','람풍'],
- 19:['Kepulauan Bangka Belitung','Babel','방카 블리퉁'],21:['Kepulauan Riau','Kepri','리아우 제도'],31:['DKI Jakarta','DKI','자카르타'],
- 32:['Jawa Barat','Jabar','서자바'],33:['Jawa Tengah','Jateng','중부 자바'],34:['DI Yogyakarta','DIY','욕야카르타'],35:['Jawa Timur','Jatim','동부 자바'],
- 36:['Banten','','반텐'],51:['Bali','','발리'],52:['Nusa Tenggara Barat','NTB','서누사틍가라'],53:['Nusa Tenggara Timur','NTT','동누사틍가라'],
- 61:['Kalimantan Barat','Kalbar','서칼리만탄'],62:['Kalimantan Tengah','Kalteng','중부 칼리만탄'],63:['Kalimantan Selatan','Kalsel','남칼리만탄'],
- 64:['Kalimantan Timur','Kaltim','동칼리만탄'],65:['Kalimantan Utara','Kaltara','북칼리만탄'],71:['Sulawesi Utara','Sulut','북술라웨시'],
- 72:['Sulawesi Tengah','Sulteng','중부 술라웨시'],73:['Sulawesi Selatan','Sulsel','남술라웨시'],74:['Sulawesi Tenggara','Sultra','남동 술라웨시'],
- 75:['Gorontalo','','고론탈로'],76:['Sulawesi Barat','Sulbar','서술라웨시'],82:['Maluku Utara','Malut','북말루쿠']};
-// regional development banks whose names carry the province
-const BANK={11:'Bank Aceh Syariah',12:'Bank Sumut',15:'Bank Jambi',16:'Bank Sumsel Babel',17:'Bank Bengkulu',18:'Bank Lampung',
- 21:'Bank Riau Kepri Syariah',33:'Bank Jateng',35:'Bank Jatim',36:'Bank Banten',51:'BPD Bali',52:'Bank NTB Syariah',53:'Bank NTT',
- 61:'Bank Kalbar',62:'Bank Kalteng',63:'Bank Kalsel',72:'Bank Sulteng',74:'Bank Sultra'};
-// what a village (and its head) is called; k = clue id when the word itself points to a region
-// village/district unit words fixed by regional law: the word alone names the region
-const UNITKO={gampong:['마을 (행정 명칭)',['aceh']],nagari:['마을 (행정 명칭)',['sumbar']],nagori:['시말룽운군의 마을 (행정 명칭)',['sumut']],
- pekon:['람풍 서부의 마을 (행정 명칭)',['lampung']],tiuh:['툴랑바왕바랏군의 마을 (행정 명칭)',['lampung']],
- kalurahan:['마을 (행정 명칭, 전국 공통 Kelurahan과 한 글자 차이)',['diy']],
- lembang:['토라자의 마을 (행정 명칭)',['sulsel']],bali:['전통 마을 · 촌장 명칭',['bali']],kapanewon:['면 (행정 명칭)',['diy']]};
-const unitRow=(k,word)=>{const [ko,regs]=UNITKO[k];return {pid:'u_'+k,k:word,ko,regs,pct:100,hint:'마을을 부르는 말 (지역마다 다름)'}};
-function unitOf(q){
-  const r=q.reg,u={v:'Desa',head:'Kepala Desa',kec:'Kec.',k:null};
-  if(isKota(r))return {v:'Kelurahan',head:'Lurah',kec:'Kec.',k:null};
-  if(q.region==='aceh'&&ACEH_CORE.has(r))return {v:'Gampong',head:'Keuchik',kec:'Kec.',k:'gampong'};
-  if(q.region==='sumbar'&&r!==1301)return {v:'Nagari',head:'Wali Nagari',kec:'Kec.',k:'nagari'};
-  if(r===1209)return {v:'Nagori',head:'Pangulu',kec:'Kec.',k:'nagori'};
-  if([1801,1802,1810,1813].includes(r))return {v:'Pekon',head:'Kepala Pekon',kec:'Kec.',k:'pekon'};
-  if(r===1812)return {v:'Tiuh',head:'Kepala Tiuh',kec:'Kec.',k:'tiuh'};
-  if(r>=3401&&r<=3404)return {v:'Kalurahan',head:'Lurah',kec:'Kapanewon',k:'kalurahan'};
-  if(r===7318||r===7326)return {v:'Lembang',head:'Kepala Lembang',kec:'Kec.',k:'lembang'};
-  if(q.region==='bali')return {v:'Desa Adat',head:'Perbekel',kec:'Kec.',k:'bali'};
-  return u;
-}
-// Indonesian words that recur in regency names; reading them turns a name into a description
-const WORDS={Utara:'북',Selatan:'남',Timur:'동',Barat:'서',Tengah:'중부',Tenggara:'남동','Barat Daya':'남서','Timur Laut':'북동',
- Hulu:'상류',Hilir:'하류',Ulu:'상류(Hulu)',Ilir:'하류(Hilir)',Sungai:'강',Muara:'강어귀',Kuala:'강어귀',Tanjung:'곶',Teluk:'만',Pulau:'섬',Kepulauan:'제도',
- Pesisir:'해안',Pantai:'해변',Laut:'바다',Tanah:'땅',Gunung:'산',Bukit:'언덕',Batu:'돌',Air:'물',Banyu:'물(자와어)',Danau:'호수',
- Lebak:'저지대',Padang:'들판',Rawa:'늪',Kota:'도시',Baru:'새',Lama:'옛',Raya:'큰',Besar:'큰',Kecil:'작은',Tinggi:'높은',Mas:'금',
- 'Lima Puluh':'50',Seribu:'천(1000)'};
-// where each word shows up in real village/district/regency names (tools/wordwhere.py)
-const WHERE={"Utara":"도 안의 위치","Selatan":"도 안의 위치","Timur":"도 안의 위치","Barat":"도 안의 위치","Tengah":"도 안의 위치","Tenggara":"도 안의 위치","Barat Daya":"도 안의 위치","Timur Laut":"도 안의 위치","Hulu":"칼리만탄 · 수마트라에 많음","Hilir":"칼리만탄 · 수마트라에 많음","Ulu":"수마트라 · 칼리만탄에 많음","Ilir":"남수마트라 · 동칼리만탄 · 잠비에 많음","Sungai":"수마트라 · 칼리만탄에 많음","Muara":"수마트라 · 칼리만탄에 많음","Kuala":"아체 · 리아우 · 서칼리만탄에 많음","Tanjung":"수마트라 · 자바에 많음","Teluk":"수마트라 · 칼리만탄에 많음","Pulau":"수마트라에 많음","Kepulauan":"전국 공통","Pesisir":"리아우 · 중부 술라웨시 · 람풍에 많음","Pantai":"전국 공통","Laut":"수마트라 · 칼리만탄에 많음","Tanah":"수마트라 · 칼리만탄에 많음","Gunung":"수마트라 · 자바에 많음","Bukit":"수마트라 · 칼리만탄에 많음","Batu":"전국 공통","Air":"븡쿨루 · 남수마트라 · 리아우에 많음","Banyu":"중부 자바 · 동부 자바 · 서자바에 많음","Danau":"수마트라 · 칼리만탄에 많음","Lebak":"반텐 · 서자바 · 중부 자바에 많음","Padang":"수마트라에 많음","Rawa":"수마트라 · 자바에 많음","Kota":"수마트라 · 칼리만탄에 많음","Baru":"수마트라 · 칼리만탄에 많음","Lama":"수마트라에 많음","Raya":"수마트라 · 칼리만탄에 많음","Besar":"수마트라 · 칼리만탄에 많음","Kecil":"수마트라 · 칼리만탄에 많음","Tinggi":"수마트라에 많음","Mas":"수마트라에 많음"};
-// names shared by several regencies: an island, river or region; one name covers a whole cluster.
-// Used on regency names only: the same word in a district name elsewhere (Way Serdang in Lampung) would mislead.
-const ANCHOR={Aceh:'아체(도)',Lampung:'람풍(도)',Bengkulu:'븡쿨루(도)',Lombok:'롬복섬',Sumbawa:'숨바와섬',Sumba:'숨바섬',Flores:'플로레스섬',
- Timor:'티모르섬',Nias:'니아스섬',Bangka:'방카섬',Belitung:'블리퉁섬',Halmahera:'할마헤라섬',Buton:'부톤섬',Muna:'무나섬',Selayar:'슬라야르섬',
- Bintan:'빈탄섬',Karimun:'카리문섬',Lingga:'링가 제도',Natuna:'나투나 제도',Anambas:'아남바스 제도',Simeulue:'시믈루에섬(아체)',Mentawai:'믄타와이 제도(서수마트라)',
- Sangihe:'상이헤 제도(북술라웨시)',Talaud:'탈라우드 제도(북술라웨시)',Banggai:'방가이(중부 술라웨시 동부)',Minahasa:'미나하사(북술라웨시)',
- 'Bolaang Mongondow':'볼랑몽온도우(북술라웨시)',Toraja:'토라자(남술라웨시 북부)',Tapanuli:'타파눌리(북수마트라)',Serdang:'스르당(북수마트라 동해안)',
- Kutai:'쿠타이(동칼리만탄)',Barito:'바리토강(칼리만탄 남부)',Kapuas:'카푸아스강(서·중부 칼리만탄)',Musi:'무시강(남수마트라)',Ogan:'오간강(남수마트라)',
- Komering:'코므링강(남수마트라)',Indragiri:'인드라기리강(리아우)',Rokan:'로칸강(리아우)',Kampar:'캄파르강(리아우)','Batang Hari':'바탕하리강(잠비)',
- Konawe:'코나웨(남동 술라웨시)',Kolaka:'콜라카(남동 술라웨시)',Mamuju:'마무주(서술라웨시)',Manggarai:'망가라이(플로레스 서부)',
- Pasaman:'파사만(서수마트라)',Solok:'솔록(서수마트라)',Gayo:'가요 고원(아체)',Kotawaringin:'코타와링인(중부 칼리만탄)'};
-function glossOf(name,anchors){
-  const w=name.split(/[\s-]+/),out=[];
-  for(let i=0;i<w.length;i++){
-    const two=w[i]+' '+(w[i+1]||'');
-    if(anchors&&ANCHOR[two]){out.push([two,ANCHOR[two]]);i++;continue}
-    if(anchors&&ANCHOR[w[i]]){out.push([w[i],ANCHOR[w[i]]]);continue}
-    if(WORDS[two]){out.push([two,WORDS[two]]);i++;continue}
-    if(WORDS[w[i]])out.push([w[i],WORDS[w[i]]]);
-    else{const m=['Banyu','Batu','Kota','Gunung','Tanah','Padang','Sungai','Muara','Kuala','Tanjung'].find(k=>w[i].startsWith(k)&&w[i].length>k.length+2);if(m)out.push([m,WORDS[m]])}
-  }
-  return out;
-}
-const MOSQ=['Al-Ikhlas','Al-Huda','Nurul Iman','Baitul Rahman','Al-Muttaqin','Nurul Huda','Al-Falah','At-Taqwa','Baiturrahim','Al-Hidayah','Darussalam','Al-Amin','Al-Furqon','Nurul Falah'];
-const CHURCH=['Imanuel','Bethel','Efata','Sion','Getsemani','Elim','Pniel','Maranatha'];
-const SAINT=['Santo Yosef','Santo Paulus','Santo Petrus','Santa Maria','Santo Mikael'];
-const SHOP=['Toko Sumber Rejeki','Toko Berkah Jaya','Toko Bangunan Maju Jaya','Bengkel Motor Sinar Jaya','Apotek Sehat Sentosa','Konter Pulsa Barokah','Fotocopy Mandiri','Toko Kelontong Rizki','Rumah Makan Sederhana','Warung Makan Bu Siti'];
-const BIZ=['Bengkel Jaya','Toko Mas','Cell','Printing','Motor','Furniture','Laundry'];
-const STREET=['Sudirman','Diponegoro','Ahmad Yani','Gatot Subroto','Pahlawan','Merdeka','Imam Bonjol','Veteran','Pemuda','Kartini'];
-const TIPS=['<b>Kab.</b> 군 · <b>Kota</b> 시 · <b>Kec.</b> 면 · <b>Desa</b>/<b>Kelurahan</b> 마을.',
- '방위어: <b>Utara</b> 북 · <b>Selatan</b> 남 · <b>Timur</b> 동 · <b>Barat</b> 서 · <b>Tengah</b> 중부 · <b>Tenggara</b> 남동.',
- '도 줄임말 규칙: 섬 앞글자 + <b>-ut</b> 북 · <b>-sel</b> 남 · <b>-tim</b> 동 · <b>-bar</b> 서 · <b>-teng</b> 중부 · <b>-tra</b> 남동.',
- '<b>Jabar · Jateng · Jatim</b> 자바 / <b>Sumut · Sumbar · Sumsel</b> 수마트라 / <b>Kalbar · Kalteng · Kalsel · Kaltim</b> 칼리만탄.',
- '<b>Sulut · Sulteng · Sulsel · Sulbar · Sultra</b> 술라웨시 / <b>NTB</b> 롬복·숨바와 / <b>NTT</b> 플로레스·숨바·티모르.',
- '마을 명칭: <b>Gampong</b> 아체 · <b>Nagari</b> 서수마트라 · <b>Pekon</b> 람풍 · <b>Kalurahan</b> 욕야카르타 · <b>Lembang</b> 토라자.',
- '<b>Kalurahan</b>(Ka-)은 욕야카르타 전용. <b>Kelurahan</b>(Ke-)은 전국 도시의 동이라 지역 단서 아님.',
- '<b>khas X</b> = "X식". 가게 위치와 무관.'];
-const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
-const FULL=[0,30,1400,680];
 
+// ==== setup ====
+const HP_MAX=5000,LIMIT=15000,NS='http://www.w3.org/2000/svg';
+const FULL=[0,30,1400,680];                        // whole map in map units
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const chance=p=>Math.random()<p;
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const mono=t=>[...t].map(c=>`<span class="${/\d/.test(c)?'dg':'sp'}">${c}</span>`).join('');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let G,D,cur=null,mode='game',pool=[];
-const ALLREG=Object.keys(REG);let sel=new Set(ALLREG);
-const st={n:0,hp:HP_MAX,score:0,dists:[]};
-try{mode=localStorage.getItem('ig-m')||mode;const s=JSON.parse(localStorage.getItem('ig-sel')||'null');if(Array.isArray(s)){sel=new Set(s.filter(k=>REG[k]));if(!localStorage.getItem('ig-babel')){if(sel.has('sumsel'))sel.add('babel');localStorage.setItem('ig-babel','1')}}}catch(e){}
-if(mode!=='learn')mode='game';
-const learn=()=>mode==='learn',isKota=reg=>reg%100>=71;
 const proj=(lon,lat)=>[(lon-94.5)*40,(6.5-lat)*40];
 const unproj=(x,y)=>[x/40+94.5,6.5-y/40];
 function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[1]-a[1])*r,dLo=(b[0]-a[0])*r;
@@ -489,119 +379,189 @@ function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[1]-a[1])*r,dLo=(b[0]-a[0])*r;
 const hpDelta=d=>Math.round(Math.max(-2000,Math.min(1000,1000*Math.log10(50/Math.max(d,.05))))/10)*10;
 const points=d=>Math.round(5000*Math.exp(-d*Math.log(5000/4500)/50));
 
-function ruby(text,mark,kw){
-  return text.split(' ').map(w=>{
-    const core=w.replace(/[,:·]+$/,''),tail=w.slice(core.length);
-    const h=/\.$|^\d|^No\.?$|^RT|^RW/.test(core)||!/[a-z]/i.test(core)?'':toHangul(core.replace(/[^A-Za-z-]/g,''));
-    let b;
-    if(mark){const re=new RegExp(mark.source,'gi');b=esc(core.replace(re,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>')}
-    else b=esc(core);
-    if(kw)b=`<i>${b}</i>`;
-    return (h?`<ruby>${b}<rt>${h}</rt></ruby>`:b)+esc(tail);
-  }).join(' ');
+// ==== data (schema in README) ====
+// G geo.json: map shapes. P places.json: where rounds are and the real names around them.
+// H hints.json: what a name can tell you. Facts live in the data; judgements are made here.
+let G=null,P=null,H=null;
+function useData(geo,places,hints){
+  G=geo;P=places;H=hints;
+  for(const p of H.patterns){p.re=new RegExp(p.words.map(w=>`(?:${w.rx})`).join('|'));p.words.forEach(w=>w.re=new RegExp(w.rx))}
 }
-// a sign line is a list of segments [text, highlight?, pattern regex?]; highlights show after answering / in study
-const segHTML=(segs,on)=>segs.map(([t,hl,rx])=>ruby(t,on&&rx,on&&hl)).join(' ');
-const patHTML=r=>r.letters?esc(r.pat):r.pat.split(' · ').map(t=>ruby(t)).join(' · ');
+const REGIONS=()=>Object.keys(P.regions);
+const islandOf=r=>P.regions[r].island;
+const regionName=r=>P.regions[r].name;
+// a location row, resolved through district -> regency -> province / region
+function placeAt(row){
+  const [lat,lng,pano,heading,code]=row,district=P.districts[code],regency=P.regencies[district.regency];
+  const provCode=Math.floor(district.regency/100);
+  return {lat,lng,pano,heading,code,district,regency,regCode:district.regency,region:regency.region,
+    provCode,prov:P.provinces[provCode],unit:H.units[regency.unit]};
+}
 
-// ---- question from a real location ----
-// Which place levels a sign shows follows a 100-location Street View survey: when a place name was
-// readable it was nearly always the regency/city (8 of 9), the province only next to it (3 of 9),
-// district/village names often alongside. Island names never appeared, so they are never used.
-// The sign wording around the names is only a frame and varies freely.
-const chance=p=>Math.random()<p;
-function makeQ(L){
-  const [lat,lng,pano,heading,region,reg,kab,kind,kec,cands,kcode,vs=[],nb=[],kecFor=0,rel='I']=L;
-  const q={lat,lng,pano,heading,region,reg,kab,kind,kec,kcode};
-  const u=unitOf(q);q.unit=u;
-  const pats=cands;
-  const vPats=pats.filter(c=>c[2]==='v'),kPat=pats.find(c=>c[2]==='d');
-  // levels
-  let K=chance(.82),Dz=chance(K?.4:.7)||(!!u.k&&chance(.5)),C=!kecFor&&chance(K?.45:.75);
-  let desa=null,desaRule=null;
-  if(Dz){const p=vPats.length&&chance(.7)?rnd(vPats):null;
-    if(p){desa=p[0];desaRule=D.pats[p[1]]}else if(vs.length)desa=rnd(vs);else if(vPats.length){const c=rnd(vPats);desa=c[0];desaRule=D.pats[c[1]]}}
-  if(!K){const hasPat=!!desaRule||(C&&kPat)||(desa&&u.k);if(!hasPat)K=true}
-  if(kecFor&&K)C=chance(.4);
+// ==== hints ====
+// patterns are counted per region, so a name is always read against the region it is in
+const patternsIn=name=>{const N=name.toUpperCase();return H.patterns.filter(p=>p.re.test(N))};
+// the first pattern in this name that holds for the region
+const patternFor=(name,region)=>patternsIn(name).find(p=>p.regions.includes(region))||null;
+// a name points away when it carries a pattern that is counted for other regions; such names are
+// not put on a sign, since the sign would teach the wrong place
+const pointsAway=(name,region)=>patternsIn(name).some(p=>!p.regions.includes(region));
+// a district's villages split once: names carrying a pattern of their own region, and plain names
+const villageCache=new Map();
+function villagesOf(place){
+  let v=villageCache.get(place.code);
+  if(!v){v={pattern:[],plain:[]};
+    for(const name of place.district.villages){const ps=patternsIn(name);
+      if(ps.some(p=>!p.regions.includes(place.region)))continue;
+      if(ps.length)v.pattern.push([name,ps[0]]);else if(name.length<=18)v.plain.push(name)}
+    villageCache.set(place.code,v)}
+  return v;
+}
+// read a regency name as a description: direction words, landscape words, shared island/river names
+function glossOf(name){
+  const w=name.split(/[\s-]+/),out=[];
+  for(let i=0;i<w.length;i++){
+    const two=w[i]+' '+(w[i+1]||'');
+    if(H.anchors[two]){out.push([two,H.anchors[two]]);i++;continue}
+    if(H.anchors[w[i]]){out.push([w[i],H.anchors[w[i]]]);continue}
+    if(H.words[two]){out.push([two,H.words[two]]);i++;continue}
+    if(H.words[w[i]])out.push([w[i],H.words[w[i]]]);
+    else{const m=H.joined_words.find(k=>w[i].startsWith(k)&&w[i].length>k.length+2);if(m)out.push([m,H.words[m]])}
+  }
+  return out;
+}
+
+// ==== sign wording ====
+// Only the frame around the names is made up; the names are the location's real ones.
+const MOSQ=['Al-Ikhlas','Al-Huda','Nurul Iman','Baitul Rahman','Al-Muttaqin','Nurul Huda','Al-Falah','At-Taqwa','Baiturrahim','Al-Hidayah','Darussalam','Al-Amin','Al-Furqon','Nurul Falah'];
+const CHURCH=['Imanuel','Bethel','Efata','Sion','Getsemani','Elim','Pniel','Maranatha'];
+const SAINT=['Santo Yosef','Santo Paulus','Santo Petrus','Santa Maria','Santo Mikael'];
+const SHOP=['Toko Sumber Rejeki','Toko Berkah Jaya','Toko Bangunan Maju Jaya','Bengkel Motor Sinar Jaya','Apotek Sehat Sentosa','Konter Pulsa Barokah','Fotocopy Mandiri','Toko Kelontong Rizki','Rumah Makan Sederhana','Warung Makan Bu Siti'];
+const BIZ=['Bengkel Jaya','Toko Mas','Cell','Printing','Motor','Furniture','Laundry'];
+const STREET=['Sudirman','Diponegoro','Ahmad Yani','Gatot Subroto','Pahlawan','Merdeka','Imam Bonjol','Veteran','Pemuda','Kartini'];
+const worshipPlace=religion=>religion==='H'?`Pura ${rnd(['Desa','Puseh','Dalem','Segara'])}`
+  :religion==='K'||(religion==='X'&&chance(.3))?`Gereja Katolik ${rnd(SAINT)}`
+  :religion==='P'||(religion==='X'&&chance(.5))?`Gereja ${rnd(CHURCH)}`
+  :`${rnd(['Masjid','Masjid Jami\'','Musholla'])} ${rnd(MOSQ)}`;
+
+// ==== question ====
+// Which place levels a sign shows follows a 100-location Street View survey (research/): when a
+// place name was readable it was nearly always the regency/city (8 of 9), the province only next
+// to it (3 of 9), district/village names often alongside. Island names never appeared.
+// A sign line is a list of segments [text, highlight?]; highlights show after answering / in study.
+function makeQ(row){
+  const pl=placeAt(row),{region,regency,unit,prov,provCode}=pl,city=regency.kind==='kota';
+  const kab=regency.name,kec=pl.district.name,unitClue=!!unit.regions;
+  const q={lat:pl.lat,lng:pl.lng,pano:pl.pano,heading:pl.heading,code:pl.code,region,regCode:pl.regCode,provCode,
+    kab,kec,city,unit,place:pl};
+  const vil=villagesOf(pl),kecAway=pointsAway(kec,region),kecPat=!kecAway&&patternFor(kec,region);
+  const near=pl.district.near.map(c=>P.districts[c].name).filter(n=>!pointsAway(n,region)).slice(0,2);
+  // which levels: regency most of the time, district and village sometimes
+  let K=chance(.82),Dz=chance(K?.4:.7)||(unitClue&&chance(.5)),C=!kecAway&&chance(K?.45:.75);
+  let desa=null,desaPat=null;
+  if(Dz){
+    const pick=vil.pattern.length&&chance(.7)?rnd(vil.pattern):null;
+    if(pick)[desa,desaPat]=pick;
+    else if(vil.plain.length)desa=rnd(vil.plain);
+    else if(vil.pattern.length)[desa,desaPat]=rnd(vil.pattern);
+  }
+  // without the regency a sign needs something else that points somewhere
+  if(!K&&!(desaPat||(C&&kecPat)||(desa&&unitClue)))K=true;
+  if(kecAway&&K)C=chance(.4);           // a misleading district name only next to its regency
   if(!K&&!desa&&!C)K=true;
-  const Pv=K&&chance(.33),pc=Math.floor(reg/100),P=PROV[pc];
-  const provTxt=Pv?(P[1]&&chance(.5)?P[1]:(pc===34||pc===31?P[0]:'Provinsi '+P[0])):null;
-  const parts={desa,kec:C?kec:null,kab:K,prov:provTxt};
-  q.parts=parts;q.desaRule=desaRule;q.kecRule=C&&kPat?D.pats[kPat[1]]:null;
+  const provTxt=K&&chance(.33)?(prov.short&&chance(.5)?prov.short:(provCode===34||provCode===31?prov.name:'Provinsi '+prov.name)):null;
+  q.parts={desa,kec:C?kec:null,kab:K,prov:provTxt};
   // segments
-  const KK=kind==='k'?'Kab.':'Kota',KF=kind==='k'?'Kabupaten':'Kota';
-  const kr=D.kabRule&&D.kabRule[reg]!=null?D.pats[D.kabRule[reg]]:null;q.kabRule=kr;
-  const sKab=(long)=>[[`${long?KF:KK} ${kab}`,true]];
+  const KK=city?'Kota':'Kab.',KF=city?'Kota':'Kabupaten';
+  const sKab=long=>[[`${long?KF:KK} ${kab}`,true]];
   const sProv=()=>provTxt?[[provTxt,true]]:[];
-  const sDesa=bare=>desa?[...(bare?[]:[[u.v,!!u.k]]),[desa,true]]:[];
-  const sKec=()=>C?[[u.kec,u.kec==='Kapanewon'],[kec,true]]:[];
+  const sDesa=bare=>desa?[...(bare?[]:[[unit.village,unitClue]]),[desa,true]]:[];
+  const sKec=()=>C?[[unit.district,!!unit.district_ko],[kec,true]]:[];
   const kabProv=()=>{const a=sKab(true);if(provTxt){a[0]=[a[0][0]+',',true];a.push(...sProv())}return a};
   const addr=(skip={})=>{const out=[];const push=s=>{if(!s.length)return;if(out.length)out[out.length-1][0]+=',';out.push(...s)};
     if(!skip.desa)push(sDesa(skip.unit));if(!skip.kec)push(sKec());if(K&&!skip.kab)push(sKab());if(!skip.prov)push(sProv());return out};
   const n=()=>1+Math.floor(Math.random()*9);
   // frames: [weight, usable?, build -> [pre segments, main segments]]
-  const worship=()=>rel==='H'?`Pura ${rnd(['Desa','Puseh','Dalem','Segara'])}`:rel==='K'||(rel==='X'&&chance(.3))?`Gereja Katolik ${rnd(SAINT)}`
-    :rel==='P'||(rel==='X'&&chance(.5))?`Gereja ${rnd(CHURCH)}`:`${rnd(['Masjid','Masjid Jami\'','Musholla'])} ${rnd(MOSQ)}`;
   const F=[
-    [4,()=>desa||C||K,()=>[[[worship()]],addr()]],
-    [3,()=>desa,()=>{const bare=u.head.endsWith(u.v);return [[[`Kantor ${u.head}`,!!u.k&&(bare||u.k==='bali'||u.k==='gampong')]],addr({unit:bare})]}],
-    [2,()=>desa||C,()=>{const h=rnd([`SD Negeri ${n()}`,`SD Inpres ${n()}`,`SMP Negeri ${n()}`,`MI ${rnd(MOSQ)}`,'Posyandu',...(desa?[`Balai ${u.v==='Desa Adat'?'Desa':u.v}`]:[])]);
-      const bal=h.startsWith('Balai');return [[[h,bal&&!!u.k]],addr({unit:bal})]}],
+    [4,()=>desa||C||K,()=>[[[worshipPlace(regency.religion)]],addr()]],
+    [3,()=>desa,()=>{const bare=unit.head.endsWith(unit.village);
+      return [[[`Kantor ${unit.head}`,unitClue&&(bare||!!unit.head_clue)]],addr({unit:bare})]}],
+    [2,()=>desa||C,()=>{const h=rnd([`SD Negeri ${n()}`,`SD Inpres ${n()}`,`SMP Negeri ${n()}`,`MI ${rnd(MOSQ)}`,'Posyandu',...(desa?[`Balai ${unit.hall||unit.village}`]:[])]);
+      const hall=h.startsWith('Balai');return [[[h,hall&&unitClue]],addr({unit:hall})]}],
     [3,()=>C&&!desa,()=>[[[rnd(['Kantor Camat','UPTD Puskesmas','Polsek','KUA Kecamatan','Koramil'])]],(()=>{const rest=addr({desa:1,kec:1});return [[kec+(rest.length?',':''),true],...rest]})()]],
-    [3,()=>K&&!desa&&!C,()=>[[[rnd(kind==='k'?['Pemerintah','Dinas Pendidikan','Selamat Datang di','RSUD','Dinas Kesehatan']:['Pemerintah','Selamat Datang di','RSUD','Dinas Pendidikan'])]],kabProv()]],
+    [3,()=>K&&!desa&&!C,()=>[[[rnd(city?['Pemerintah','Selamat Datang di','RSUD','Dinas Pendidikan']:['Pemerintah','Dinas Pendidikan','Selamat Datang di','RSUD','Dinas Kesehatan'])]],kabProv()]],
     [2,()=>K&&!desa&&!C,()=>[[[`Dirgahayu ke-${10+n()*7}`]],kabProv()]],
     [3,()=>K&&!desa,()=>[[[rnd(SHOP)]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()},`],...addr({desa:1})]]],
-    [2,()=>K&&kind==='c'&&!desa&&!C&&!provTxt,()=>[[[rnd(BIZ)],[kab,true]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()}`]]]],
-    [7,()=>K&&C&&nb.length&&!desa&&!provTxt,()=>[[['Calon Anggota DPRD'],[`${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...nb].flatMap((k,i,a)=>[[u.kec],[k+(i<a.length-1?',':''),true]])]]],
-    [2,()=>K&&provTxt&&BANK[pc]&&!desa&&!C,()=>{q.parts.prov=P[1]&&BANK[pc].includes(P[1])?P[1]:P[0];const bw=BANK[pc].split(' '),pw=q.parts.prov.split(' ');const at=bw.findIndex((w,i)=>pw.every((x,j)=>bw[i+j]===x));
+    [2,()=>K&&city&&!desa&&!C&&!provTxt,()=>[[[rnd(BIZ)],[kab,true]],[[`Jl. ${rnd(STREET)} No. ${n()}${n()}`]]]],
+    [7,()=>K&&C&&near.length&&!desa&&!provTxt,()=>[[['Calon Anggota DPRD'],[`${KK} ${kab}`,true]],[[`Dapil ${n()}:`],...[kec,...near].flatMap((k,i,a)=>[[unit.district],[k+(i<a.length-1?',':''),true]])]]],
+    [2,()=>K&&provTxt&&prov.bank&&!desa&&!C,()=>{
+      // regional bank: the province (or its short form) inside the bank's name
+      q.parts.prov=prov.short&&prov.bank.includes(prov.short)?prov.short:prov.name;
+      const bw=prov.bank.split(' '),pw=q.parts.prov.split(' '),at=bw.findIndex((w,i)=>pw.every((x,j)=>bw[i+j]===x));
       return [[[bw.slice(0,at).join(' ')],[q.parts.prov,true],...(bw.length>at+pw.length?[[bw.slice(at+pw.length).join(' ')]]:[])],[['Kantor Cabang'],[kab,true]]]}],
-    [1,()=>K&&provTxt&&P[1]&&!desa&&!C,()=>{q.parts.prov=P[1];return [[[P[1],true],[rnd(['Motor','Cell','Printing','Mandiri'])]],[...sKab()]]}],
+    [1,()=>K&&provTxt&&prov.short&&!desa&&!C,()=>{q.parts.prov=prov.short;return [[[prov.short,true],[rnd(['Motor','Cell','Printing','Mandiri'])]],[...sKab()]]}],
   ].filter(f=>f[1]());
-  let tot=F.reduce((a,f)=>a+f[0],0),r=Math.random()*tot,fr=F[0];
-  for(const f of F){if((r-=f[0])<0){fr=f;break}}
-  [q.pre,q.main]=fr[2]();
+  let r=Math.random()*F.reduce((a,f)=>a+f[0],0),frame=F[0];
+  for(const f of F){if((r-=f[0])<0){frame=f;break}}
+  [q.pre,q.main]=frame[2]();
   // the frame may drop levels it can't show; record what is actually on the sign
   const txt=[...q.pre,...q.main].map(s=>s[0]).join(' ');
-  q.shown={kab:txt.includes(kab)&&K,prov:q.parts.prov&&txt.includes(q.parts.prov.replace('Provinsi ',''))?q.parts.prov:null,
-    desa:desa&&txt.includes(desa)?desa:null,kec:C&&txt.includes(kec)?kec:null};
-  q.txt=txt;q.nb=nb;q.clues=cluesOf(q);
+  q.shown={kab:K&&txt.includes(kab),prov:q.parts.prov&&txt.includes(q.parts.prov.replace('Provinsi ',''))?q.parts.prov:null,
+    desa:desa&&txt.includes(desa)?desa:null,kec:C&&txt.includes(kec)?kec:null,
+    near:txt.includes('Dapil')?near:[]};
+  q.clues=cluesOf(q);
   return q;
 }
-let PRX=null;
+
+// What the sign tells you, for the result card (and the study-mode hint line).
+// Sure facts (regency, province) first; then village words and patterns, most reliable first.
 function cluesOf(q){
-  const c=[],pc=Math.floor(q.reg/100),P=PROV[pc],s=q.shown;
-  if(s.kab){const kk=q.kind==='k'?'군':'시',g=glossOf(q.kab,true).filter(([w])=>!(q.kabRule&&new RegExp(q.kabRule.rx).test(w.toUpperCase())));
-    const bits=g.length?[g.map(([w,m])=>`${w}=${m}`).join(', ')]:[];
-    c.push({k:`${q.kind==='k'?'Kab.':'Kota'} ${q.kab}`,ko:`${P[2]}의 ${kk}`+(bits.length?` · ${bits.join(' · ')}`:''),hint:`${kk} 이름`+(bits.length?` · ${bits.join(' · ')}`:'')})}
-  if(s.prov){const ab=s.prov===P[1];
-    if(s.kab&&!ab){}// the regency line already names the province
-    else if(s.kab)c[0].ko+=` · ${s.prov} = ${P[0]}`;
-    else c.push({k:s.prov,ko:ab?`${P[0]} 줄임말 → ${P[2]}`:`${P[2]} (도 이름)`,hint:ab?'도 이름 줄임말':'도 이름'})}
-  if(s.desa&&q.unit.k)c.push(unitRow(q.unit.k,q.unit.v+(q.unit.k==='bali'?' · Perbekel':'')));
-  if(s.kec&&q.unit.kec==='Kapanewon'&&!(s.desa&&q.unit.k))c.push(unitRow('kapanewon','Kapanewon'));
-  // survey-based patterns: high-confidence ones explain the answer, the rest go to the tip
-  PRX=PRX||D.pats.map(r=>new RegExp(r.rx));
-  const names=[s.kab&&q.kab,s.kec,s.desa,...(q.txt.includes('Dapil')?q.nb:[])].filter(Boolean),seen=new Set(c.map(x=>x.pid));
-  // a pattern counts once; the row lists only the words this sign actually shows, each with its meaning
-  const NS=names.map(n=>n.toUpperCase());
-  D.pats.forEach((r,i)=>{if(seen.has(r.id)||!r.regions.includes(q.region)||!NS.some(N=>PRX[i].test(N)))return;
-    seen.add(r.id);
-    const ws=r.words.filter(w=>{const x=new RegExp(w[2]);return NS.some(N=>x.test(N))}),use=ws.length?ws:r.words;
-    c.push({pid:r.id,k:use.map(w=>w[0]).join(' · '),ko:`${use.map(w=>w[1]).join(' · ')} (${r.lang})`,regs:r.regions,pct:r.pct,hint:r.lang})});
-  // sure facts (regency, province) stay on top; metas follow by how often they hold
-  const top=c.filter(x=>x.pct==null),metas=c.filter(x=>x.pct!=null).sort((a,b)=>b.pct-a.pct);
-  return [...top,...metas];
+  const c=[],s=q.shown,prov=P.provinces[q.provCode];
+  if(s.kab){
+    const kabPat=patternFor(q.kab,q.region),kk=q.city?'시':'군';
+    const g=glossOf(q.kab).filter(([w])=>!(kabPat&&kabPat.re.test(w.toUpperCase())));
+    const read=g.length?` · ${g.map(([w,m])=>`${w}=${m}`).join(', ')}`:'';
+    c.push({k:`${q.city?'Kota':'Kab.'} ${q.kab}`,ko:`${prov.ko}의 ${kk}${read}`,hint:`${kk} 이름${read}`});
+  }
+  if(s.prov){const short=s.prov===prov.short;
+    if(s.kab){if(short)c[0].ko+=` · ${s.prov} = ${prov.name}`}   // a full province name is already on the regency line
+    else c.push({k:s.prov,ko:short?`${prov.name} 줄임말 → ${prov.ko}`:`${prov.ko} (도 이름)`,hint:short?'도 이름 줄임말':'도 이름'});
+  }
+  const u=q.unit,unitRow=(k,ko)=>({pid:'unit',k,ko,regs:u.regions,pct:100,hint:'마을을 부르는 말 (지역마다 다름)'});
+  if(s.desa&&u.regions)c.push(unitRow(u.label||u.village,u.ko));
+  else if(s.kec&&u.district_ko)c.push(unitRow(u.district,u.district_ko));
+  // each pattern once; the row lists only the words this sign shows, with their meanings
+  const names=[s.kab&&q.kab,s.kec,s.desa,...s.near].filter(Boolean).map(n=>n.toUpperCase());
+  for(const p of H.patterns){
+    if(!p.regions.includes(q.region)||!names.some(N=>p.re.test(N)))continue;
+    const ws=p.words.filter(w=>names.some(N=>w.re.test(N)));
+    c.push({pid:p.id,k:ws.map(w=>w.text).join(' · '),ko:`${ws.map(w=>w.ko).join(' · ')} (${p.lang})`,regs:p.regions,pct:p.pct,hint:p.lang});
+  }
+  const facts=c.filter(x=>x.pct==null),metas=c.filter(x=>x.pct!=null).sort((a,b)=>b.pct-a.pct);
+  return [...facts,...metas];
 }
+
+// ==== sign and clue rendering ====
+function ruby(text,kw){
+  return text.split(' ').map(w=>{
+    const core=w.replace(/[,:·]+$/,''),tail=w.slice(core.length);
+    const h=/\.$|^\d|^No\.?$|^RT|^RW/.test(core)||!/[a-z]/i.test(core)?'':toHangul(core.replace(/[^A-Za-z-]/g,''));
+    const b=kw?`<i>${esc(core)}</i>`:esc(core);
+    return (h?`<ruby>${b}<rt>${h}</rt></ruby>`:b)+esc(tail);
+  }).join(' ');
+}
+const segHTML=(segs,on)=>segs.map(([t,hl])=>ruby(t,on&&hl)).join(' ');
+// pattern chips read each word; sound features (cc · bb · pp) stay as written
+const chipHTML=c=>`<span class="chipk">${c.pid?c.k.split(' · ').map(t=>/^[A-Za-z ]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
+// the regions a clue points to (tap to see them on the map) and how often it holds there
+const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}"><span class="pct${c.pct<85?' lo':''}">${c.pct}%</span>${c.regs.map(k=>esc(regionName(k))).join(' · ')}</span>`;
+const rowHTML=c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span>${c.pid?regHTML(c):''}</div>`;
 function sizeName(){
   const w=$('game').clientWidth-32,h=innerHeight;
   const t=cur.main.map(s=>s[0]).join(' '),longest=Math.max(...t.split(' ').map(s=>s.length)),words=t.split(' ').length;
   const fs=Math.min(w/(longest*.64),h*(words>6?.045:words>3?.055:words>2?.07:h<720?.08:.1),110);
   $('name').style.setProperty('--fs',Math.max(words>6?22:26,fs)+'px');
 }
-const chipHTML=c=>`<span class="chipk">${c.raw?c.k:c.pid?c.k.split(' · ').map(t=>/^[A-Za-z ]+$/.test(t)?ruby(t):esc(t)).join(' · '):ruby(c.k)}</span>`;
-// pattern rows: meaning, then the regions it points to (tap to see them on the map) and how often it holds there
-const regHTML=c=>`<span class="tap rg" data-z="regs:${c.regs.join(',')}"><span class="pct${c.pct<85?' lo':''}">${c.pct}%</span>${c.regs.map(k=>esc(REG[k][0])).join(' · ')}</span>`;
-const rowHTML=c=>`<div class="cl">${chipHTML(c)}<span>${esc(c.ko)}</span>${c.pid?regHTML(c):''}</div>`;
 function renderQ(){
   const on=learn()||cur.answered;
   $('pre').innerHTML=segHTML(cur.pre,on);
@@ -611,7 +571,12 @@ function renderQ(){
   if(!h.hidden)h.innerHTML=cur.clues.length?cur.clues.map(c=>`<span>${chipHTML(c)} ${esc(c.hint)}</span>`).join(''):'<span>지명 패턴 없음 · 감으로</span>';
 }
 
-// ---- map: pan / pinch / wheel / tap ----
+// ==== game state ====
+let cur=null,mode='game',pool=[],sel=new Set();
+const st={n:0,hp:HP_MAX,score:0,dists:[]};
+const learn=()=>mode==='learn';
+
+// ==== map: pan / pinch / wheel / tap ====
 const svg=$('map');let vb=FULL.slice(),home=FULL.slice();
 const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
 function vbSet(v){vb=v;svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));scalePins()}
@@ -662,8 +627,7 @@ function drawBase(){
   mk('path',{d:G.context,class:'ctx'},svg);
   const gl=mk('g',{id:'lands'},svg);
   Object.entries(G.regions).forEach(([k,d])=>mk('path',{d,class:'land','data-k':k},gl));
-  mk('path',{d:G.islands.bali,class:'land','data-k':'bali'},gl);
-  mk('path',{d:G.nusa_rest,class:'land'},gl);
+  mk('path',{d:G.other_land,class:'land'},gl);
   Object.values(G.islands).forEach(d=>mk('path',{d,class:'coast'},svg));
   mk('g',{id:'over'},svg);
 }
@@ -683,7 +647,7 @@ function dropPin(cx,cy){
   const g=$('guess');g.disabled=false;g.textContent='GUESS';
 }
 
-// ---- timer ----
+// ==== timer ====
 let tRaf=0;
 function stopTimer(){cancelAnimationFrame(tRaf);tRaf=0}
 function startTimer(){
@@ -699,7 +663,7 @@ function startTimer(){
   };tRaf=requestAnimationFrame(tick);
 }
 
-// ---- photo: the next round's picture is fetched while the current result is on screen ----
+// ==== photo: the next round's picture is fetched while the current result is on screen ====
 // Street View via the Maps Embed API. The top of the frame (address card) is pushed out of view
 // while guessing and slides back in on the result.
 function loadPhoto(q){
@@ -715,7 +679,7 @@ function loadPhoto(q){
 let nextQ=null;
 function prepNext(){const q=makeQ(rnd(pool));nextQ={q,photo:loadPhoto(q)};}
 
-// ---- view animation ----
+// ==== view animation ====
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function animVB(to,ms,done){
   const from=vb.slice();if(RM){vbSet(to);return done&&done()}
@@ -728,7 +692,7 @@ function countUp(el,to,ms,fmtFn){
   const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/ms);el.textContent=fmtFn(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step);
 }
 
-// ---- HP ----
+// ==== HP ====
 function setHP(v,instant){
   const r=Math.max(0,v)/HP_MAX,hp=$('hp');
   $('hpFill').style.transform=`scaleX(${r})`;
@@ -748,7 +712,7 @@ function hitFX(delta){
   $('hp').classList.toggle('heal',delta>0);
 }
 
-// ---- rounds ----
+// ==== rounds ====
 function hud(){
   $('hp').hidden=learn();$('score').hidden=!learn();$('tm').hidden=learn();
   if(learn())$('score').textContent=st.n?`AVG ${fmt(st.score/st.n)}`:'STUDY';
@@ -769,6 +733,7 @@ async function newRound(){
   flash(learn()?'GO!':`ROUND ${st.n+1}`);
   startTimer();
 }
+// ==== result ====
 function finish(){
   if(!cur||cur.answered)return;
   cur.answered=true;stopTimer();$('guess').hidden=true;
@@ -792,8 +757,8 @@ function finish(){
   const rb=$('rbar'),r0=learn()?0:Math.max(0,hp0)/HP_MAX,r1=learn()?pts/5000:Math.max(0,st.hp)/HP_MAX;
   rb.querySelectorAll('i').forEach(i=>i.style.transform=`scaleX(${learn()?0:r0})`);
   // where it was
-  $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(REG[cur.region][0])}</span></h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.kind==='k'?'군':'시'}</span></p>`;
-  // the sign, what gave it away, and a tip
+  $('whereBox').innerHTML=`<h3><span class="tap" data-z="prov">${esc(regionName(cur.region))}</span></h3><p><span class="tap" data-z="kec">${ruby(cur.kec)} 면</span> · <span class="tap" data-z="kab">${ruby(cur.kab)} ${cur.city?'시':'군'}</span></p>`;
+  // the sign and what gave it away
   const sign=`<div class="sg"><span class="p">${segHTML(cur.pre,true)}</span> ${segHTML(cur.main,true)}</div>`;
   const clue=cur.clues.length?cur.clues.map(rowHTML).join('')
     :`<div class="cl"><span>지역 단서 없음</span></div>`;
@@ -838,7 +803,7 @@ function finish(){
   });
   $('next').focus({preventScroll:true});
 }
-// keep the result panel on one screen: tighten the card, then show two clues, then drop the tip
+// keep NEXT on screen: tighten the card if it overflows (it scrolls beyond that)
 function fitRes(){
   const r=$('res'),c=$('clue');if(r.hidden)return;
   c.classList.remove('tight');
@@ -847,7 +812,7 @@ function fitRes(){
 addEventListener('resize',()=>{if(cur&&cur.answered)fitRes()});
 // tap a place name on the result: outline that area and zoom to it with room around it
 const bndCache={};
-function bnd(prov){return bndCache[prov]||(bndCache[prov]=fetch(`bnd/${prov}.json`).then(r=>r.json()).catch(()=>({kab:{},kec:{}})))}
+function bnd(prov){return bndCache[prov]||(bndCache[prov]=fetch(`data/bnd/${prov}.json`).then(r=>r.json()).catch(()=>({kab:{},kec:{}})))}
 async function zoomArea(z,el){
   if(!cur||!cur.answered)return;
   const over=$('over');over.querySelectorAll('.hl').forEach(p=>p.remove());
@@ -862,13 +827,14 @@ async function zoomArea(z,el){
     const w=Math.max((x1-x0)*1.5,60),h=Math.max((y1-y0)*1.5,40);
     animVB(fitAspect([(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]),550);return}
   if(z==='prov')d=svg.querySelector(`.land[data-k="${cur.region}"]`)?.getAttribute('d');
-  else{const b=await bnd(cur.kcode.slice(0,2));d=z==='kab'?b.kab[cur.kcode.slice(0,5)]:b.kec[cur.kcode]}
+  else{const b=await bnd(cur.code.slice(0,2));d=z==='kab'?b.kab[cur.code.slice(0,5)]:b.kec[cur.code]}   // outlines use the polygon (Kemendagri) code
   if(!d||!el.classList.contains('on'))return;
   const p=mk('path',{d,class:'hl'});over.insertBefore(p,over.firstChild);
   const bb=p.getBBox(),w=Math.max(bb.width*2.6,24),h=Math.max(bb.height*2.6,16),cx=bb.x+bb.width/2,cy=bb.y+bb.height/2;
   animVB(fitAspect([cx-w/2,cy-h/2,w,h]),550);
 }
 ['whereBox','clue'].forEach(id=>$(id).addEventListener('click',e=>{const t=e.target.closest('.tap');if(t)zoomArea(t.dataset.z,t)}));
+// ==== game start / over ====
 function gameOver(){
   const ds=st.dists;$('oRounds').textContent=st.n;
   $('oAvg').textContent=ds.length?fmt(ds.reduce((a,b)=>a+b,0)/ds.length):'—';
@@ -877,7 +843,7 @@ function gameOver(){
 }
 async function start(){
   Object.assign(st,{n:0,hp:HP_MAX,score:0,dists:[]});
-  pool=D.locs.filter(l=>sel.has(l[4]));if(!pool.length)return;
+  pool=P.locations.rows.filter(row=>sel.has(P.regencies[P.districts[row[4]].regency].region));if(!pool.length)return;
   home=homeOf();
   $('overOv').hidden=true;setHP(HP_MAX,true);
   const s=$('start');s.disabled=true;s.textContent='LOADING…';
@@ -886,53 +852,67 @@ async function start(){
   scene('game');newRound();
 }
 const pad=b=>{const w=b[2]-b[0],h=b[3]-b[1];return [b[0]-w*.06-10,b[1]-h*.06-10,w*1.12+20,h*1.12+20]};
-const islesOn=()=>[...new Set([...sel].map(k=>REG[k][1]))];
-const allOn=()=>sel.size===ALLREG.length;
+const islesOn=()=>[...new Set([...sel].map(islandOf))];
+const allOn=()=>!!P&&sel.size===REGIONS().length;
 function homeOf(){
   if(allOn()||!G)return FULL.slice();
   const bs=islesOn().map(i=>G.bbox[i]).filter(Boolean);if(!bs.length)return FULL.slice();
   return pad([Math.min(...bs.map(b=>b[0])),Math.min(...bs.map(b=>b[1])),Math.max(...bs.map(b=>b[2])),Math.max(...bs.map(b=>b[3]))]);
 }
 
-// ---- title ----
+// ==== title ====
 function drawArt(){
   const s=$('art');s.innerHTML='';s.setAttribute('viewBox','0 20 1400 690');s.setAttribute('preserveAspectRatio','xMidYMin meet');
   mk('path',{d:G.context,class:'x'},s);
   const on=new Set(allOn()?[]:islesOn());
   Object.entries(G.islands).forEach(([k,d])=>mk('path',{d,class:'i'+(on.has(k)?' on':'')},s));
 }
+const regionsOn=island=>REGIONS().filter(r=>islandOf(r)===island);
 function whereSummary(){
-  if(allOn())return 'All Indonesia';if(!sel.size)return 'Nothing picked';
-  const full=[],part=[];
-  Object.keys(ISL).forEach(i=>{const rs=ALLREG.filter(k=>REG[k][1]===i),n=rs.filter(k=>sel.has(k)).length;if(n===rs.length)full.push(ISL[i]);else if(n)part.push(...rs.filter(k=>sel.has(k)).map(k=>REG[k][0]))});
-  const names=[...full,...part];return names.length<=3?names.join(' · '):`${sel.size} of ${ALLREG.length} areas`;
+  if(!P)return '';if(allOn())return 'All Indonesia';if(!sel.size)return 'Nothing picked';
+  const names=[];
+  for(const [i,name] of Object.entries(P.islands)){const rs=regionsOn(i),on=rs.filter(r=>sel.has(r));
+    if(on.length===rs.length)names.push(name);else names.push(...on.map(regionName))}
+  return names.length<=3?names.join(' · '):`${sel.size} of ${REGIONS().length} areas`;
 }
 function syncTitle(){
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
   $('whereSum').textContent=whereSummary();
-  const s=$('start');if(D){s.disabled=!sel.size;s.textContent=sel.size?'START':'PICK A REGION'}
-  if(G)drawArt();
+  if(!P)return;
+  const s=$('start');s.disabled=!sel.size;s.textContent=sel.size?'START':'PICK A REGION';
+  drawArt();
   try{localStorage.setItem('ig-m',mode);localStorage.setItem('ig-sel',JSON.stringify([...sel]))}catch(e){}
 }
 function drawWhere(){
-  $('wgrid').innerHTML=Object.entries(ISL).map(([i,n])=>{
-    const rs=ALLREG.filter(k=>REG[k][1]===i),c=rs.filter(k=>sel.has(k)).length;
-    const st=c===rs.length?'true':c?'mixed':'false';
-    return `<div class="wg"><button class="wi" data-i="${i}" aria-pressed="${st}"><i>${c===rs.length?'✓':c?'–':''}</i>${n}</button>`+
-      (rs.length>1?`<div class="isles">${rs.map(k=>`<button data-r="${k}" aria-pressed="${sel.has(k)}">${REG[k][0]}</button>`).join('')}</div>`:'')+'</div>';
+  $('wgrid').innerHTML=Object.entries(P.islands).map(([i,name])=>{
+    const rs=regionsOn(i),c=rs.filter(r=>sel.has(r)).length,state=c===rs.length?'true':c?'mixed':'false';
+    return `<div class="wg"><button class="wi" data-i="${i}" aria-pressed="${state}"><i>${c===rs.length?'✓':c?'–':''}</i>${name}</button>`+
+      (rs.length>1?`<div class="isles">${rs.map(r=>`<button data-r="${r}" aria-pressed="${sel.has(r)}">${esc(regionName(r))}</button>`).join('')}</div>`:'')+'</div>';
   }).join('');
   syncTitle();
+}
+// saved choices; Bangka Belitung was part of South Sumatra until it got its own region
+function restoreChoices(){
+  sel=new Set(REGIONS());
+  try{
+    mode=localStorage.getItem('ig-m')==='learn'?'learn':'game';
+    const saved=JSON.parse(localStorage.getItem('ig-sel')||'null');
+    if(Array.isArray(saved)){
+      sel=new Set(saved.filter(r=>P.regions[r]));
+      if(!localStorage.getItem('ig-babel')){if(sel.has('sumsel'))sel.add('babel');localStorage.setItem('ig-babel','1')}
+    }
+  }catch(e){}
 }
 function scene(id){$('title').hidden=id!=='title';$('game').hidden=id!=='game'}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncTitle()});
 $('openWhere').onclick=()=>{drawWhere();$('whereOv').hidden=false;$('closeWhere').focus({preventScroll:true})};
 const closeWhere=()=>{$('whereOv').hidden=true};
 $('closeWhere').onclick=closeWhere;$('whereOv').onclick=e=>{if(e.target===$('whereOv'))closeWhere()};
-$('wAll').onclick=()=>{sel=new Set(ALLREG);drawWhere()};$('wNone').onclick=()=>{sel.clear();drawWhere()};
+$('wAll').onclick=()=>{sel=new Set(REGIONS());drawWhere()};$('wNone').onclick=()=>{sel.clear();drawWhere()};
 $('wgrid').onclick=e=>{
   const r=e.target.closest('[data-r]')?.dataset.r,i=e.target.closest('[data-i]')?.dataset.i;
   if(r){sel.has(r)?sel.delete(r):sel.add(r)}
-  else if(i){const rs=ALLREG.filter(k=>REG[k][1]===i),all=rs.every(k=>sel.has(k));rs.forEach(k=>all?sel.delete(k):sel.add(k))}
+  else if(i){const rs=regionsOn(i),all=rs.every(r=>sel.has(r));rs.forEach(r=>all?sel.delete(r):sel.add(r))}
   else return;drawWhere();
 };
 $('start').onclick=start;
@@ -948,9 +928,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeLic();closeWhere()}
   else if(e.key==='Enter'&&!$('game').hidden&&cur&&!e.repeat&&$('overOv').hidden){e.preventDefault();cur.answered?$('next').click():(cur.pin&&finish())}
 });
+// ==== start ====
 syncTitle();
-Promise.all([fetch('geo.json').then(r=>r.json()),fetch('locs.json').then(r=>r.json())]).then(([g,d])=>{
-  G=g;D=d;syncTitle();
+const load=f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+Promise.all([load('geo'),load('places'),load('hints')]).then(([geo,places,hints])=>{
+  useData(geo,places,hints);restoreChoices();syncTitle();
 }).catch(err=>{$('start').textContent='COULD NOT LOAD';console.error(err)});
 }
 </script>

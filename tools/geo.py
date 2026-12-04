@@ -1,126 +1,120 @@
-"""Build simplified SVG paths for island groups and in-island regions."""
-import json, sys
-from shapely.geometry import shape, MultiPolygon, Polygon
+"""Map shapes, in the game's map units: x = (lon - 94.5) * 40, y = (6.5 - lat) * 40.
+
+data/geo.json        islands (title art, area picker), regions (answer highlight, hint zoom),
+                     other land for context, and island bounding boxes.
+data/bnd/{prov}.json regency and district outlines for the result screen, only for areas that
+                     have game locations; one file per province so a round loads only one.
+
+Sources: provinces.geojson (province shapes), wilayah_boundaries (regency and district shapes)."""
+import glob, json, os, re
+from collections import defaultdict
+from shapely.geometry import shape, Polygon, MultiPolygon
 from shapely.ops import unary_union
 
-SRC = sys.argv[1]
-OUT = sys.argv[2]
-
-SLUG = {
-    'special-region-of-aceh': 11, 'north-sumatera': 12, 'west-sumatera': 13, 'riau': 14,
-    'jambi': 15, 'south-sumatera': 16, 'bengkulu': 17, 'lampung': 18,
-    'bangka-belitung-islands': 19, 'riau-islands': 21,
-    'jakarta-special-capital-region': 31, 'west-java': 32, 'central-java': 33,
-    'special-region-of-yogyakarta': 34, 'east-java': 35, 'banten': 36,
-    'bali': 51, 'west-nusa-tenggara': 52, 'east-nusa-tenggara': 53,
-    'west-kalimantan': 61, 'central-kalimantan': 62, 'south-kalimantan': 63, 'east-kalimantan': 64,
-    'north-sulawesi': 71, 'central-sulawesi': 72, 'south-sulawesi': 73,
-    'southeast-sulawesi': 74, 'gorontalo': 75, 'west-sulawesi': 76,
-    'north-maluku': 82,
-}
-
-# island groups -> province codes
-ISLANDS = {
-    'sumatra': [11, 12, 13, 14, 15, 16, 17, 18, 19, 21],
-    'java': [31, 32, 33, 34, 35, 36],
-    'bali': [51],
-    'nusa': [52, 53],
-    'kalimantan': [61, 62, 63, 64],
-    'sulawesi': [71, 72, 73, 74, 75, 76],
-    'maluku': [82],
-}
-# in-island regions -> province codes (small ones merged)
-REGIONS = {
-    'aceh': [11], 'sumut': [12], 'sumbar': [13], 'riau': [14, 21], 'jambi': [15],
-    'sumsel': [16], 'babel': [19], 'bengkulu': [17], 'lampung': [18],
-    'banten': [36], 'jabar': [32, 31], 'jateng': [33], 'diy': [34], 'jatim': [35],
-    'kalbar': [61], 'kalteng': [62], 'kalsel': [63], 'kaltim': [64],
-    'sulut': [71], 'gorontalo': [75], 'sulteng': [72], 'sulbar': [76], 'sulsel': [73], 'sultra': [74],
-    'malut': [82],
-}
+from reference import ISLANDS, REGIONS, GEO_SLUG
 
 LON0, LAT0, K = 94.5, 6.5, 40.0
+SQL_ROW = re.compile(r"^\s*\('([\d.]+)','((?:[^'\\]|\\.|'')*)',(-?[\d.]+),(-?[\d.]+),'(\[.*\])'\)")
 
 
 def proj(lon, lat):
-    return ((lon - LON0) * K, (LAT0 - lat) * K)
+    return (lon - LON0) * K, (LAT0 - lat) * K
 
 
-def polys(g):
+def parts(g):
     if isinstance(g, Polygon):
         return [g]
-    if isinstance(g, MultiPolygon):
-        return list(g.geoms)
     return [p for p in getattr(g, 'geoms', []) if isinstance(p, Polygon)]
 
 
+def path(g, tol, min_area):
+    out = []
+    for p in parts(g.simplify(tol, preserve_topology=True)):
+        if p.is_empty or p.area < min_area:
+            continue
+        pts = [proj(x, y) for x, y in p.exterior.coords]
+        out.append('M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts[:-1]) + 'Z')
+    return ''.join(out)
+
+
 def nusa_island(p):
-    c = p.centroid
-    lon, lat = c.x, c.y
+    """Nusa Tenggara provinces span several islands; the regions follow the islands."""
+    lon, lat = p.centroid.x, p.centroid.y
     if 115.0 < lon < 116.75:
         return 'lombok'
     if 116.75 <= lon < 119.3 and lat > -9.2:
         return 'sumbawa'
-    if 118.9 < lon < 120.95 and lat < -9.2 and lat > -10.5:
+    if 118.9 < lon < 120.95 and -10.5 < lat < -9.2:
         return 'sumba'
     if 119.3 <= lon < 123.35 and lat > -9.0:
         return 'flores'
-    if lon >= 123.4 and lat < -8.9 and lat > -10.4:
+    if lon >= 123.4 and -10.4 < lat < -8.9:
         return 'timor'
     return None
 
 
-def to_path(g, tol=0.012, min_area=0.0008):
-    g = g.simplify(tol, preserve_topology=True)
-    out = []
-    for p in polys(g):
-        if p.area < min_area:
-            continue
-        for ring in [p.exterior]:
-            pts = [proj(x, y) for x, y in ring.coords]
-            s = 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts[:-1]) + 'Z'
-            out.append(s)
-    return ''.join(out)
-
-
-def main():
-    d = json.load(open(SRC))
-    by_code = {}
-    context = []
-    for f in d['features']:
+def build_map(src, out_path):
+    by_code, context = {}, []
+    for f in json.load(open(f'{src}/provinces.geojson'))['features']:
         g = shape(f['geometry']).buffer(0)
-        code = SLUG.get(f['properties']['slug'])
-        if code is None:
-            context.append(g)
-        else:
-            by_code[code] = g
+        code = GEO_SLUG.get(f['properties']['slug'])
+        (context.append(g) if code is None else by_code.__setitem__(code, g))
 
-    res = {'islands': {}, 'regions': {}, 'context': '', 'bbox': {}}
-    for k, codes in ISLANDS.items():
-        u = unary_union([by_code[c] for c in codes]).buffer(0.01).buffer(-0.01)
-        res['islands'][k] = to_path(u)
+    # the source map predates North Kalimantan (65); its land is inside East Kalimantan (64)
+    island_provs = defaultdict(set)
+    for _, _, island, provs, regs in REGIONS.values():
+        island_provs[island] |= set(provs) | {r // 100 for r in regs}
+    res = dict(islands={}, bbox={}, regions={})
+    for island in ISLANDS:
+        u = unary_union([by_code[c] for c in sorted(island_provs[island]) if c in by_code]).buffer(0.01).buffer(-0.01)
+        res['islands'][island] = path(u, .012, .0008)
         b = u.bounds
-        res['bbox'][k] = [*proj(b[0], b[3]), *proj(b[2], b[1])]
-    for k, codes in REGIONS.items():
-        u = unary_union([by_code[c] for c in codes]).buffer(0.005).buffer(-0.005)
-        res['regions'][k] = to_path(u, tol=0.008, min_area=0.0004)
-    # Nusa Tenggara islands
-    parts = {}
-    rest = []
+        res['bbox'][island] = [round(v, 1) for v in (*proj(b[0], b[3]), *proj(b[2], b[1]))]
+
+    nusa, rest = defaultdict(list), []
     for c in (52, 53):
-        for p in polys(by_code[c]):
+        for p in parts(by_code[c]):
             n = nusa_island(p)
-            (parts.setdefault(n, []) if n else rest).append(p)
-    for n, ps in parts.items():
-        res['regions'][n] = to_path(unary_union(ps), tol=0.006, min_area=0.0002)
-    res['nusa_rest'] = to_path(unary_union(rest), tol=0.006, min_area=0.0002)
-    res['context'] = to_path(unary_union(context), tol=0.02, min_area=0.003)
-    # bbox for Sulawesi-ish uses full extents; total map size
-    allb = unary_union(list(by_code.values()) + context).bounds
-    res['size'] = [*proj(allb[0], allb[3]), *proj(allb[2], allb[1])]
-    json.dump(res, open(OUT, 'w'), separators=(',', ':'))
-    print({k: len(v) for k, v in res['regions'].items()})
-    print('islands', {k: len(v) for k, v in res['islands'].items()}, 'size', res['size'])
+            (nusa[n] if n else rest).append(p)
+    for rid, (_, _, _, provs, _) in REGIONS.items():
+        if provs:
+            u = unary_union([by_code[c] for c in provs if c in by_code]).buffer(0.005).buffer(-0.005)
+            res['regions'][rid] = path(u, .008, .0004)
+        else:
+            res['regions'][rid] = path(unary_union(nusa[rid]), .006, .0002)
+    res['other_land'] = path(unary_union(rest), .006, .0002)        # small Nusa Tenggara islands outside the regions
+    res['context'] = path(unary_union(context), .02, .003)          # neighbouring countries, Maluku, Papua
+    json.dump(res, open(out_path, 'w'), separators=(',', ':'))
+    print(f'geo: {len(res["regions"])} regions, {len(res["islands"])} islands, {os.path.getsize(out_path) // 1024} KB')
 
 
-main()
+def geom(raw):
+    def rings(o):
+        if isinstance(o, list) and o and isinstance(o[0], list) and o[0] and isinstance(o[0][0], (int, float)):
+            return [o]
+        return [r for x in (o if isinstance(o, list) else []) for r in rings(x)]
+    ps = [Polygon([(lng, lat) for lat, lng in ring]).buffer(0) for ring in rings(json.loads(raw)) if len(ring) >= 4]
+    ps = [p for p in ps if not p.is_empty]
+    return unary_union(ps) if ps else None
+
+
+def build_outlines(src, places, out_dir):
+    need = {'kec': set(places['districts']), 'kab': {c[:5] for c in places['districts']}}
+    files = defaultdict(lambda: {'kab': {}, 'kec': {}})
+    for level, tol, min_area in (('kab', .004, .00002), ('kec', .0015, .000005)):
+        for f in glob.glob(f'{src}/wilayah_boundaries/db/{level}/*.sql'):
+            for line in open(f, encoding='utf-8'):
+                m = SQL_ROW.match(line)
+                if not m or m.group(1) not in need[level]:
+                    continue
+                g = geom(m.group(5))
+                d = path(g, tol, min_area) if g is not None else ''
+                if d:
+                    files[m.group(1)[:2]][level][m.group(1)] = d
+    os.makedirs(out_dir, exist_ok=True)
+    for old in glob.glob(f'{out_dir}/*.json'):
+        os.remove(old)
+    for prov, data in files.items():
+        json.dump(data, open(f'{out_dir}/{prov}.json', 'w'), separators=(',', ':'))
+    print(f'outlines: {len(files)} provinces, {sum(len(v["kab"]) for v in files.values())}/{len(need["kab"])} regencies,',
+          f'{sum(len(v["kec"]) for v in files.values())}/{len(need["kec"])} districts')
