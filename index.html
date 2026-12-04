@@ -69,8 +69,13 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 /* stage: Street View photo with the sign as a caption, or a red board when there is no photo */
 .stage{flex:none;position:relative;background:var(--red);color:#fff;overflow:hidden}
 #game.ph .stage{height:46dvh;background:var(--ink)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-#game.ph .stage img{display:block;animation:phin .5s ease-out}
+.sv{position:absolute;inset:0;overflow:hidden;display:none;background:var(--ink)}
+#game.ph .sv{display:block}
+.sv iframe{position:absolute;left:0;top:-120px;width:100%;height:calc(100% + 120px);border:0;transition:top .5s ease,height .5s ease}
+.sv iframe.wait{visibility:hidden}
+#game.done .sv iframe{top:0;height:100%}
+#game.ph .cap{pointer-events:none}
+#game.ph .hud{pointer-events:none}#game.ph .hud>*{pointer-events:auto}
 @keyframes phin{from{opacity:0;transform:scale(1.06)}}
 .hud{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0}
 .home{width:40px;height:40px;border-radius:50%;background:rgb(20 20 20/.55);display:grid;place-items:center;flex:none}
@@ -151,7 +156,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 </style>
 <section class="scene" id="game" hidden>
   <div class="stage" id="stage">
-    <img id="phImg" alt="Street View of the location">
+    <div class="sv" id="sv"></div>
     <div class="hud">
       <button class="home" id="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="5000"><i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">5,000</span></b></div>
@@ -253,7 +258,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <h3>Map</h3>
     <p>Simplified from indonesia-en.geojson in <a href="https://github.com/superpikar/indonesia-geojson">superpikar/indonesia-geojson</a>. The repository states no license; it credits info-geospasial.com, Highcharts map data and Vizzuality growasia.</p>
     <h3>Street View</h3>
-    <p>Images from Google Street View, loaded live.</p>
+    <p>Google Street View through the Maps Embed API. This site uses Google Maps APIs; see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
     <h3>Placename patterns</h3>
     <p>From the r/geoguessr post <a href="https://www.reddit.com/r/geoguessr/comments/1fnyi06/a_guide_to_region_guessing_indonesia_placenames/">A guide to region guessing: Indonesia placenames</a>.</p>
     <h3>Korean readings</h3>
@@ -515,13 +520,16 @@ function startTimer(){
 }
 
 // ---- photo: the next round's picture is fetched while the current result is on screen ----
+// Street View via the Maps Embed API. The top of the frame (address card) is pushed out of view
+// while guessing and slides back in on the result.
 function loadPhoto(q){
   return new Promise(res=>{
     if(!SV_KEY||!q.pano)return res(null);
-    const W=Math.min(innerWidth,620),H=innerHeight*.46,w=640,h=Math.min(640,Math.round(w*H/W));
-    const img=new Image(),t=setTimeout(()=>res(null),4000);
-    img.onload=()=>{clearTimeout(t);res(img.src)};img.onerror=()=>{clearTimeout(t);res(null)};
-    img.src=`https://maps.googleapis.com/maps/api/streetview?size=${w}x${h}&pano=${encodeURIComponent(q.pano)}&heading=${q.heading}&fov=90&pitch=0&return_error_code=true&key=${SV_KEY}`;
+    const f=document.createElement('iframe');f.className='wait';f.loading='eager';f.allowFullscreen=true;
+    f.referrerPolicy='no-referrer-when-downgrade';f.title='Street View';
+    const t=setTimeout(()=>res(f),5000);f.onload=()=>{clearTimeout(t);res(f)};
+    f.src=`https://www.google.com/maps/embed/v1/streetview?key=${SV_KEY}&pano=${encodeURIComponent(q.pano)}&heading=${q.heading}&pitch=0&fov=90&language=en`;
+    $('sv').appendChild(f);
   });
 }
 let nextQ=null;
@@ -573,7 +581,8 @@ async function newRound(){
   cur=nq.q;cur.answered=false;cur.pin=null;cur.photo=src;
   const game=$('game');game.classList.remove('done');game.classList.toggle('ph',!!src);
   $('res').hidden=true;$('hp').classList.remove('heal');
-  const img=$('phImg');if(src){img.src=src;$('photoLink').href=`https://www.google.com/maps/@?api=1&map_action=pano&pano=${encodeURIComponent(cur.pano)}&heading=${cur.heading}`}else img.removeAttribute('src');
+  $('sv').querySelectorAll('iframe').forEach(f=>{if(f!==src)f.remove()});
+  if(src){src.classList.remove('wait');$('photoLink').href=`https://www.google.com/maps/@?api=1&map_action=pano&pano=${encodeURIComponent(cur.pano)}&heading=${cur.heading}`}
   g.textContent='TAP THE MAP';
   drawBase();renderQ();hud();
   requestAnimationFrame(()=>vbSet(fitAspect(home)));
@@ -685,7 +694,7 @@ function scene(id){$('title').hidden=id!=='title';$('game').hidden=id!=='game'}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncTitle()});
 $('isles').onclick=e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f){where=f;syncTitle()}};
 $('start').onclick=start;
-$('home').onclick=()=>{stopTimer();cur=null;scene('title')};
+$('home').onclick=()=>{stopTimer();cur=null;nextQ=null;$('sv').innerHTML='';scene('title')};
 $('guess').onclick=()=>{if(cur&&cur.pin)finish()};
 $('next').onclick=()=>{if(!learn()&&st.hp<=0)gameOver();else newRound()};
 $('again').onclick=start;$('overHome').onclick=()=>{$('overOv').hidden=true;scene('title')};

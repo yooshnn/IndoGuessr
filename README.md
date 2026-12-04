@@ -13,4 +13,4 @@ Play: https://yooshnn.github.io/indoguessr/
 - Sign text in `locs.json` uses real village, district and regency names from [Wilayah Administratif Indonesia](https://github.com/edwardsamuel/Wilayah-Administratif-Indonesia) (source: Badan Pusat Statistik, 2018), licensed ODbL 1.0; the derived names are shared under the same ODbL 1.0. Districts were matched with boundaries from [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT).
 - `geo.json`: simplified from [superpikar/indonesia-geojson](https://github.com/superpikar/indonesia-geojson) (no license stated in that repository).
 - Placename rules follow the r/geoguessr post "A guide to region guessing: Indonesia placenames".
-- Street View images are loaded live from the Google Street View Static API. The key in `index.html` is restricted to this site.
+- Street View is shown through the Google Maps Embed API (see the [Google Privacy Policy](https://policies.google.com/privacy)). The key in `index.html` is restricted to this site.
