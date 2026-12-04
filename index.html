@@ -86,9 +86,12 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .hp.low{animation:lowpulse 1s ease-in-out infinite}
 @keyframes lowpulse{50%{box-shadow:0 0 0 4px var(--yel),0 4px 0 rgb(0 0 0/.45)}}
 .hp[hidden],.tm[hidden],.pill[hidden]{display:none}
-.tm{flex:none;background:var(--ink);color:var(--yel);font:400 19px/1 Anton,sans-serif;width:44px;height:40px;display:grid;place-items:center;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 0 rgb(0 0 0/.45)}
-.tm.low{background:var(--yel);color:var(--ink);animation:tick .5s steps(1) infinite}
-@keyframes tick{50%{transform:scale(1.12)}}
+.tm{flex:none;position:relative;overflow:hidden;background:var(--ink);color:#fff;width:78px;height:40px;display:grid;place-items:center;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 0 rgb(0 0 0/.45)}
+.tm b{font:400 21px/1 Anton,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:-3px}
+.tm i{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yel);transform-origin:left}
+.tm.low{background:var(--red);animation:tick 1s ease-in-out infinite}
+.tm.low i{background:#fff}
+@keyframes tick{0%,100%{transform:scale(1)}10%{transform:scale(1.12)}}
 .pill{margin-left:auto;background:#fff;color:var(--red);font:400 17px/1 Anton,sans-serif;padding:9px 12px;border-radius:10px;box-shadow:0 4px 0 rgb(0 0 0/.45);white-space:nowrap}
 .cap{position:relative;z-index:3;padding:8px 16px 14px}
 #game.ph .cap{position:absolute;left:0;right:0;bottom:0;padding-top:40px;background:linear-gradient(transparent,rgb(10 10 10/.82) 45%)}
@@ -106,10 +109,6 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 .hint[hidden]{display:none}
 .chipk{display:inline-block;font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
 .chipk rt{color:var(--red)}
-.tbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgb(0 0 0/.35);z-index:5}
-.tbar[hidden]{display:none}
-.tbar i{display:block;height:100%;background:var(--yel);transform-origin:left}
-.tbar.low i{background:#fff;animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 /* map */
 .mapw{flex:1;min-height:110px;position:relative;background:#fff;overflow:hidden;border-top:4px solid var(--ink)}
@@ -136,7 +135,7 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
 @keyframes gpop{0%{transform:scale(.92)}60%{transform:scale(1.04)}}
 .guess:not(:disabled):active{transform:translateY(3px);box-shadow:0 3px 0 #000}
 /* result: map shrinks into a card on the photo */
-#game.done .cap,#game.done .tbar{display:none}
+#game.done .cap{display:none}
 #game.done.ph .mapw{position:absolute;z-index:6;left:10px;top:calc(46dvh - 10px);transform:translateY(-100%);width:min(48%,270px);aspect-ratio:16/10;flex:none;min-height:0;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .open{position:absolute;right:10px;bottom:10px;z-index:5;display:none;background:var(--ink);color:#fff;font:400 15px/1 Anton,sans-serif;padding:7px 10px;letter-spacing:.03em;text-decoration:none}
 #game.done.ph .open{display:block}
@@ -157,14 +156,13 @@ rt{font:700 max(11px,.4em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",s
     <div class="hud">
       <button class="home" id="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="5000"><i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i><i class="seg"></i><b><span id="hpTxt">5,000</span><small>HP</small></b></div>
-      <span class="tm" id="tm" hidden>15</span>
+      <span class="tm" id="tm" hidden><b id="tmTxt">15:00</b><i id="tmBar"></i></span>
       <span class="pill" id="score" hidden>STUDY</span>
     </div>
     <div class="cap" id="cap">
       <div class="sign"><p class="pre" id="pre"></p><p class="name" id="name"></p></div>
       <div class="hint" id="hint" hidden></div>
     </div>
-    <div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
     <a class="open" id="photoLink" target="_blank" rel="noopener">STREET VIEW ↗</a>
   </div>
   <div class="mapw" id="mapw">
@@ -504,13 +502,13 @@ function dropPin(cx,cy){
 let tRaf=0;
 function stopTimer(){cancelAnimationFrame(tRaf);tRaf=0}
 function startTimer(){
-  stopTimer();$('tbar').hidden=learn();$('tm').hidden=learn();if(learn())return;
+  stopTimer();$('tm').hidden=learn();if(learn())return;
   cur.deadline=performance.now()+LIMIT;
   const tick=now=>{
     if(!cur||cur.answered)return;
     const left=Math.max(0,cur.deadline-now),low=left<=5000;
-    $('tfill').style.transform=`scaleX(${left/LIMIT})`;$('tbar').classList.toggle('low',low);
-    $('tm').textContent=Math.ceil(left/1000);$('tm').classList.toggle('low',low);
+    $('tmTxt').textContent=`${Math.floor(left/1000)}:${String(Math.floor(left%1000/10)).padStart(2,'0')}`;
+    $('tmBar').style.transform=`scaleX(${left/LIMIT})`;$('tm').classList.toggle('low',low);
     if(left<=0){cur.auto=!!cur.pin;return finish()}
     tRaf=requestAnimationFrame(tick);
   };tRaf=requestAnimationFrame(tick);
