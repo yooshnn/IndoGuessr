@@ -31,15 +31,15 @@ describe('answer areas on real signs', () => {
   });
 
   it('holds the spot itself (regency plus the own district, as the game does)', () => {
-    for (const q of qs) expect(measure(project(q.place.lng, q.place.lat), paths(q))!.inside).toBe(true);
+    for (const q of qs) expect(measure(project(q.place.lng, q.place.lat), project(q.place.lng, q.place.lat), paths(q))!.inside).toBe(true);
   });
 
   it('every Street View spot lies in its own district and regency', () => {
     for (const row of w.rows) {
       const b = book(row[4].slice(0, 2)), pt = project(row[1], row[0]), kec = b.kec[row[4]], kab = b.kab[row[4].slice(0, 5)];
-      expect(measure(pt, [kec])!.inside).toBe(true);
-      const kabOnly = measure(pt, [kab])!.inside;
-      expect(kabOnly || measure(pt, [kab, kec])!.inside).toBe(true);
+      expect(measure(pt, pt, [kec])!.inside).toBe(true);
+      const kabOnly = measure(pt, pt, [kab])!.inside;
+      expect(kabOnly || measure(pt, pt, [kab, kec])!.inside).toBe(true);
     }
   });
 });

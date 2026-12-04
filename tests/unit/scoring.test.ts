@@ -32,18 +32,25 @@ describe('scoring', () => {
 
 describe('answer area', () => {
   // a 10x10 square (map units; 1 unit = 1/40 degree, about 2.8 km) with a hole
-  const sq = 'M0,0L10,0L10,10L0,10ZM4,4L6,4L6,6L4,6Z';
+  const sq = 'M0,0L10,0L10,10L0,10ZM4,4L6,4L6,6L4,6Z', spot: [number, number] = [2, 5];
   it('knows inside from outside, holes included', () => {
-    expect(measure([2, 2], [sq])!.inside).toBe(true);
-    expect(measure([5, 5], [sq])!.inside).toBe(false);
-    expect(measure([15, 5], [sq])!.inside).toBe(false);
+    expect(measure([2, 2], spot, [sq])!.inside).toBe(true);
+    expect(measure([5, 5], spot, [sq])!.inside).toBe(false);
+    expect(measure([15, 5], spot, [sq])!.inside).toBe(false);
+    expect(measure([10.2, 5], spot, [sq])!.inside).toBe(true);   // within the 1.5 km slack
   });
-  it('measures to the nearest edge', () => {
-    expect(measure([10.2, 5], [sq])!.inside).toBe(true);   // within the 1 km slack
-    const m = measure([14, 5], [sq])!;
-    expect(m.nearest).toEqual([10, 5]);
-    expect(m.km).toBeGreaterThan(10.5);
+  it('counts only the line outside the area', () => {
+    const m = measure([14, 5], [8, 5], [sq])!;
+    expect(m.legs.map(l => l.inside)).toEqual([false, true]);
+    expect(m.legs[0].to).toEqual([10, 5]);
+    expect(m.km).toBeGreaterThan(10.5);   // 4 units
     expect(m.km).toBeLessThan(11.5);
   });
-  it('gives null without outlines', () => expect(measure([0, 0], [])).toBeNull());
+  it('counts a hole the line crosses, and the spot is always free', () => {
+    const m = measure([5, 5], [8, 5], [sq])!;   // from inside the hole to the right
+    expect(m.legs.map(l => l.inside)).toEqual([false, true]);
+    expect(m.km).toBeGreaterThan(2.5);   // 1 unit to the hole's edge
+    expect(m.km).toBeLessThan(3.1);
+  });
+  it('gives null without outlines', () => expect(measure([0, 0], [1, 1], [])).toBeNull());
 });

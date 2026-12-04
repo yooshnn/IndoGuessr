@@ -8,13 +8,16 @@ export interface Area {
   code: string;
 }
 
-/** Where a pin lies against the answer area. */
+/** One piece of the straight line from the pin to the spot, map units. */
+export interface Leg { from: Point; to: Point; inside: boolean }
+
+/** Where a pin lies against the answer area. The line from the pin to the spot is cut where it
+ * crosses the area's edge: the km of its pieces outside the area count, the pieces inside are free. */
 export interface Measure {
   inside: boolean;
-  /** km from the pin to the nearest edge; 0 inside */
+  /** km of the line outside the area; 0 inside */
   km: number;
-  /** the nearest edge point, in map units (the pin itself when inside) */
-  nearest: Point;
+  legs: Leg[];
 }
 
 type Ring = Point[];
@@ -43,8 +46,7 @@ function inside(p: Point, rings: Ring[]): boolean {
   return odd;
 }
 
-/** Nearest point on any ring edge, in map units. Map units are close to square at these latitudes
- * (within 2% south of 10°S), so the search runs in them; the distance is then taken on the globe. */
+/** The nearest point of any ring edge to p, map units. */
 function nearestEdge(p: Point, rings: Ring[]): Point {
   let best: Point = p, bd = Infinity;
   for (const r of rings) {
@@ -59,17 +61,48 @@ function nearestEdge(p: Point, rings: Ring[]): Point {
   return best;
 }
 
+/** Where along a→b (0..1) the segment crosses any ring edge. */
+function crossings(a: Point, b: Point, rings: Ring[]): number[] {
+  const out: number[] = [], rx = b[0] - a[0], ry = b[1] - a[1];
+  for (const r of rings) {
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [cx, cy] = r[j], sx = r[i][0] - cx, sy = r[i][1] - cy;
+      const den = rx * sy - ry * sx;
+      if (!den) continue;
+      const t = ((cx - a[0]) * sy - (cy - a[1]) * sx) / den, u = ((cx - a[0]) * ry - (cy - a[1]) * rx) / den;
+      if (t > 0 && t < 1 && u >= 0 && u <= 1) out.push(t);
+    }
+  }
+  return out.sort((x, y) => x - y);
+}
+
+const at = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const kmOf = (a: Point, b: Point) => km(unproject(...a), unproject(...b));
+
 /** The outlines are simplified to about 300 m, so a few Street View spots on a coast road or a
  * border sit just outside their own area (11 of 25,680 district and regency checks, all within
  * 1.2 km). A pin this close counts as inside. */
 export const EDGE_SLACK_KM = 1.5;
 
-/** Measures a pin (map units) against the area's outlines (path data, one per outline: the area
- * is their union); null without outlines. */
-export function measure(pin: Point, paths: string[]): Measure | null {
+/** Measures a pin against the area's outlines (path data, one per outline: the area is their
+ * union), along the straight line to the spot (map units). Null without outlines. */
+export function measure(pin: Point, spot: Point, paths: string[]): Measure | null {
   const outlines = paths.map(ringsOf), rings = outlines.flat();
   if (!rings.length) return null;
-  if (outlines.some(o => inside(pin, o))) return { inside: true, km: 0, nearest: pin };
-  const nearest = nearestEdge(pin, rings), d = km(unproject(...pin), unproject(...nearest));
-  return d <= EDGE_SLACK_KM ? { inside: true, km: 0, nearest: pin } : { inside: false, km: d, nearest };
+  const isIn = (p: Point) => outlines.some(o => inside(p, o));
+  const free = (): Measure => ({ inside: true, km: 0, legs: [{ from: pin, to: spot, inside: true }] });
+  if (isIn(pin) || kmOf(pin, nearestEdge(pin, rings)) <= EDGE_SLACK_KM) return free();
+  // cut the line at every edge crossing; each piece is in or out by its middle
+  const ts = [0, ...crossings(pin, spot, rings), 1], legs: Leg[] = [];
+  for (let i = 0; i + 1 < ts.length; i++) {
+    const from = at(pin, spot, ts[i]), to = at(pin, spot, ts[i + 1]);
+    const inPiece = isIn(at(pin, spot, (ts[i] + ts[i + 1]) / 2));
+    const last = legs[legs.length - 1];
+    if (last && last.inside === inPiece) last.to = to; else legs.push({ from, to, inside: inPiece });
+  }
+  // the spot always counts as inside its area, even where the simplified outline misses it
+  const end = legs[legs.length - 1];
+  if (!end.inside && legs.length > 1) { legs[legs.length - 2].to = end.to; legs.pop() }
+  const outKm = legs.filter(l => !l.inside).reduce((sum, l) => sum + kmOf(l.from, l.to), 0);
+  return { inside: false, km: outKm, legs };
 }

@@ -5,7 +5,7 @@ import { chance, pick, type Rng } from '../lib/random';
 import { difficulty } from './difficulty';
 import type { HintReader } from './hints';
 import { makeQuestion, type Question, type Want } from './question';
-import type { Measure } from './area';
+import type { Leg, Measure } from './area';
 import { HP_MAX, HP_TIMEOUT, hpDelta, points, type Medal } from './scoring';
 
 export type Mode = 'game' | 'learn';
@@ -15,8 +15,8 @@ export interface RoundResult {
   km: number | null;
   /** the pin is inside the answer area */
   inside: boolean;
-  /** nearest point of the area's edge, map units; null without a pin */
-  nearest: Point | null;
+  /** the line from the pin to the spot, cut at the area's edge; empty without a pin */
+  legs: Leg[];
   /** HP change (play) */
   delta: number;
   /** points (study) */
@@ -69,7 +69,7 @@ export class Session {
    * against the answer area (null when its outlines are missing: then the spot itself counts). */
   answer(q: Question, pin: Point | null, area: Measure | null): RoundResult {
     const m: Measure | null = !pin ? null
-      : area ?? { inside: false, km: km(unproject(...pin), [q.place.lng, q.place.lat]), nearest: project(q.place.lng, q.place.lat) };
+      : area ?? { inside: false, km: km(unproject(...pin), [q.place.lng, q.place.lat]), legs: [{ from: pin, to: project(q.place.lng, q.place.lat), inside: false }] };
     const d = m ? m.km : null, inside = !!m?.inside;
     const delta = m ? hpDelta(m.km, inside, this.medal) : HP_TIMEOUT, pts = m ? points(m.km, inside) : 0;
     const hpBefore = this.hp;
@@ -77,6 +77,6 @@ export class Session {
     if (d != null) this.distances.push(d);
     if (this.learn) this.score += pts;
     else this.hp = Math.min(HP_MAX, this.hp + delta);
-    return { km: d, inside, nearest: m?.nearest ?? null, delta, points: pts, hpBefore, hpAfter: this.hp, over: !this.learn && this.hp <= 0 };
+    return { km: d, inside, legs: m?.legs ?? [], delta, points: pts, hpBefore, hpAfter: this.hp, over: !this.learn && this.hp <= 0 };
   }
 }

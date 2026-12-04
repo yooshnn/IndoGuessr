@@ -136,12 +136,13 @@ export class IgGame extends LightElement {
     this.stopTimer();
     const pin = this.pin, paths = await this.areaPaths(q);
     if (this.q !== q || this.result) return;
-    const r = s.answer(q, pin, pin ? measure(pin, paths) : null);
+    const spot = project(q.place.lng, q.place.lat);
+    const r = s.answer(q, pin, pin ? measure(pin, spot, paths) : null);
     this.result = r;
     this.prefetch();
     await this.updateComplete;
     this.querySelector<HTMLElement>('#next')?.focus({ preventScroll: true });
-    this.fitView = await this.map.showAnswer(project(q.place.lng, q.place.lat), pin, q.place.region, { paths, nearest: r.nearest, inside: r.inside });
+    this.fitView = await this.map.showAnswer(spot, pin, q.place.region, { paths, legs: r.legs });
     if (this.result !== r) return;   // already moved on
     // the damage (or points) flies from the result to the HP bar (or the average) and lands there
     const chip = await this.resultPanel.play();
@@ -182,7 +183,8 @@ export class IgGame extends LightElement {
     // simplified regency outlines drop some small islands (Derawan in Berau): add the spot's own
     // district when the regency outline misses the spot
     const own = book.kec[q.place.code];
-    if (kind === 'kab' && own && !measure(project(q.place.lng, q.place.lat), [d])?.inside) return [d, own];
+    const spot = project(q.place.lng, q.place.lat);
+    if (kind === 'kab' && own && !measure(spot, spot, [d])?.inside) return [d, own];
     return [d];
   }
 
