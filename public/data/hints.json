@@ -767,20 +767,39 @@
   },
   {
    "id": "dbl",
-   "lang": "부기스·마카사르어",
+   "lang": "부기스·마카사르·만다르어",
    "words": [
     {
-     "text": "cc · bb · pp",
+     "text": "cc · bb · pp · kk · tt",
      "ko": "겹자음 (단어 안)",
-     "rx": "(?<=[A-Z])(CC|BB|PP)"
+     "rx": "(?<=[A-Z])(CC|BB|PP|KK|TT)"
     }
    ],
    "regions": [
-    "sulsel"
+    "sulsel",
+    "sulbar"
    ],
-   "pct": 89,
+   "pct": 87,
    "tier": "strong",
-   "names": 178
+   "names": 446
+  },
+  {
+   "id": "tanete",
+   "lang": "부기스어",
+   "words": [
+    {
+     "text": "Tanete",
+     "ko": "언덕 지대",
+     "rx": "(?:^|[\\s-])TANETE\\b"
+    }
+   ],
+   "regions": [
+    "sulsel",
+    "sulbar"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 16
   },
   {
    "id": "toraja",
@@ -934,6 +953,120 @@
    "islands": [
     "sulawesi"
    ]
+  },
+  {
+   "id": "wonua",
+   "lang": "톨라키어",
+   "words": [
+    {
+     "text": "Wonua",
+     "ko": "땅·마을",
+     "rx": "WONUA"
+    }
+   ],
+   "regions": [
+    "sultra"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 24
+  },
+  {
+   "id": "tou",
+   "lang": "미나하사어",
+   "words": [
+    {
+     "text": "Tou-",
+     "ko": "사람들",
+     "rx": "(?:^|[\\s-])TOU(?=[A-Z])"
+    }
+   ],
+   "regions": [
+    "sulut"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 17
+  },
+  {
+   "id": "ake",
+   "lang": "테르나테·할마헤라어",
+   "words": [
+    {
+     "text": "Ake",
+     "ko": "물",
+     "rx": "(?:^|[\\s-])AKE"
+    }
+   ],
+   "regions": [
+    "malut"
+   ],
+   "pct": 98,
+   "tier": "strong",
+   "names": 21
+  },
+  {
+   "id": "wee",
+   "lang": "숨바어 (서부)",
+   "words": [
+    {
+     "text": "Wee",
+     "ko": "물",
+     "rx": "(?:^|[\\s-])WEE"
+    }
+   ],
+   "regions": [
+    "sumba"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 24
+  },
+  {
+   "id": "lewo",
+   "lang": "라마홀롯어 (플로레스 동부)",
+   "words": [
+    {
+     "text": "Lewo",
+     "ko": "마을",
+     "rx": "(?:^|[\\s-])LEWO"
+    }
+   ],
+   "regions": [
+    "flores"
+   ],
+   "pct": 89,
+   "tier": "strong",
+   "names": 22
+  },
+  {
+   "id": "prenasal",
+   "lang": "숨바·플로레스·비마어 소리",
+   "words": [
+    {
+     "text": "Mb-",
+     "ko": "비음 붙은 첫소리",
+     "rx": "(?:^|[\\s-])MB(?=[AEIOU])"
+    },
+    {
+     "text": "Nd-",
+     "ko": "비음 붙은 첫소리",
+     "rx": "(?:^|[\\s-])ND(?=[AEIOU])"
+    },
+    {
+     "text": "Ngg-",
+     "ko": "비음 붙은 첫소리",
+     "rx": "(?:^|[\\s-])NGG(?=[AEIOU])"
+    }
+   ],
+   "regions": [
+    "flores",
+    "sumba",
+    "sumbawa"
+   ],
+   "pct": 88,
+   "tier": "strong",
+   "names": 104
   },
   {
    "id": "w_air",

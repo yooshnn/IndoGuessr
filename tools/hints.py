@@ -66,7 +66,8 @@ PATTERNS = [  # id, language, words
     ('handil', '반자르어', [word('Handil', '수로'), word('Anjir', '운하')]),
     ('bonto', '마카사르어', [stem('Bonto', '언덕', r'BONTO')]),
     ('bugis', '부기스어', [('Patt- · Matt- · Pall- · Lapp-', '겹자음 접두사', r'^(PATT|MATT|PALL|LAPP)')]),
-    ('dbl', '부기스·마카사르어', [('cc · bb · pp', '겹자음 (단어 안)', r'(?<=[A-Z])(CC|BB|PP)')]),
+    ('dbl', '부기스·마카사르·만다르어', [('cc · bb · pp · kk · tt', '겹자음 (단어 안)', r'(?<=[A-Z])(CC|BB|PP|KK|TT)')]),
+    ('tanete', '부기스어', [word('Tanete', '언덕 지대')]),
     ('toraja', '토라자어', [('Lembang', '마을 (뒤에 이름이 이어질 때)', W + r'LEMBANG\s'), stem('Rante', '평지·의례장', r'RANTE')]),
     # Gorontalo: old final consonants gained -o and b before u became h, so words with Hu that end in o
     # (Noorduyn, Sound changes in the Gorontalo language; Usup 1986)
@@ -78,6 +79,14 @@ PATTERNS = [  # id, language, words
     ('sultra_lalo', '남동술라웨시 지명', [stem('Lalo-', '첫소리', r'LALO')]),
     ('sultra_lamo', '남동술라웨시 지명', [stem('Lamo-', '첫소리 (붙여 쓴 것만)', r'LAMO(?=[A-Z])')]),
     ('sultra', '톨라키·무나어', [stem('Puu-', '밑동·근원', r'PUU'), stem('Wawo-', '위쪽', r'WAWO')]),
+    ('wonua', '톨라키어', [('Wonua', '땅·마을', r'WONUA')]),
+    ('tou', '미나하사어', [stem('Tou-', '사람들', r'TOU(?=[A-Z])')]),
+    ('ake', '테르나테·할마헤라어', [stem('Ake', '물', r'AKE')]),
+    ('wee', '숨바어 (서부)', [stem('Wee', '물', r'WEE')]),
+    ('lewo', '라마홀롯어 (플로레스 동부)', [stem('Lewo', '마을', r'LEWO')]),
+    # Sumba, Flores and Bima languages have prenasalised stops, written Mb, Nd, Ngg at the start
+    ('prenasal', '숨바·플로레스·비마어 소리', [stem('Mb-', '비음 붙은 첫소리', r'MB(?=[AEIOU])'), stem('Nd-', '비음 붙은 첫소리', r'ND(?=[AEIOU])'),
+                                       stem('Ngg-', '비음 붙은 첫소리', r'NGG(?=[AEIOU])')]),
 ]
 # everyday words; most are spread everywhere and get dropped by the score, which is the point
 GENERIC = [('Air', '물·개울', '말레이어'), ('Lebak', '저지대', '순다·자와어'), ('Padang', '들판', '말레이어'),

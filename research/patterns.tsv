@@ -2,13 +2,18 @@ id	tier	pct	regions	names	top regions
 aceh	strong	100	aceh	247	aceh 100%
 bali	strong	100	bali	41	bali 100%
 madura	strong	100	jatim	31	jatim 100%
+tanete	strong	100	sulsel+sulbar	16	sulsel 83%, sulbar 17%
+tou	strong	100	sulut	17	sulut 100%
 w_danau	strong	100	sumatra+kalimantan	63	kalteng 26%, jambi 13%, sumsel 12%, kalsel 11%, riau 9%
 w_hulu	strong	100	sumatra+kalimantan	144	kalbar 27%, kalteng 20%, riau 17%, sumut 14%, kalsel 11%
 w_sungai	strong	100	sumatra+kalimantan	697	kalbar 21%, riau 20%, sumbar 13%, kalsel 12%, jambi 11%
+wee	strong	100	sumba	24	sumba 100%
+wonua	strong	100	sultra	24	sultra 100%
 batak	strong	99	sumut	436	sumut 99%, gorontalo 1%
 batak2	strong	99	sumut	267	sumut 99%, aceh 1%
 fatu	strong	99	timor	39	timor 99%, sulteng 1%
 oe	strong	99	timor	90	timor 99%, sultra 1%
+ake	strong	98	malut	21	malut 98%, kaltim 2%
 nias	strong	98	sumut	124	sumut 98%, flores 2%
 sasak	strong	98	lombok+sumbawa	17	lombok 85%, sumbawa 14%, aceh 2%
 talang	strong	97	sumatra	547	sumsel 25%, bengkulu 18%, sumbar 16%, jambi 14%, riau 11%
@@ -35,11 +40,13 @@ tumbang	strong	90	kalteng	54	kalteng 90%, babel 9%, kalbar 1%
 w_air	strong	90	sumatra	239	babel 28%, bengkulu 16%, riau 14%, sumbar 13%, sumsel 8%
 w_bandar	strong	90	sumatra	128	sumut 45%, lampung 25%, riau 8%, sumsel 8%, jatim 8%
 ci	strong	89	jabar+banten+jateng	1251	jabar 61%, banten 21%, jateng 6%, sulsel 3%, sumut 2%
-dbl	strong	89	sulsel	178	sulsel 89%, sulbar 6%, sumut 3%, jatim 1%, sultra 1%
 handil	strong	89	kalteng+kalsel+kaltim	36	kalteng 43%, kalsel 23%, kaltim 22%, jambi 11%
+lewo	strong	89	flores	22	flores 89%, sulsel 9%, jabar 2%
 toraja	strong	89	sulsel	172	sulsel 89%, sulbar 3%, sultra 3%, sulteng 2%, banten 2%
 w_padang	strong	89	sumatra+kalimantan	307	sumbar 22%, bengkulu 19%, sumut 17%, babel 8%, riau 6%
+prenasal	strong	88	flores+sumba+sumbawa	104	flores 54%, sumba 27%, sumut 7%, sumbawa 7%, sulteng 3%
 sultra_lalo	strong	88	sultra+sulteng	54	sultra 80%, sulteng 8%, sulut 4%, malut 4%, flores 3%
+dbl	strong	87	sulsel+sulbar	446	sulsel 73%, sulbar 14%, kaltim 5%, sumut 3%, jatim 1%
 golo	strong	87	flores	141	flores 87%, sulsel 8%, sultra 2%, lombok 1%, jateng 1%
 gor_mol	strong	87	gorontalo+sulut+sulteng	49	gorontalo 52%, sulut 30%, sultra 8%, sulteng 5%, timor 5%
 pematang	strong	87	sumatra	169	sumut 23%, riau 22%, jambi 18%, sumsel 7%, bengkulu 7%
