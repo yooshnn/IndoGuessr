@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, svg } from 'lit';
 import { keyEvent, Machine, type App, type StartRequest } from '../app/machine';
 import type { IslandId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
@@ -18,9 +18,19 @@ import './ig-game-over';
 import type { OverView } from './ig-game-over';
 import './ig-title';
 
-/** The slabs cover the screen and the name stamps in, then it holds a moment (see .wipe in
- * title.css); the run starts no sooner than this. */
-const WIPE_MS = 1250;
+/** The slabs cover the screen, the name stamps in, the camera flies to where the run is and its
+ * road sign goes up, then it holds a moment (see .wipe in title.css); the run starts no sooner. */
+const WIPE_MS = 1900;
+
+/** The start screen's map: an SVG of this size, all of Indonesia first, then the run's island. */
+const WIPE_W = 400, WIPE_H = 300;
+const WHOLE: [number, number, number, number] = [10, 30, 1410, 710];
+
+/** A CSS transform that fits a box [x0, y0, x1, y1] (map units) into the wipe map. */
+function fitInto([x0, y0, x1, y1]: readonly number[], fill: number): string {
+  const s = Math.min(5, WIPE_W * fill / (x1 - x0), WIPE_H * fill / (y1 - y0));
+  return `translate(${WIPE_W / 2 - s * (x0 + x1) / 2}px,${WIPE_H / 2 - s * (y0 + y1) / 2}px) scale(${s})`;
+}
 
 /** Root: owns the app state machine, the data and the player's choices. It renders the scenes from
  * the state and runs the app-level effects (loading the data, getting a run started). */
@@ -97,6 +107,21 @@ export class IgApp extends LightElement {
     this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool, req.mode) });
   }
 
+  /** Where the run is: the map flies from all of Indonesia to the picked island, which lights up,
+   * and a road sign names it. All of Indonesia stays whole and lights up entirely. */
+  private wipeMap(w: World) {
+    const island = this.choices.island, geo = w.geo;
+    const to = island ? fitInto(geo.bbox[island], .84) : fitInto(WHOLE, .9);
+    return html`
+      <svg class="wmap" viewBox="0 0 ${WIPE_W} ${WIPE_H}">
+        <g style="--from:${fitInto(WHOLE, .9)};--to:${to}">
+          <path class="c" d=${geo.context}/><path class="c" d=${geo.other_land}/>
+          ${Object.entries(geo.islands).map(([id, d]) => svg`<path class=${!island || id === island ? 'lit' : ''} d=${d}/>`)}
+        </g>
+      </svg>
+      <p class="wsign"><svg viewBox="0 0 30 30"><path d="M4 15h18M15 7l8 8-8 8"/></svg>${island ? w.islandName(island) : 'All Indonesia'}</p>`;
+  }
+
   render() {
     const s = this.state, w = this.world, send = this.machine.send;
     if (s.at === 'failed') return html`<section class="scene" id="title"><div class="launch"><p class="note">COULD NOT LOAD</p></div></section>`;
@@ -115,7 +140,10 @@ export class IgApp extends LightElement {
         @again=${() => req && this.start(req)} @home=${() => send({ type: 'home' })}></ig-game-over>
       <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.mode === 'game' ? req.medal : ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>
-        <i></i><i><b>${req?.mode === 'learn' ? 'Study' : MEDALS[req?.medal ?? 'gold'].name}</b></i>
+        <i></i><i><div class="wc">
+          <b>${req?.mode === 'learn' ? 'Study' : MEDALS[req?.medal ?? 'gold'].name}</b>
+          ${w && req ? this.wipeMap(w) : null}
+        </div></i>
       </div>`;
   }
 }

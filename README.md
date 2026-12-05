@@ -18,7 +18,8 @@ Play: https://yooshnn.github.io/indoguessr/
   dictionary, missed first; the regency names that were on the sign while the pin went outside them,
   as cards; the meta to watch for next run. Any round opens over the page.
 - **Where**: the tag at the top left of the title opens the island list (All Indonesia first); the
-  camera moves to the pick. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
+  camera moves to the pick. The start screen names it too: after the medal stamps in, the camera
+  flies from all of Indonesia to the island, which lights up, and a road sign names it. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
 
 ## How it runs
 
