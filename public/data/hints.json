@@ -30,7 +30,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 436
+   "names": 436,
+   "dist": {
+    "sumut": 99,
+    "gorontalo": 1
+   }
   },
   {
    "id": "batak2",
@@ -82,7 +86,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 333
+   "names": 333,
+   "dist": {
+    "sumut": 99,
+    "aceh": 1
+   }
   },
   {
    "id": "karo",
@@ -109,7 +117,12 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 76
+   "names": 76,
+   "dist": {
+    "sumut": 96,
+    "sulsel": 4,
+    "aceh": 1
+   }
   },
   {
    "id": "nias",
@@ -136,7 +149,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 216
+   "names": 216,
+   "dist": {
+    "sumut": 99,
+    "flores": 1
+   }
   },
   {
    "id": "aceh",
@@ -253,7 +270,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 326
+   "names": 326,
+   "dist": {
+    "aceh": 100
+   }
   },
   {
    "id": "minang",
@@ -281,7 +301,14 @@
    ],
    "pct": 90,
    "tier": "strong",
-   "names": 234
+   "names": 234,
+   "dist": {
+    "sumbar": 81,
+    "riau": 10,
+    "jambi": 8,
+    "bengkulu": 1,
+    "lombok": 1
+   }
   },
   {
    "id": "talang",
@@ -317,6 +344,18 @@
    "pct": 97,
    "tier": "strong",
    "names": 547,
+   "dist": {
+    "sumsel": 25,
+    "bengkulu": 18,
+    "sumbar": 16,
+    "jambi": 14,
+    "riau": 11,
+    "babel": 6,
+    "sumut": 4,
+    "lampung": 2,
+    "kalbar": 1,
+    "kalteng": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -337,7 +376,12 @@
    ],
    "pct": 92,
    "tier": "strong",
-   "names": 20
+   "names": 20,
+   "dist": {
+    "jambi": 77,
+    "bengkulu": 15,
+    "sumsel": 8
+   }
   },
   {
    "id": "pematang",
@@ -368,6 +412,20 @@
    "pct": 87,
    "tier": "strong",
    "names": 169,
+   "dist": {
+    "sumut": 23,
+    "riau": 22,
+    "jambi": 18,
+    "sumsel": 7,
+    "bengkulu": 7,
+    "lampung": 5,
+    "kalsel": 5,
+    "sumbar": 4,
+    "kalbar": 4,
+    "kalteng": 3,
+    "babel": 1,
+    "banten": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -387,7 +445,12 @@
    ],
    "pct": 97,
    "tier": "strong",
-   "names": 82
+   "names": 82,
+   "dist": {
+    "lampung": 97,
+    "sumsel": 3,
+    "bengkulu": 1
+   }
   },
   {
    "id": "lampung",
@@ -425,7 +488,19 @@
    ],
    "pct": 86,
    "tier": "strong",
-   "names": 162
+   "names": 162,
+   "dist": {
+    "lampung": 77,
+    "bengkulu": 9,
+    "sumsel": 5,
+    "riau": 3,
+    "sumba": 2,
+    "kalbar": 1,
+    "sumut": 1,
+    "flores": 1,
+    "jatim": 1,
+    "babel": 1
+   }
   },
   {
    "id": "ci",
@@ -444,7 +519,17 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 1251
+   "names": 1251,
+   "dist": {
+    "jabar": 61,
+    "banten": 21,
+    "jateng": 6,
+    "sulsel": 3,
+    "sumut": 2,
+    "riau": 1,
+    "sumsel": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "sunda",
@@ -482,7 +567,14 @@
    ],
    "pct": 90,
    "tier": "strong",
-   "names": 249
+   "names": 249,
+   "dist": {
+    "jabar": 64,
+    "banten": 26,
+    "jateng": 6,
+    "lampung": 3,
+    "diy": 1
+   }
   },
   {
    "id": "jawa_ng",
@@ -510,7 +602,23 @@
    ],
    "pct": 76,
    "tier": "weak",
-   "names": 872
+   "names": 872,
+   "dist": {
+    "jatim": 42,
+    "jateng": 34,
+    "diy": 6,
+    "flores": 3,
+    "riau": 2,
+    "sumba": 2,
+    "sumsel": 2,
+    "jabar": 1,
+    "lampung": 1,
+    "sulteng": 1,
+    "malut": 1,
+    "sultra": 1,
+    "sumbar": 1,
+    "kalbar": 1
+   }
   },
   {
    "id": "jawa_o",
@@ -548,7 +656,20 @@
    ],
    "pct": 77,
    "tier": "weak",
-   "names": 1791
+   "names": 1791,
+   "dist": {
+    "jatim": 48,
+    "jateng": 29,
+    "diy": 6,
+    "lampung": 5,
+    "sumsel": 3,
+    "sumut": 2,
+    "kalteng": 1,
+    "kaltim": 1,
+    "sulsel": 1,
+    "riau": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "kali",
@@ -567,7 +688,27 @@
    ],
    "pct": 69,
    "tier": "weak",
-   "names": 422
+   "names": 422,
+   "dist": {
+    "jateng": 36,
+    "jatim": 23,
+    "jabar": 10,
+    "bali": 4,
+    "kalbar": 4,
+    "lampung": 3,
+    "sumsel": 3,
+    "kaltim": 2,
+    "diy": 2,
+    "sumbawa": 2,
+    "sulsel": 2,
+    "sultra": 1,
+    "sumbar": 1,
+    "gorontalo": 1,
+    "sumba": 1,
+    "lombok": 1,
+    "sulut": 1,
+    "banten": 1
+   }
   },
   {
    "id": "madura",
@@ -589,7 +730,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 31
+   "names": 31,
+   "dist": {
+    "jatim": 100
+   }
   },
   {
    "id": "bali",
@@ -656,7 +800,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 65
+   "names": 65,
+   "dist": {
+    "bali": 100
+   }
   },
   {
    "id": "sasak",
@@ -693,7 +840,13 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 46
+   "names": 46,
+   "dist": {
+    "lombok": 91,
+    "sumbawa": 6,
+    "jatim": 2,
+    "aceh": 1
+   }
   },
   {
    "id": "golo",
@@ -720,7 +873,15 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 141
+   "names": 141,
+   "dist": {
+    "flores": 87,
+    "sulsel": 8,
+    "sultra": 2,
+    "lombok": 1,
+    "jateng": 1,
+    "sulbar": 1
+   }
   },
   {
    "id": "wolo",
@@ -737,7 +898,13 @@
    ],
    "pct": 82,
    "tier": "weak",
-   "names": 57
+   "names": 57,
+   "dist": {
+    "flores": 82,
+    "sulut": 10,
+    "sultra": 6,
+    "jateng": 2
+   }
   },
   {
    "id": "wai",
@@ -755,7 +922,14 @@
    ],
    "pct": 80,
    "tier": "weak",
-   "names": 41
+   "names": 41,
+   "dist": {
+    "flores": 42,
+    "sumba": 38,
+    "lampung": 13,
+    "sulut": 5,
+    "malut": 2
+   }
   },
   {
    "id": "oe",
@@ -772,7 +946,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 90
+   "names": 90,
+   "dist": {
+    "timor": 99,
+    "sultra": 1
+   }
   },
   {
    "id": "fatu",
@@ -789,7 +967,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 39
+   "names": 39,
+   "dist": {
+    "timor": 99,
+    "sulteng": 1
+   }
   },
   {
    "id": "nanga",
@@ -806,7 +988,15 @@
    ],
    "pct": 61,
    "tier": "weak",
-   "names": 125
+   "names": 125,
+   "dist": {
+    "kalbar": 61,
+    "sumbawa": 18,
+    "flores": 17,
+    "kalteng": 2,
+    "sulteng": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "tumbang",
@@ -823,7 +1013,12 @@
    ],
    "pct": 90,
    "tier": "strong",
-   "names": 54
+   "names": 54,
+   "dist": {
+    "kalteng": 90,
+    "babel": 9,
+    "kalbar": 1
+   }
   },
   {
    "id": "long",
@@ -840,7 +1035,12 @@
    ],
    "pct": 94,
    "tier": "strong",
-   "names": 35
+   "names": 35,
+   "dist": {
+    "kaltim": 94,
+    "sulteng": 5,
+    "kalsel": 1
+   }
   },
   {
    "id": "riam",
@@ -859,7 +1059,13 @@
    ],
    "pct": 93,
    "tier": "strong",
-   "names": 21
+   "names": 21,
+   "dist": {
+    "kalbar": 37,
+    "kalteng": 32,
+    "kalsel": 25,
+    "sumut": 7
+   }
   },
   {
    "id": "handil",
@@ -893,7 +1099,13 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 52
+   "names": 52,
+   "dist": {
+    "kalsel": 39,
+    "kalteng": 34,
+    "kaltim": 18,
+    "jambi": 9
+   }
   },
   {
    "id": "bonto",
@@ -910,7 +1122,12 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 136
+   "names": 136,
+   "dist": {
+    "sulsel": 96,
+    "sumbawa": 3,
+    "sumut": 1
+   }
   },
   {
    "id": "bugis",
@@ -927,7 +1144,13 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 94
+   "names": 94,
+   "dist": {
+    "sulsel": 96,
+    "sultra": 2,
+    "sulteng": 1,
+    "sumut": 1
+   }
   },
   {
    "id": "dbl",
@@ -945,7 +1168,17 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 557
+   "names": 557,
+   "dist": {
+    "sulsel": 73,
+    "sulbar": 14,
+    "kaltim": 4,
+    "sumut": 3,
+    "jatim": 1,
+    "sumba": 1,
+    "sultra": 1,
+    "timor": 1
+   }
   },
   {
    "id": "tanete",
@@ -963,7 +1196,11 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 16
+   "names": 16,
+   "dist": {
+    "sulsel": 83,
+    "sulbar": 17
+   }
   },
   {
    "id": "toraja",
@@ -985,7 +1222,15 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 172
+   "names": 172,
+   "dist": {
+    "sulsel": 89,
+    "sulbar": 3,
+    "sultra": 3,
+    "sulteng": 2,
+    "banten": 2,
+    "jambi": 1
+   }
   },
   {
    "id": "gor_sound",
@@ -1013,6 +1258,13 @@
    "pct": 93,
    "tier": "strong",
    "names": 37,
+   "dist": {
+    "gorontalo": 84,
+    "sultra": 8,
+    "bali": 5,
+    "sulsel": 2,
+    "sumut": 1
+   },
    "islands": [
     "sulawesi"
    ]
@@ -1032,7 +1284,14 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 17
+   "names": 17,
+   "dist": {
+    "gorontalo": 91,
+    "sulut": 4,
+    "sulteng": 3,
+    "sulsel": 1,
+    "jatim": 1
+   }
   },
   {
    "id": "gor_mol",
@@ -1051,7 +1310,15 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 49
+   "names": 49,
+   "dist": {
+    "gorontalo": 52,
+    "sulut": 30,
+    "sultra": 8,
+    "sulteng": 5,
+    "timor": 5,
+    "flores": 1
+   }
   },
   {
    "id": "sultra_lalo",
@@ -1069,7 +1336,15 @@
    ],
    "pct": 88,
    "tier": "strong",
-   "names": 54
+   "names": 54,
+   "dist": {
+    "sultra": 80,
+    "sulteng": 8,
+    "sulut": 4,
+    "malut": 4,
+    "flores": 3,
+    "sulsel": 1
+   }
   },
   {
    "id": "sultra_lamo",
@@ -1086,7 +1361,13 @@
    ],
    "pct": 73,
    "tier": "weak",
-   "names": 27
+   "names": 27,
+   "dist": {
+    "sultra": 73,
+    "jatim": 14,
+    "kalbar": 11,
+    "jateng": 1
+   }
   },
   {
    "id": "sultra",
@@ -1114,6 +1395,14 @@
    "pct": 87,
    "tier": "strong",
    "names": 103,
+   "dist": {
+    "sultra": 77,
+    "sumbawa": 9,
+    "sulut": 5,
+    "sulteng": 4,
+    "flores": 3,
+    "sulsel": 1
+   },
    "islands": [
     "sulawesi"
    ]
@@ -1133,7 +1422,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 24
+   "names": 24,
+   "dist": {
+    "sultra": 100
+   }
   },
   {
    "id": "tou",
@@ -1150,7 +1442,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 17
+   "names": 17,
+   "dist": {
+    "sulut": 100
+   }
   },
   {
    "id": "ake",
@@ -1177,7 +1472,12 @@
    ],
    "pct": 98,
    "tier": "strong",
-   "names": 49
+   "names": 49,
+   "dist": {
+    "malut": 98,
+    "flores": 1,
+    "kaltim": 1
+   }
   },
   {
    "id": "wee",
@@ -1194,7 +1494,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 24
+   "names": 24,
+   "dist": {
+    "sumba": 100
+   }
   },
   {
    "id": "lewo",
@@ -1216,7 +1519,12 @@
    ],
    "pct": 92,
    "tier": "strong",
-   "names": 29
+   "names": 29,
+   "dist": {
+    "flores": 92,
+    "sulsel": 7,
+    "jabar": 1
+   }
   },
   {
    "id": "prenasal",
@@ -1245,7 +1553,15 @@
    ],
    "pct": 88,
    "tier": "strong",
-   "names": 104
+   "names": 104,
+   "dist": {
+    "flores": 54,
+    "sumba": 27,
+    "sumut": 7,
+    "sumbawa": 7,
+    "sulteng": 3,
+    "sultra": 1
+   }
   },
   {
    "id": "banjar",
@@ -1278,7 +1594,15 @@
    ],
    "pct": 88,
    "tier": "strong",
-   "names": 56
+   "names": 56,
+   "dist": {
+    "kalsel": 82,
+    "kaltim": 6,
+    "kalteng": 5,
+    "riau": 4,
+    "sumsel": 1,
+    "flores": 1
+   }
   },
   {
    "id": "ngaju",
@@ -1315,7 +1639,11 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 35
+   "names": 35,
+   "dist": {
+    "kalteng": 96,
+    "kalbar": 4
+   }
   },
   {
    "id": "dayak_q",
@@ -1332,7 +1660,11 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 42
+   "names": 42,
+   "dist": {
+    "kaltim": 89,
+    "lombok": 11
+   }
   },
   {
    "id": "kutai",
@@ -1359,7 +1691,12 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 30
+   "names": 30,
+   "dist": {
+    "kaltim": 96,
+    "jambi": 2,
+    "flores": 1
+   }
   },
   {
    "id": "kalbar_dayak",
@@ -1391,7 +1728,11 @@
    ],
    "pct": 95,
    "tier": "strong",
-   "names": 28
+   "names": 28,
+   "dist": {
+    "kalbar": 95,
+    "kalteng": 5
+   }
   },
   {
    "id": "iban_en",
@@ -1408,7 +1749,13 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 21
+   "names": 21,
+   "dist": {
+    "kalbar": 89,
+    "jatim": 6,
+    "kaltim": 5,
+    "jateng": 1
+   }
   },
   {
    "id": "sumbawa",
@@ -1465,7 +1812,14 @@
    ],
    "pct": 93,
    "tier": "strong",
-   "names": 50
+   "names": 50,
+   "dist": {
+    "sumbawa": 93,
+    "sumut": 3,
+    "sulteng": 2,
+    "sumba": 1,
+    "jabar": 1
+   }
   },
   {
    "id": "manggarai",
@@ -1512,7 +1866,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 51
+   "names": 51,
+   "dist": {
+    "flores": 99,
+    "jatim": 1
+   }
   },
   {
    "id": "dawan",
@@ -1549,7 +1907,12 @@
    ],
    "pct": 97,
    "tier": "strong",
-   "names": 65
+   "names": 65,
+   "dist": {
+    "timor": 97,
+    "sumut": 2,
+    "sulut": 1
+   }
   },
   {
    "id": "sumba",
@@ -1591,7 +1954,13 @@
    ],
    "pct": 94,
    "tier": "strong",
-   "names": 42
+   "names": 42,
+   "dist": {
+    "sumba": 94,
+    "lombok": 4,
+    "sumut": 2,
+    "jabar": 1
+   }
   },
   {
    "id": "sulteng_water",
@@ -1623,7 +1992,13 @@
    ],
    "pct": 95,
    "tier": "strong",
-   "names": 69
+   "names": 69,
+   "dist": {
+    "sulteng": 95,
+    "sultra": 2,
+    "sumut": 2,
+    "sulut": 1
+   }
   },
   {
    "id": "gor_ilo",
@@ -1641,7 +2016,16 @@
    ],
    "pct": 90,
    "tier": "strong",
-   "names": 57
+   "names": 57,
+   "dist": {
+    "gorontalo": 53,
+    "sulut": 36,
+    "sultra": 5,
+    "kalbar": 2,
+    "sulteng": 2,
+    "sumut": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "gor_words",
@@ -1673,7 +2057,12 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 26
+   "names": 26,
+   "dist": {
+    "gorontalo": 91,
+    "sulteng": 5,
+    "sulut": 4
+   }
   },
   {
    "id": "sulut_ow",
@@ -1690,7 +2079,12 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 34
+   "names": 34,
+   "dist": {
+    "sulut": 87,
+    "kaltim": 10,
+    "sulteng": 2
+   }
   },
   {
    "id": "minahasa",
@@ -1717,7 +2111,13 @@
    ],
    "pct": 88,
    "tier": "strong",
-   "names": 26
+   "names": 26,
+   "dist": {
+    "sulut": 88,
+    "sumbawa": 10,
+    "jatim": 1,
+    "jateng": 1
+   }
   },
   {
    "id": "nr",
@@ -1734,7 +2134,17 @@
    ],
    "pct": 86,
    "tier": "strong",
-   "names": 138
+   "names": 138,
+   "dist": {
+    "sulsel": 86,
+    "kaltim": 4,
+    "sulbar": 3,
+    "timor": 2,
+    "jabar": 2,
+    "jateng": 1,
+    "jatim": 1,
+    "sumut": 1
+   }
   },
   {
    "id": "bugis_e",
@@ -1752,7 +2162,17 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 108
+   "names": 108,
+   "dist": {
+    "sulsel": 82,
+    "sultra": 5,
+    "sumbar": 5,
+    "flores": 4,
+    "sulteng": 1,
+    "timor": 1,
+    "malut": 1,
+    "aceh": 1
+   }
   },
   {
    "id": "bugis_ri",
@@ -1769,7 +2189,11 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 30
+   "names": 30,
+   "dist": {
+    "sulsel": 99,
+    "lampung": 1
+   }
   },
   {
    "id": "salu",
@@ -1788,7 +2212,15 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 47
+   "names": 47,
+   "dist": {
+    "sulbar": 35,
+    "sulteng": 34,
+    "sulsel": 20,
+    "sultra": 6,
+    "kalbar": 3,
+    "kaltim": 1
+   }
   },
   {
    "id": "glottal",
@@ -1806,7 +2238,12 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 36
+   "names": 36,
+   "dist": {
+    "sulsel": 76,
+    "sulbar": 23,
+    "sultra": 1
+   }
   },
   {
    "id": "jawa_arah",
@@ -1840,7 +2277,15 @@
    ],
    "pct": 95,
    "tier": "strong",
-   "names": 629
+   "names": 629,
+   "dist": {
+    "jatim": 39,
+    "jateng": 35,
+    "jabar": 21,
+    "banten": 3,
+    "sumsel": 2,
+    "diy": 1
+   }
   },
   {
    "id": "jawa_desa",
@@ -1899,7 +2344,16 @@
    ],
    "pct": 95,
    "tier": "strong",
-   "names": 163
+   "names": 163,
+   "dist": {
+    "jatim": 57,
+    "jateng": 27,
+    "diy": 10,
+    "lampung": 2,
+    "kalbar": 1,
+    "jabar": 1,
+    "riau": 1
+   }
   },
   {
    "id": "jawa_cl",
@@ -1917,7 +2371,14 @@
    ],
    "pct": 92,
    "tier": "strong",
-   "names": 129
+   "names": 129,
+   "dist": {
+    "jatim": 62,
+    "jateng": 30,
+    "diy": 5,
+    "sumut": 3,
+    "aceh": 1
+   }
   },
   {
    "id": "curah",
@@ -1934,7 +2395,10 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 22
+   "names": 22,
+   "dist": {
+    "jatim": 100
+   }
   },
   {
    "id": "sunda2",
@@ -1973,7 +2437,15 @@
    ],
    "pct": 93,
    "tier": "strong",
-   "names": 171
+   "names": 171,
+   "dist": {
+    "jabar": 62,
+    "banten": 17,
+    "jateng": 14,
+    "lombok": 4,
+    "lampung": 2,
+    "jatim": 1
+   }
   },
   {
    "id": "sunda_end",
@@ -1991,7 +2463,13 @@
    ],
    "pct": 97,
    "tier": "strong",
-   "names": 140
+   "names": 140,
+   "dist": {
+    "jabar": 85,
+    "banten": 12,
+    "jatim": 2,
+    "lampung": 1
+   }
   },
   {
    "id": "reja",
@@ -2009,7 +2487,13 @@
    ],
    "pct": 95,
    "tier": "strong",
-   "names": 51
+   "names": 51,
+   "dist": {
+    "jateng": 66,
+    "jabar": 29,
+    "jambi": 4,
+    "banten": 1
+   }
   },
   {
    "id": "udik",
@@ -2028,7 +2512,12 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 28
+   "names": 28,
+   "dist": {
+    "lampung": 67,
+    "jabar": 20,
+    "banten": 12
+   }
   },
   {
    "id": "mudik",
@@ -2052,7 +2541,14 @@
    ],
    "pct": 92,
    "tier": "strong",
-   "names": 31
+   "names": 31,
+   "dist": {
+    "sumbar": 61,
+    "jambi": 20,
+    "bengkulu": 11,
+    "sumut": 4,
+    "riau": 4
+   }
   },
   {
    "id": "minang_o",
@@ -2120,7 +2616,14 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 113
+   "names": 113,
+   "dist": {
+    "sumbar": 75,
+    "jambi": 16,
+    "riau": 4,
+    "jabar": 3,
+    "sumut": 1
+   }
   },
   {
    "id": "taba",
@@ -2154,7 +2657,17 @@
    ],
    "pct": 91,
    "tier": "strong",
-   "names": 81
+   "names": 81,
+   "dist": {
+    "bengkulu": 44,
+    "sumsel": 41,
+    "sumbar": 6,
+    "sulbar": 2,
+    "kalteng": 2,
+    "kalbar": 2,
+    "malut": 2,
+    "jambi": 1
+   }
   },
   {
    "id": "riau_bagan",
@@ -2178,7 +2691,16 @@
    ],
    "pct": 89,
    "tier": "strong",
-   "names": 83
+   "names": 83,
+   "dist": {
+    "riau": 60,
+    "jambi": 15,
+    "sumut": 14,
+    "sumbar": 5,
+    "sumsel": 4,
+    "bengkulu": 1,
+    "kalbar": 1
+   }
   },
   {
    "id": "batak_par",
@@ -2195,7 +2717,15 @@
    ],
    "pct": 88,
    "tier": "strong",
-   "names": 145
+   "names": 145,
+   "dist": {
+    "sumut": 88,
+    "lampung": 7,
+    "aceh": 2,
+    "jatim": 2,
+    "malut": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "pakpak",
@@ -2213,7 +2743,12 @@
    ],
    "pct": 96,
    "tier": "strong",
-   "names": 29
+   "names": 29,
+   "dist": {
+    "aceh": 55,
+    "sumut": 41,
+    "sulsel": 4
+   }
   },
   {
    "id": "wangi",
@@ -2235,6 +2770,19 @@
    "pct": 92,
    "tier": "strong",
    "names": 165,
+   "dist": {
+    "jabar": 61,
+    "jatim": 12,
+    "jateng": 11,
+    "banten": 8,
+    "sumbawa": 2,
+    "kalsel": 2,
+    "jambi": 1,
+    "lampung": 1,
+    "bengkulu": 1,
+    "flores": 1,
+    "kalbar": 1
+   },
    "islands": [
     "java"
    ]
@@ -2275,7 +2823,18 @@
    ],
    "pct": 79,
    "tier": "weak",
-   "names": 101
+   "names": 101,
+   "dist": {
+    "jatim": 60,
+    "jateng": 19,
+    "lombok": 5,
+    "riau": 4,
+    "kaltim": 4,
+    "kalsel": 3,
+    "sulteng": 2,
+    "lampung": 2,
+    "diy": 1
+   }
   },
   {
    "id": "simalungun",
@@ -2313,7 +2872,12 @@
    ],
    "pct": 98,
    "tier": "strong",
-   "names": 46
+   "names": 46,
+   "dist": {
+    "sumut": 79,
+    "riau": 19,
+    "lampung": 2
+   }
   },
   {
    "id": "baringin",
@@ -2343,6 +2907,13 @@
    "pct": 95,
    "tier": "strong",
    "names": 29,
+   "dist": {
+    "sumut": 47,
+    "sumbar": 31,
+    "kalsel": 12,
+    "kalteng": 5,
+    "sulsel": 5
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2376,6 +2947,13 @@
    "pct": 92,
    "tier": "strong",
    "names": 31,
+   "dist": {
+    "sumut": 62,
+    "kaltim": 11,
+    "sumbar": 10,
+    "aceh": 9,
+    "sulsel": 8
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2405,6 +2983,12 @@
    "pct": 100,
    "tier": "strong",
    "names": 36,
+   "dist": {
+    "sumut": 62,
+    "riau": 17,
+    "bengkulu": 16,
+    "jambi": 4
+   },
    "islands": [
     "sumatra"
    ]
@@ -2433,6 +3017,16 @@
    "pct": 92,
    "tier": "strong",
    "names": 54,
+   "dist": {
+    "sumsel": 47,
+    "sumbar": 20,
+    "bengkulu": 13,
+    "kalbar": 7,
+    "jambi": 4,
+    "riau": 4,
+    "lampung": 3,
+    "kalteng": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -2461,6 +3055,13 @@
    "pct": 95,
    "tier": "strong",
    "names": 24,
+   "dist": {
+    "sumsel": 49,
+    "riau": 28,
+    "bengkulu": 13,
+    "jabar": 5,
+    "jambi": 5
+   },
    "islands": [
     "sumatra"
    ]
@@ -2489,6 +3090,16 @@
    "pct": 92,
    "tier": "strong",
    "names": 75,
+   "dist": {
+    "sumsel": 33,
+    "bengkulu": 26,
+    "lampung": 16,
+    "riau": 8,
+    "sumut": 8,
+    "kalbar": 4,
+    "kalsel": 4,
+    "jambi": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -2509,7 +3120,15 @@
    ],
    "pct": 86,
    "tier": "strong",
-   "names": 26
+   "names": 26,
+   "dist": {
+    "sumsel": 66,
+    "lampung": 20,
+    "jambi": 6,
+    "jatim": 5,
+    "aceh": 2,
+    "bengkulu": 1
+   }
   },
   {
    "id": "aun",
@@ -2526,7 +3145,18 @@
    ],
    "pct": 82,
    "tier": "weak",
-   "names": 33
+   "names": 33,
+   "dist": {
+    "timor": 82,
+    "kalsel": 4,
+    "riau": 3,
+    "kalteng": 3,
+    "sulut": 2,
+    "kalbar": 2,
+    "jabar": 1,
+    "jatim": 1,
+    "bengkulu": 1
+   }
   },
   {
    "id": "gor_aa",
@@ -2545,7 +3175,16 @@
    ],
    "pct": 75,
    "tier": "weak",
-   "names": 67
+   "names": 67,
+   "dist": {
+    "gorontalo": 41,
+    "sultra": 27,
+    "sumbar": 14,
+    "sulteng": 8,
+    "sulut": 6,
+    "sumut": 5,
+    "flores": 1
+   }
   },
   {
    "id": "lango",
@@ -2563,7 +3202,17 @@
    ],
    "pct": 78,
    "tier": "weak",
-   "names": 25
+   "names": 25,
+   "dist": {
+    "gorontalo": 72,
+    "kaltim": 8,
+    "sulut": 7,
+    "sulsel": 3,
+    "sulteng": 3,
+    "jatim": 3,
+    "jambi": 3,
+    "sumba": 1
+   }
   },
   {
    "id": "dd",
@@ -2581,7 +3230,15 @@
    ],
    "pct": 79,
    "tier": "weak",
-   "names": 40
+   "names": 40,
+   "dist": {
+    "sulsel": 74,
+    "jatim": 11,
+    "sumbawa": 6,
+    "sulteng": 4,
+    "sultra": 4,
+    "bengkulu": 1
+   }
   },
   {
    "id": "w_air",
@@ -2607,6 +3264,19 @@
    "pct": 90,
    "tier": "strong",
    "names": 239,
+   "dist": {
+    "babel": 28,
+    "bengkulu": 16,
+    "riau": 14,
+    "sumbar": 13,
+    "sumsel": 8,
+    "sumut": 5,
+    "timor": 5,
+    "jambi": 3,
+    "kaltim": 2,
+    "lampung": 2,
+    "kalbar": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -2631,6 +3301,16 @@
    "pct": 85,
    "tier": "strong",
    "names": 50,
+   "dist": {
+    "banten": 31,
+    "jatim": 18,
+    "jabar": 18,
+    "jateng": 18,
+    "jambi": 9,
+    "kalbar": 3,
+    "sumsel": 1,
+    "lampung": 1
+   },
    "islands": [
     "java"
    ]
@@ -2663,6 +3343,27 @@
    "pct": 89,
    "tier": "strong",
    "names": 307,
+   "dist": {
+    "sumbar": 22,
+    "bengkulu": 19,
+    "sumut": 17,
+    "babel": 8,
+    "riau": 6,
+    "sumsel": 4,
+    "sulsel": 4,
+    "lampung": 4,
+    "kalsel": 3,
+    "kaltim": 2,
+    "sulteng": 2,
+    "bali": 2,
+    "kalteng": 1,
+    "kalbar": 1,
+    "sulbar": 1,
+    "aceh": 1,
+    "jatim": 1,
+    "sulut": 1,
+    "jambi": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2692,6 +3393,25 @@
    "pct": 86,
    "tier": "strong",
    "names": 91,
+   "dist": {
+    "sumbar": 21,
+    "sumut": 20,
+    "jambi": 18,
+    "bengkulu": 8,
+    "sumsel": 7,
+    "riau": 4,
+    "lampung": 4,
+    "babel": 4,
+    "kalsel": 3,
+    "lombok": 2,
+    "banten": 2,
+    "kalteng": 1,
+    "jatim": 1,
+    "malut": 1,
+    "kalbar": 1,
+    "sulsel": 1,
+    "sultra": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -2724,6 +3444,16 @@
    "pct": 100,
    "tier": "strong",
    "names": 144,
+   "dist": {
+    "kalbar": 27,
+    "kalteng": 20,
+    "riau": 17,
+    "sumut": 14,
+    "kalsel": 11,
+    "kaltim": 7,
+    "bengkulu": 4,
+    "sumbar": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2757,6 +3487,17 @@
    "pct": 96,
    "tier": "strong",
    "names": 171,
+   "dist": {
+    "kalbar": 27,
+    "kalteng": 20,
+    "riau": 14,
+    "sumut": 13,
+    "kalsel": 8,
+    "kaltim": 8,
+    "sumbar": 4,
+    "jabar": 4,
+    "jambi": 2
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2790,6 +3531,19 @@
    "pct": 91,
    "tier": "strong",
    "names": 116,
+   "dist": {
+    "kaltim": 37,
+    "sumsel": 17,
+    "jambi": 13,
+    "kalsel": 8,
+    "sumut": 8,
+    "sultra": 6,
+    "bengkulu": 5,
+    "gorontalo": 2,
+    "lampung": 2,
+    "flores": 1,
+    "riau": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2823,6 +3577,19 @@
    "pct": 96,
    "tier": "strong",
    "names": 122,
+   "dist": {
+    "kaltim": 34,
+    "lampung": 15,
+    "sumsel": 14,
+    "jambi": 12,
+    "kalsel": 7,
+    "babel": 5,
+    "bengkulu": 4,
+    "sumut": 3,
+    "banten": 2,
+    "jabar": 2,
+    "kalbar": 2
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2856,6 +3623,24 @@
    "pct": 95,
    "tier": "strong",
    "names": 212,
+   "dist": {
+    "riau": 31,
+    "kaltim": 16,
+    "sumut": 11,
+    "jambi": 10,
+    "kalbar": 6,
+    "sumsel": 4,
+    "kalteng": 4,
+    "kalsel": 3,
+    "lampung": 3,
+    "bengkulu": 3,
+    "sumbar": 3,
+    "sumbawa": 2,
+    "babel": 1,
+    "banten": 1,
+    "sulteng": 1,
+    "jatim": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2878,7 +3663,25 @@
    ],
    "pct": 54,
    "tier": "weak",
-   "names": 146
+   "names": 146,
+   "dist": {
+    "jatim": 25,
+    "jateng": 16,
+    "bali": 13,
+    "lombok": 10,
+    "kalsel": 7,
+    "sumsel": 5,
+    "bengkulu": 4,
+    "babel": 4,
+    "jabar": 4,
+    "banten": 3,
+    "diy": 3,
+    "lampung": 2,
+    "kalbar": 1,
+    "sulsel": 1,
+    "sulteng": 1,
+    "sumut": 1
+   }
   },
   {
    "id": "w_sungai",
@@ -2908,6 +3711,20 @@
    "pct": 100,
    "tier": "strong",
    "names": 697,
+   "dist": {
+    "kalbar": 21,
+    "riau": 20,
+    "sumbar": 13,
+    "kalsel": 12,
+    "jambi": 11,
+    "kalteng": 6,
+    "sumsel": 5,
+    "kaltim": 5,
+    "babel": 3,
+    "sumut": 2,
+    "bengkulu": 1,
+    "lampung": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2941,6 +3758,23 @@
    "pct": 93,
    "tier": "strong",
    "names": 351,
+   "dist": {
+    "kaltim": 29,
+    "sumsel": 16,
+    "jambi": 9,
+    "riau": 8,
+    "kalsel": 7,
+    "bengkulu": 6,
+    "kalteng": 6,
+    "jabar": 4,
+    "lampung": 4,
+    "sumut": 4,
+    "kalbar": 3,
+    "sumbar": 2,
+    "sulteng": 1,
+    "banten": 1,
+    "sulut": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -2974,6 +3808,22 @@
    "pct": 96,
    "tier": "strong",
    "names": 89,
+   "dist": {
+    "kalbar": 36,
+    "riau": 20,
+    "sumut": 13,
+    "kalteng": 7,
+    "kaltim": 5,
+    "jambi": 4,
+    "kalsel": 3,
+    "lampung": 3,
+    "aceh": 3,
+    "sumsel": 2,
+    "sulut": 2,
+    "gorontalo": 2,
+    "bengkulu": 1,
+    "sulteng": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -3007,6 +3857,23 @@
    "pct": 97,
    "tier": "strong",
    "names": 187,
+   "dist": {
+    "babel": 17,
+    "riau": 14,
+    "jambi": 13,
+    "sumut": 8,
+    "sumsel": 8,
+    "kaltim": 7,
+    "sumbar": 7,
+    "kalsel": 6,
+    "kalbar": 5,
+    "bengkulu": 3,
+    "lampung": 3,
+    "aceh": 3,
+    "jabar": 2,
+    "kalteng": 1,
+    "sulteng": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -3036,6 +3903,18 @@
    "pct": 90,
    "tier": "strong",
    "names": 128,
+   "dist": {
+    "sumut": 45,
+    "lampung": 25,
+    "riau": 8,
+    "sumsel": 8,
+    "jatim": 8,
+    "sumbar": 2,
+    "kalteng": 1,
+    "bengkulu": 1,
+    "jambi": 1,
+    "sultra": 1
+   },
    "islands": [
     "sumatra"
    ]
@@ -3068,6 +3947,23 @@
    "pct": 95,
    "tier": "strong",
    "names": 215,
+   "dist": {
+    "riau": 21,
+    "kaltim": 10,
+    "sumsel": 10,
+    "kalsel": 10,
+    "kalbar": 9,
+    "jambi": 9,
+    "sumut": 7,
+    "babel": 5,
+    "sumbar": 5,
+    "kalteng": 4,
+    "bengkulu": 2,
+    "sumbawa": 2,
+    "lampung": 2,
+    "malut": 1,
+    "sulteng": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -3101,6 +3997,29 @@
    "pct": 85,
    "tier": "strong",
    "names": 207,
+   "dist": {
+    "riau": 23,
+    "kalteng": 16,
+    "kaltim": 9,
+    "babel": 7,
+    "jambi": 7,
+    "bengkulu": 6,
+    "sumut": 5,
+    "sumsel": 4,
+    "kalbar": 3,
+    "sulteng": 3,
+    "sumbar": 3,
+    "sulsel": 3,
+    "gorontalo": 3,
+    "sultra": 2,
+    "lampung": 2,
+    "bali": 1,
+    "aceh": 1,
+    "malut": 1,
+    "kalsel": 1,
+    "sulbar": 1,
+    "lombok": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -3134,6 +4053,20 @@
    "pct": 100,
    "tier": "strong",
    "names": 63,
+   "dist": {
+    "kalteng": 26,
+    "jambi": 13,
+    "sumsel": 12,
+    "kalsel": 11,
+    "riau": 9,
+    "aceh": 8,
+    "kalbar": 8,
+    "sumbar": 5,
+    "sumut": 3,
+    "kaltim": 2,
+    "lampung": 1,
+    "bengkulu": 1
+   },
    "islands": [
     "sumatra",
     "kalimantan"
@@ -3155,7 +4088,17 @@
    ],
    "pct": 57,
    "tier": "weak",
-   "names": 44
+   "names": 44,
+   "dist": {
+    "flores": 38,
+    "sultra": 21,
+    "sumba": 20,
+    "jatim": 8,
+    "diy": 7,
+    "sulsel": 4,
+    "jateng": 2,
+    "lampung": 1
+   }
   }
  ],
  "units": {

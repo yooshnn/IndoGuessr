@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import type { Event, Round } from '../app/machine';
 import type { World } from '../data/world';
-import type { Question } from '../game/question';
+import type { Clue, Question } from '../game/question';
 import { HP_MAX } from '../game/scoring';
 import type { Deck } from '../game/session';
 import { fmt } from '../lib/format';
@@ -27,7 +27,7 @@ const mono = (t: string) => [...t].map(c => `<span class="${/\d/.test(c) ? 'dg' 
 export class IgGame extends LightElement {
   static properties = {
     world: { attribute: false }, outlines: { attribute: false }, run: { attribute: false }, send: { attribute: false },
-    average: { state: true }, photo: { state: true },
+    average: { state: true }, photo: { state: true }, shading: { state: true },
   };
   declare world: World;
   /** district and regency outlines, shared with GAME OVER */
@@ -38,6 +38,8 @@ export class IgGame extends LightElement {
   declare average: number | null;
   /** the round on screen has a Street View photo (none without a key: the red board shows) */
   declare photo: boolean;
+  /** study mode: the meta whose spread the map is shading, if one was tapped */
+  declare shading: Clue | null;
 
   private director!: RoundDirector;
 
@@ -46,6 +48,7 @@ export class IgGame extends LightElement {
     this.run = null;
     this.average = null;
     this.photo = false;
+    this.shading = null;
     this.send = () => {};
   }
 
@@ -71,7 +74,10 @@ export class IgGame extends LightElement {
   prepare(deck: Deck, home: ViewBox, signal: AbortSignal) { return this.director.prepare(deck, home, signal) }
 
   updated(changed: Map<string, unknown>) {
-    if (changed.has('run')) this.director.follow(this.run);
+    if (changed.has('run')) {
+      if (this.shading && !this.q?.clues.includes(this.shading)) this.shading = null;   // a new sign: nothing shaded
+      this.director.follow(this.run);
+    }
   }
 
   /** The scene's side of the director: where things are drawn. */
@@ -125,8 +131,16 @@ export class IgGame extends LightElement {
   // ---- view ----
   private hintBar(q: Question) {
     if (!this.learn || this.result) return null;
+    const metas = q.clues.filter(x => x.kind === 'meta');
+    // a meta can be tapped: the map shades where names with it are; again (or another) to change
+    const tap = (c: Clue) => {
+      this.shading = this.shading === c ? null : c;
+      this.director.shade(this.shading);
+    };
     return html`<div class="hint" id="hint">${q.clues.length
-      ? q.clues.map(c => html`<span>${chip(c, c.kind === 'meta' ? q.clues.filter(x => x.kind === 'meta').indexOf(c) : -1)} ${c.ko}</span>`)
+      ? q.clues.map(c => c.kind === 'meta' && c.dist
+        ? html`<button class="hm ${this.shading === c ? 'on' : ''}" @click=${() => tap(c)}>${chip(c, metas.indexOf(c))} ${c.ko}</button>`
+        : html`<span>${chip(c, c.kind === 'meta' ? metas.indexOf(c) : -1)} ${c.ko}</span>`)
       : html`<span>지명 패턴 없음 · 감으로</span>`}</div>`;
   }
 

@@ -12,7 +12,8 @@ Play: https://yooshnn.github.io/indoguessr/
   GeoGuessr Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
-- **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.
+- **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area. Tapping a meta
+  shades the map by where names with it are (% per region); on the result, tapping a meta row does the same.
 - **GAME OVER** is the run's breakdown: HP round by round; by island, what was won and lost there
   and which island was taken for which (Mix-ups); a replay of every round; the clues as a
   dictionary, missed first; the regency names that were on the sign while the pin went outside them,

@@ -66,6 +66,8 @@ export interface Pattern {
   tier: 'strong' | 'weak';
   /** how many covered names carry it */
   names: number;
+  /** % of its names in each region (1% and up, rounded): where a sign with it is likely to be */
+  dist: Record<RegionId, number>;
 }
 
 export interface Unit {

@@ -10,7 +10,7 @@ const COUNT_MS = 500, RUN_MS = 380, POP_MS = 200;
 import { chip, regionTag, ruby, segments } from './text';
 
 /** What a tap on the result asks the map to outline. */
-export type ZoomTarget = { kind: 'region' } | { kind: 'regency' } | { kind: 'district' } | { kind: 'regions'; regions: string[] } | null;
+export type ZoomTarget = { kind: 'region' } | { kind: 'regency' } | { kind: 'district' } | { kind: 'regions'; regions: string[]; dist?: Record<string, number> } | null;
 
 /** Result panel: distance and HP (or points), where it was, the sign with what gave it away, NEXT.
  * Events: zoom (detail: ZoomTarget, null to go back), next. */
@@ -47,7 +47,7 @@ export class IgResult extends LightElement {
     this.active = z;
     if (z.startsWith('meta:')) {
       const c = this.metas[Number(z.slice(5))];
-      this.emit<ZoomTarget>('zoom', { kind: 'regions', regions: c.regions! });
+      this.emit<ZoomTarget>('zoom', { kind: 'regions', regions: c.regions!, dist: c.dist });
     } else this.emit<ZoomTarget>('zoom', { kind: z === 'prov' ? 'region' : z === 'kab' ? 'regency' : 'district' } as ZoomTarget);
   }
 

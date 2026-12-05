@@ -7,7 +7,7 @@
 #game.ph .sv{display:block}
 .sv iframe{position:absolute;left:0;top:-120px;width:100%;height:calc(100% + 120px);border:0}
 .sv iframe.wait{visibility:hidden}
-#game.ph .cap{pointer-events:none}
+#game.ph .cap{pointer-events:none}#game.ph .cap .hm{pointer-events:auto}
 #game.ph .hud{pointer-events:none}#game.ph .hud>*{pointer-events:auto}
 .hud{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0}
 .home{width:40px;height:40px;border-radius:50%;background:rgb(20 20 20/.55);display:grid;place-items:center;flex:none}
@@ -42,6 +42,8 @@
 .pre i{background:var(--yel);color:var(--ink);padding:0 3px}
 .hint{margin-top:8px;background:var(--ink);color:#fff;padding:7px 11px;font:400 15px/1.6 'Gothic A1',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .hint[hidden]{display:none}
+.hint .hm{display:inline;text-align:left;font:inherit;color:inherit;padding:0 4px 0 0;border-radius:4px}
+.hint .hm.on{background:rgb(255 255 255/.18);box-shadow:0 0 0 2px var(--yel)}
 .chipk{display:inline-block;font:400 17px/1 Anton,sans-serif;background:#fff;color:var(--ink);padding:3px 7px;text-transform:none}
 .chipk rt{color:var(--red)}
 /* map */

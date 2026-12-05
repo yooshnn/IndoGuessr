@@ -1,6 +1,6 @@
 import type { Event, Round, StartRequest } from '../app/machine';
 import { measure } from '../game/area';
-import type { Question } from '../game/question';
+import type { Clue, Question } from '../game/question';
 import { HP_MAX, ROUND_MS } from '../game/scoring';
 import { average, type Deck, type Stats } from '../game/session';
 import { effect, frames, Slot, tween } from '../lib/anim';
@@ -150,6 +150,13 @@ export class RoundDirector {
     }
   }
 
+  /** Study mode, while aiming: shades where a meta on the sign points (null clears it). The camera
+   * stays with the player. */
+  shade(c: Clue | null): void {
+    const map = this.stage.map;
+    if (c?.dist) map.shade(c.dist, c.regions ?? []); else map.clearHighlight();
+  }
+
   /** Outlines what was tapped on the result and zooms to it; null zooms back out. Lives within the
    * phase, and a newer zoom replaces an older one. */
   zoom(target: ZoomTarget, q: Question): void {
@@ -157,8 +164,11 @@ export class RoundDirector {
     effect(async () => {
       map.clearHighlight();
       if (!target) return map.animateTo(this.fitView, 500, signal);
-      if (target.kind === 'regions')
-        return map.highlight(target.regions.map(r => map.regionPath(r)).filter((d): d is string => !!d), 1.5, [60, 40], signal);
+      if (target.kind === 'regions') {
+        if (!target.dist) return map.highlight(target.regions.map(r => map.regionPath(r)).filter((d): d is string => !!d), 1.5, [60, 40], signal);
+        const shaded = map.shade(target.dist, target.regions);
+        return map.zoomTo(shaded.filter(p => p.classList.contains('in')), 1.5, [60, 40], signal);
+      }
       const d = target.kind === 'region' ? map.regionPath(q.place.region) : await this.outlines.unit(q, target.kind === 'regency' ? 'kab' : 'kec');
       signal.throwIfAborted();
       if (d) await map.highlight([d], 2.6, [24, 16], signal);

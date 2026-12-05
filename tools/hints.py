@@ -4,7 +4,8 @@ patterns  Words (or sound features) from regional languages that show up in real
           district names. Each is scored on the districts that have Street View coverage,
           weighted by how many game locations each district holds, and grouped with up to three
           adjacent regions. Kept if the group holds at least 50% of the matches:
-          'strong' from 85%, 'weak' below. A word spread over a whole language area (Malay Sungai
+          'strong' from 85%, 'weak' below. Each also keeps how its names spread over all regions
+          (dist), which the game shades on the map. A word spread over a whole language area (Malay Sungai
           over Sumatra and Kalimantan) that no small group holds at 85% is counted by one whole island,
           or by the Malay pair Sumatra + Kalimantan, if that holds 85%. The full table, dropped ones included, goes to
           research/patterns.tsv.
@@ -337,11 +338,13 @@ def build(places, out_path, table_path):
                 group = tuple(r for r in REGIONS if ISLAND_OF[r] in islands and any(row[1] == r for row in rows))
         tier = 'strong' if share >= STRONG else 'weak' if share >= KEEP else 'dropped'
         total = sum(weights.values())
+        # where the names with it are, region by region (% of the weight, 1% and up): the map shades these
+        dist = {g: round(v / total * 100) for g, v in weights.most_common() if v / total >= .005}
         table.append((pid, tier, round(share * 100), '+'.join(islands or group), n,
                       ', '.join(f'{g} {v / total * 100:.0f}%' for g, v in weights.most_common(5))))
         if tier != 'dropped':
             patterns.append(dict(id=pid, lang=lang, words=[dict(text=t, ko=k, rx=r) for t, k, r in words],
-                                 regions=list(group), pct=round(share * 100), tier=tier, names=n,
+                                 regions=list(group), pct=round(share * 100), tier=tier, names=n, dist=dist,
                                  **({'islands': list(islands)} if islands else {})))
 
     units = {}

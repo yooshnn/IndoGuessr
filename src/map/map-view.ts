@@ -128,7 +128,7 @@ export class MapView {
   private scaleMarks(): void {
     const s = this.unitsPerPx();
     this.svg.querySelectorAll<SVGGElement>('.pin').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s * 1.3})`));
-    this.svg.querySelectorAll<SVGGElement>('.ans').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
+    this.svg.querySelectorAll<SVGGElement>('.ans, .hlab').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
   }
 
   /** Shows the answer: the answer area filled, the straight line from the pin to the spot (dark
@@ -172,12 +172,37 @@ export class MapView {
   highlight(paths: string[], room: number, min: [number, number], signal?: AbortSignal): Promise<void> {
     this.clearHighlight();
     const els = paths.map(d => { const p = svgEl('path', { d, class: 'hl' }) as SVGPathElement; this.over.insertBefore(p, this.over.firstChild); return p });
+    return this.zoomTo(els, room, min, signal);
+  }
+
+  /** Zooms to shapes already drawn, leaving `room` around them. */
+  zoomTo(els: SVGGraphicsElement[], room: number, min: [number, number], signal?: AbortSignal): Promise<void> {
     if (!els.length) return Promise.resolve();
     const bs = els.map(p => p.getBBox());
     const x0 = Math.min(...bs.map(b => b.x)), y0 = Math.min(...bs.map(b => b.y));
     const x1 = Math.max(...bs.map(b => b.x + b.width)), y1 = Math.max(...bs.map(b => b.y + b.height));
     const w = Math.max((x1 - x0) * room, min[0]), h = Math.max((y1 - y0) * room, min[1]);
     return this.animateTo(this.fit([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]), 550, signal);
+  }
+
+  /** Shades regions by how likely each is, given a meta's spread (% per region): the likelier, the
+   * darker, each share written on its region. The meta's own group is outlined. Leaves the camera
+   * where it is; the caller zooms if it wants to. */
+  shade(dist: Record<RegionId, number>, group: RegionId[]): SVGPathElement[] {
+    this.clearHighlight();
+    const top = Math.max(1, ...Object.values(dist)), first = this.over.firstChild, out: SVGPathElement[] = [];
+    for (const [r, pct] of Object.entries(dist).sort((a, b) => a[1] - b[1])) {
+      const d = this.geo.regions[r];
+      if (!d) continue;
+      const p = svgEl('path', { d, class: `hl heat${group.includes(r) ? ' in' : ''}`, style: `--a:${(.12 + .62 * pct / top).toFixed(2)}` }, this.over) as SVGPathElement;
+      this.over.insertBefore(p, first);
+      out.push(p);
+      if (pct < 5) continue;
+      const b = p.getBBox(), g = svgEl('g', { class: 'hl hlab', 'data-x': b.x + b.width / 2, 'data-y': b.y + b.height / 2 }, this.over);
+      svgEl('text', { y: 4 }, g).textContent = `${pct}%`;
+    }
+    this.scaleMarks();
+    return out;
   }
 
   regionPath(r: RegionId): string | undefined { return this.geo.regions[r] }

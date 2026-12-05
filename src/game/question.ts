@@ -23,6 +23,8 @@ export interface Clue {
   /** metas: the regions it points to and how often it holds there */
   regions?: RegionId[];
   pct?: number;
+  /** metas: % of names with it in each region, for shading the map */
+  dist?: Record<RegionId, number>;
   /** metas counted by whole islands: shown by island names */
   islands?: string[];
   /** facts: which name it is */
@@ -235,7 +237,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
     // only when the word is on this sign ("Balai Desa" in Bali shows neither Desa Adat nor Perbekel)
     if (marks.length) metas.push({
       kind: 'meta', text: forVillage ? unit.label || unit.village : unit.district, ko: (forVillage ? unit.ko : unit.district_ko) ?? '',
-      regions: unit.regions, pct: 100, marks,
+      regions: unit.regions, pct: 100, marks, dist: Object.fromEntries(unit.regions.map(r => [r, Math.round(100 / unit.regions!.length)])),
     });
   }
 
@@ -256,7 +258,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
     }
     if (!used.size) continue;
     const ws = p.words.filter((_, i) => used.has(i));
-    metas.push({ kind: 'meta', text: ws.map(w => w.text).join(' · '), ko: ws.map(w => w.ko).join(' · '), regions: p.regions, pct: p.pct, islands: p.islands, marks, words: true });
+    metas.push({ kind: 'meta', text: ws.map(w => w.text).join(' · '), ko: ws.map(w => w.ko).join(' · '), regions: p.regions, pct: p.pct, dist: p.dist, islands: p.islands, marks, words: true });
   }
   metas.sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0));
   return [...facts, ...metas, ...glosses];
