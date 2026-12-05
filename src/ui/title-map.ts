@@ -1,6 +1,7 @@
 import type { BBox, IslandId } from '../data/types';
+import { effect, Slot, tween } from '../lib/anim';
 import type { ViewBox } from '../lib/geo';
-import { reducedMotion } from '../lib/format';
+import { attachGestures } from '../lib/gestures';
 
 /** Where the title map rests. Close in on Java and Kalimantan, so there is something to drag to. */
 export const TITLE_HOME: ViewBox = [330, 60, 820, 560];
@@ -8,8 +9,6 @@ export const TITLE_HOME: ViewBox = [330, 60, 820, 560];
 const EXTENT: ViewBox = [-20, 0, 1450, 730];
 /** The part of the hero a picked island fits in, and where its middle goes (shares of the height). */
 const FRAME_H = 0.42, FRAME_Y = 0.3;
-/** A drag starts after this many pixels; less is a tap. */
-const TAP_PX = 6;
 /** A tap within this many map units of an island's box counts for it. */
 const TAP_MARGIN = 30;
 /** Past the edge, the drag gives way: d·R/(|d|+R), R a share of the view. */
@@ -24,31 +23,31 @@ const ZOOM_RUBBER = 0.35;
  * it drives a given <svg>, pinned to its top and as wide as it (so a view's width sets the scale). */
 export class TitleMap {
   private view: ViewBox = [...TITLE_HOME];
-  private anim = 0;
-  /** fingers (or the mouse) down on the map, by pointer id */
-  private touches = new Map<number, { x: number; y: number }>();
-  /** one finger: the drag from where it started; moved once it went past TAP_PX */
-  private drag: { x: number; y: number; base: ViewBox; moved: boolean } | null = null;
-  /** two fingers: the view, their distance and the map point under their middle when it started */
-  private pinch: { base: ViewBox; dist: number; at: [number, number] } | null = null;
+  /** the camera move in flight; a gesture or a new move replaces it */
+  private move = new Slot();
+  /** the view when the current gesture began */
+  private base: ViewBox = [...TITLE_HOME];
   onTap: (island: IslandId) => void = () => {};
 
   constructor(private svg: SVGSVGElement, private boxes: Record<IslandId, BBox>) {
     this.show();
-    svg.addEventListener('pointerdown', e => {
-      cancelAnimationFrame(this.anim);
-      svg.setPointerCapture(e.pointerId);
-      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (this.touches.size === 1) this.drag = { x: e.clientX, y: e.clientY, base: [...this.view], moved: false };
-      else this.startPinch();
+    attachGestures(svg, {
+      begin: () => { this.move.stop(); this.base = [...this.view]; svg.classList.add('drag') },
+      drag: (dx, dy) => {
+        const b = this.base, u = this.perPx(b);
+        this.rubberSet([b[0] - dx * u, b[1] - dy * u, b[2], b[3]]);
+      },
+      pinch: (scale, at, from) => {
+        const b = this.base, rubber = (o: number, r: number) => o * r / (o + r);
+        let w = b[2] / scale;
+        if (w < MIN_W) w = MIN_W - rubber(MIN_W - w, MIN_W * ZOOM_RUBBER);
+        else if (w > MAX_W) w = MAX_W + rubber(w - MAX_W, MAX_W * ZOOM_RUBBER);
+        this.view = this.viewAt(w, this.mapPoint(b, from[0], from[1]), at[0], at[1], b);
+        this.show();
+      },
+      end: () => { svg.classList.remove('drag'); this.settle() },
+      tap: (x, y) => { svg.classList.remove('drag'); this.tap(x, y) },
     });
-    svg.addEventListener('pointermove', e => {
-      if (!this.touches.has(e.pointerId)) return;
-      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (this.pinch) this.movePinch(); else this.move(e);
-    });
-    svg.addEventListener('pointerup', e => this.release(e));
-    svg.addEventListener('pointercancel', e => this.release(e));
     svg.addEventListener('wheel', e => this.wheel(e), { passive: false });
   }
 
@@ -63,31 +62,10 @@ export class TitleMap {
     const r = this.svg.getBoundingClientRect(), u = w / Math.max(1, this.svg.clientWidth);
     return [at[0] - (x - r.left) * u, at[1] - (y - r.top) * u, w, w * like[3] / like[2]];
   }
-  private middle(): [number, number, number] {
-    const [a, b] = [...this.touches.values()];
-    return [(a.x + b.x) / 2, (a.y + b.y) / 2, Math.hypot(a.x - b.x, a.y - b.y)];
-  }
-
-  private startPinch() {
-    const [x, y, dist] = this.middle();
-    this.pinch = { base: [...this.view], dist: Math.max(dist, 1), at: this.mapPoint(this.view, x, y) };
-    if (this.drag) this.drag.moved = true;   // no tap after a pinch
-    this.svg.classList.add('drag');
-  }
-
-  private movePinch() {
-    const p = this.pinch!, [x, y, dist] = this.middle();
-    let w = p.base[2] * p.dist / Math.max(dist, 1);
-    const rubber = (o: number, r: number) => o * r / (o + r);
-    if (w < MIN_W) w = MIN_W - rubber(MIN_W - w, MIN_W * ZOOM_RUBBER);
-    else if (w > MAX_W) w = MAX_W + rubber(w - MAX_W, MAX_W * ZOOM_RUBBER);
-    this.view = this.viewAt(w, p.at, x, y, p.base);
-    this.show();
-  }
 
   private wheel(e: WheelEvent) {
     e.preventDefault();
-    cancelAnimationFrame(this.anim);
+    this.move.stop();
     const w = Math.min(MAX_W, Math.max(MIN_W, this.view[2] * Math.exp(e.deltaY * 0.0015)));
     this.view = this.viewAt(w, this.mapPoint(this.view, e.clientX, e.clientY), e.clientX, e.clientY, this.view);
     this.show();
@@ -123,16 +101,8 @@ export class TitleMap {
   }
 
   goTo(to: ViewBox, ms = 700): void {
-    cancelAnimationFrame(this.anim);
-    if (reducedMotion()) { this.view = [...to]; this.show(); return }
-    const from = [...this.view], t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3);
-      this.view = from.map((f, i) => f + (to[i] - f) * e) as ViewBox;
-      this.show();
-      if (t < 1) this.anim = requestAnimationFrame(step);
-    };
-    this.anim = requestAnimationFrame(step);
+    const signal = this.move.next();
+    effect(() => tween(this.view, to, ms, v => { this.view = v as ViewBox; this.show() }, signal));
   }
 
   private show() { this.svg.setAttribute('viewBox', this.view.join(' ')) }
@@ -149,40 +119,17 @@ export class TitleMap {
     return o;
   }
 
-  private move(e: PointerEvent) {
-    const d = this.drag;
-    if (!d) return;
-    const dx = e.clientX - d.x, dy = e.clientY - d.y;
-    if (!d.moved && Math.hypot(dx, dy) < TAP_PX) return;
-    d.moved = true;
-    this.svg.classList.add('drag');
-    const u = 1 / this.svg.getScreenCTM()!.a, w = this.view[2], h = this.view[3];
-    const raw: ViewBox = [d.base[0] - dx * u, d.base[1] - dy * u, w, h];
+  /** Sets a dragged view, giving way past the edges: d·R/(|d|+R). */
+  private rubberSet(raw: ViewBox) {
     const [ox, oy] = this.overshoot(raw), rubber = (o: number, r: number) => o * r / (Math.abs(o) + r);
-    this.view = [raw[0] - ox + rubber(ox, w * RUBBER), raw[1] - oy + rubber(oy, h * RUBBER), w, h];
+    this.view = [raw[0] - ox + rubber(ox, raw[2] * RUBBER), raw[1] - oy + rubber(oy, raw[3] * RUBBER), raw[2], raw[3]];
     this.show();
-  }
-
-  private release(e: PointerEvent) {
-    if (!this.touches.delete(e.pointerId)) return;
-    if (this.pinch) {
-      // one finger left: carry on as a drag from here
-      this.pinch = null;
-      const rest = [...this.touches.values()][0];
-      if (rest) { this.drag = { x: rest.x, y: rest.y, base: [...this.view], moved: true }; return }
-    }
-    if (this.touches.size) return;
-    const d = this.drag;
-    this.drag = null;
-    this.svg.classList.remove('drag');
-    if (d && !d.moved) { this.tap(e); return }
-    this.settle();
   }
 
   /** The smallest island box (grown by a margin) holding the point, so Bali and the thin Nusa
    * chain are as easy to hit as Kalimantan. */
-  private tap(e: PointerEvent) {
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(this.svg.getScreenCTM()!.inverse()), m = TAP_MARGIN;
+  private tap(x: number, y: number) {
+    const p = new DOMPoint(x, y).matrixTransform(this.svg.getScreenCTM()!.inverse()), m = TAP_MARGIN;
     let best: IslandId | null = null, area = Infinity;
     for (const [k, [x0, y0, x1, y1]] of Object.entries(this.boxes)) {
       if (p.x < x0 - m || p.x > x1 + m || p.y < y0 - m || p.y > y1 + m) continue;

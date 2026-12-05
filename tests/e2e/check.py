@@ -163,6 +163,42 @@ async def play(p, dist, w, h, shots):
     return report(f'play {w}x{h}', problems, errors)
 
 
+async def fast(p, dist, w, h, mode):
+    """Answers and skips the result at once, round after round: nothing from the skipped round
+    may linger (answer marks on the map, flying chips), and the HP bar or average must still
+    show what the session holds."""
+    b, pg, errors = await open_site(p, dist, w, h)
+    problems = []
+    if mode == 'game':
+        await pg.click('#play')
+        await pg.wait_for_timeout(600)
+        await pg.click('[data-medal="silver"]')
+    else:
+        await pg.click('#study')
+    await pg.wait_for_selector('#guess:not([hidden])')
+    for i in range(4):
+        await pg.wait_for_selector('#guess:not([hidden]):not([disabled]), #guess:not([hidden])')
+        box = await pg.locator('#map').bounding_box()
+        await pg.mouse.click(box['x'] + box['width'] * .3, box['y'] + box['height'] * .4)
+        await pg.click('#guess')
+        await pg.wait_for_selector('#next', state='visible')
+        if await pg.locator('#next').text_content() == 'RESULTS':
+            break
+        await pg.click('#next')
+    await pg.wait_for_timeout(2500)
+    left = await pg.evaluate("()=>document.querySelectorAll('#map .ans, #map .link, #map .area').length")
+    if left:
+        problems.append(f'{left} answer marks left on the next round map')
+    if await pg.evaluate("()=>document.querySelectorAll('.flying').length"):
+        problems.append('a flying chip was left behind')
+    shown = await pg.evaluate("""()=>{const s=document.querySelector('ig-app').state.session;
+      return s ? [s.learn ? Math.round(s.average) : s.hp, document.getElementById(s.learn ? 'score' : 'hpTxt').textContent.replace(/[^0-9]/g,'')] : null}""")
+    if shown and shown[1] and str(shown[0]) != shown[1]:
+        problems.append(f'{"average" if mode == "learn" else "HP"} shows {shown[1]}, the session has {shown[0]}')
+    await b.close()
+    return report(f'fast skip ({mode}) {w}x{h}', problems, errors)
+
+
 def report(name, problems, errors):
     ok = not problems and not errors
     print(f'{name}: {"OK" if ok else "FAIL"}', *(f'\n  - {x}' for x in problems + errors[:3]))
@@ -178,7 +214,8 @@ async def main():
         os.makedirs(a.shots, exist_ok=True)
     async with async_playwright() as p:
         results = [await study(p, a.dist, 390, 844, a.shots), await study(p, a.dist, 360, 720, a.shots),
-                   await play(p, a.dist, 390, 844, a.shots)]
+                   await play(p, a.dist, 390, 844, a.shots),
+                   await fast(p, a.dist, 390, 844, 'learn'), await fast(p, a.dist, 390, 844, 'game')]
     raise SystemExit(0 if all(results) else 1)
 
 

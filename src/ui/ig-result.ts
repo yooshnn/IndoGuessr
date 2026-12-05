@@ -2,10 +2,11 @@ import { html, nothing } from 'lit';
 import type { World } from '../data/world';
 import type { Question } from '../game/question';
 import type { RoundResult } from '../game/session';
-import { countUp, fmt, reducedMotion } from '../lib/format';
+import { countTo, wait } from '../lib/anim';
+import { fmt } from '../lib/format';
+import { LightElement } from './base';
 
 const COUNT_MS = 500, RUN_MS = 380, POP_MS = 200;
-import { LightElement } from './base';
 import { chip, regionTag, ruby, segments } from './text';
 
 /** What a tap on the result asks the map to outline. */
@@ -54,21 +55,18 @@ export class IgResult extends LightElement {
 
   /** Once the answer has landed: the distance counts up, then turns into the damage (or points)
    * chip. Resolves with the chip, which the game sends flying to the HP bar (or the average). */
-  async play(): Promise<HTMLElement> {
+  async play(signal: AbortSignal): Promise<HTMLElement> {
+    await this.updateComplete;
     const r = this.result!, km = this.querySelector('#km')!, chip = this.querySelector<HTMLElement>('#dmg')!;
-    const ms = reducedMotion() ? 0 : COUNT_MS;
-    if (r.km == null) km.textContent = 'TIME';
-    else if (r.inside) km.textContent = 'INSIDE';
-    else countUp(km, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), ms, fmt);
-    await new Promise(done => setTimeout(done, ms));
+    if (r.km != null && !r.inside) await countTo(km, 0, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), COUNT_MS, fmt, signal);
+    else await wait(COUNT_MS, signal);
     // the distance converts: the chip stamps in and its number runs up to the damage, then punches
     const value = this.learn ? r.points : Math.abs(r.delta);
     const sign = this.learn ? '' : r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±', unit = this.learn ? ' PTS' : '';
     chip.classList.add('shown');
-    countUp(chip, value, reducedMotion() ? 0 : RUN_MS, v => `${sign}${fmt(v)}${unit}`);
-    await new Promise(done => setTimeout(done, reducedMotion() ? 0 : RUN_MS));
+    await countTo(chip, 0, value, RUN_MS, v => `${sign}${fmt(v)}${unit}`, signal);
     chip.classList.add('punch');
-    await new Promise(done => setTimeout(done, reducedMotion() ? 0 : POP_MS));
+    await wait(POP_MS, signal);
     return chip;
   }
 

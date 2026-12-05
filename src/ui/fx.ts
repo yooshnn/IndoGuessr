@@ -1,0 +1,45 @@
+import { once } from '../lib/anim';
+
+/** One-shot landing effects. Each plays a Web Animation and leaves no class behind, so nothing from
+ * one round carries into the next and nothing has to be cleared by hand. */
+
+const BUMP: Keyframe[] = [
+  { transform: 'scale(1)' }, { transform: 'scale(1.18,.86)', offset: .3 },
+  { transform: 'scale(.95,1.06)', offset: .6 }, { transform: 'scale(1)' },
+];
+const SHAKE: Keyframe[] = [0, -2, 4, -7, 7, -7, 7, -7, 4, -2, 0].map(x => ({ transform: `translateX(${x}px)` }));
+const RED = 'rgb(215 20 26 / .65)', YELLOW = 'rgb(255 212 59 / .6)';
+
+/** A loss shakes the scene and reddens the screen's edges, a gain glows yellow; the bar that took it
+ * bounces and flashes (`flash`: the part of the bar that changes colour, with its hurt and heal colours). */
+export function land(delta: number, parts: { scene: Element; edge: HTMLElement; bar: Element; flash: { el: Element; hurt: Keyframe; heal: Keyframe } }, signal?: AbortSignal): void {
+  const { scene, edge, bar, flash } = parts;
+  void once(bar, BUMP, { duration: 350, easing: 'cubic-bezier(.3,1.6,.5,1)' }, signal);
+  if (!delta) return;
+  const hurt = delta < 0;
+  edge.style.background = `radial-gradient(transparent 45%, ${hurt ? RED : YELLOW})`;
+  void once(edge, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: hurt ? 700 : 900, easing: 'ease-out' }, signal);
+  if (hurt) void once(scene, SHAKE, { duration: 450, easing: 'cubic-bezier(.36,.07,.19,.97)' }, signal);
+  const c = hurt ? flash.hurt : flash.heal;
+  void once(flash.el, [c, { ...c, offset: .35 }, {}], { duration: 1100, easing: 'ease-out' }, signal);
+}
+
+/** Sends a copy of `from` in an arc onto `to`; the original stays hidden (the chip is spent on the hit). */
+export async function fly(from: HTMLElement, to: HTMLElement, signal?: AbortSignal): Promise<void> {
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const copy = from.cloneNode(true) as HTMLElement;
+  copy.removeAttribute('id');
+  copy.classList.add('flying');
+  Object.assign(copy.style, { left: `${a.left}px`, top: `${a.top}px` });
+  document.body.appendChild(copy);
+  from.style.visibility = 'hidden';
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  try {
+    await once(copy, [
+      { transform: 'translate(0,0) scale(1)' },
+      { transform: `translate(${dx * .35}px,${dy * .35 - 50}px) scale(1.3)`, offset: .4 },
+      { transform: `translate(${dx}px,${dy}px) scale(.7)` },
+    ], { duration: 560, easing: 'cubic-bezier(.45,0,.8,.6)' }, signal);
+  } finally { copy.remove() }
+  signal?.throwIfAborted();
+}

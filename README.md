@@ -16,24 +16,48 @@ Play: https://yooshnn.github.io/indoguessr/
 - **Where**: the tag at the top left of the title opens the island list (All Indonesia first); the
   camera moves to the pick. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
 
+## How it runs
+
+The app is one state machine (`src/app/machine.ts`). Every state carries what it needs and no more,
+so a combination that should not exist cannot be written down:
+
+```
+loading → title (licenses over it) → starting → run → over → starting (AGAIN) | title (HOME)
+                                                  └ round: loading → aiming → answering → reveal → done
+```
+
+`step(state, event)` is pure and ignores events that mean nothing in the current state (a second
+GUESS, a NEXT before the answer). Components render the state and send events; they never hold
+state of their own beyond what is on screen (an open list, a running count).
+
+Effects belong to the state that started them. Entering a state (or a round phase) hands its
+effects an `AbortSignal`; leaving it aborts them. The clock, loading the answer area, the reveal
+(map, count, the chip flying to the bar) all run on that signal, so nothing from a round that was
+skipped can draw on the next one. Landing effects are one-shot Web Animations (`ui/fx.ts`) that
+leave no classes behind. Both maps share one gesture state machine (`lib/gestures.ts`:
+idle → pressed → dragging ⇄ pinching).
+
 ## Layout
 
 ```
 index.html              page shell (Vite entry)
 src/
   main.ts               styles + <ig-app>
+  app/machine.ts        the app state machine: states, events, step(), keys (pure)
   data/                 types of the data files, World (loading and lookups)
   game/                 rules, no DOM: hints.ts reads names, question.ts builds a sign and its
                         clues, sign.ts holds the made-up wording, session.ts scores a run,
                         scoring.ts, settings.ts (saved choices)
   map/map-view.ts       the SVG map: pan, pinch, pins, answer animation, outlines
-  ui/                   Lit components: ig-app, ig-title, ig-dialogs, ig-game, ig-result,
-                        ig-game-over; text.ts renders signs, Korean readings and clue chips
-  lib/                  hangul.ts (Korean readings), geo.ts, random.ts, format.ts
+  ui/                   Lit components: ig-app, ig-title (+ title-map.ts), ig-dialogs, ig-game,
+                        ig-result, ig-game-over; fx.ts landing effects; text.ts renders signs,
+                        Korean readings and clue chips
+  lib/                  anim.ts (cancellable animation), gestures.ts, hangul.ts, geo.ts,
+                        random.ts, format.ts
   styles/               one stylesheet per screen
 public/data/            places.json, hints.json, geo.json, bnd/ (built by tools/)
 tools/                  Python: builds public/data from the source datasets
-tests/unit/             Vitest: question rules over every location, scoring
+tests/unit/             Vitest: question rules over every location, scoring, the state machine
 tests/e2e/check.py      Playwright: plays the built site on phone sizes
 research/               Street View survey and the full hint score table
 ```

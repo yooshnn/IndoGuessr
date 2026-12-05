@@ -18,8 +18,6 @@
 .hp .fill{background:var(--red);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font:400 16px/1 Anton,sans-serif;color:#fff;text-shadow:0 1px 0 var(--deep)}
 .hp b svg{width:14px;height:14px;fill:#fff;flex:none}
-.hp.heal .fill{background:var(--yel)}
-.hp.heal b{color:var(--ink);text-shadow:none}.hp.heal b svg{fill:var(--ink)}
 .hp[hidden],.tm[hidden],.pill[hidden]{display:none}
 .tm{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;width:84px;padding:0;background:rgb(20 20 20/.6);border:2px solid #fff;border-radius:999px;color:#fff;box-shadow:0 3px 10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tm svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;flex:none}
@@ -79,11 +77,6 @@
 #game.done.ph .open{display:block}
 /* damage feedback */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0}
-.fx.hit{background:radial-gradient(transparent 45%,rgb(215 20 26/.65));animation:fx .7s ease-out}
-.fx.heal{background:radial-gradient(transparent 45%,rgb(255 212 59/.6));animation:fx .9s ease-out}
-@keyframes fx{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
-.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
 /* metas on a sign: each hint's letters get its colour (same colour as its chip in the list) */
 .m{color:var(--ink);font-style:normal}
 .m0{background:#FDE6BD}.m1{background:#CDEFE3}.m2{background:#E3E1FA}.m3{background:#FADBCF}.m4{background:#D6E6F7}
@@ -93,11 +86,3 @@
 .pick3 .m[data-c="3"]{background:#F5C4B3}.pick4 .m[data-c="4"]{background:#B5D4F4}.pick5 .m[data-c="5"]{background:#FAC775}
 .pick6 .m[data-c="6"]{background:#9FE1CB}.pick7 .m[data-c="7"]{background:#CECBF6}
 /* the HP bar takes the damage chip */
-.hp.hit{animation:hphit .35s cubic-bezier(.3,1.6,.5,1)}
-/* the study average takes it the same way, flashing red (down) or yellow (up) */
-.pill.hit{animation:hphit .35s cubic-bezier(.3,1.6,.5,1)}
-.pill.hit.hurt{animation:hphit .35s cubic-bezier(.3,1.6,.5,1),pillhurt 1.1s ease-out}
-.pill.hit.heal{animation:hphit .35s cubic-bezier(.3,1.6,.5,1),pillheal 1.1s ease-out}
-@keyframes pillhurt{0%,35%{background:#fff;color:var(--red);border-color:var(--ink)}}
-@keyframes pillheal{0%,35%{background:var(--yel);color:var(--ink);border-color:var(--ink)}}
-@keyframes hphit{0%{transform:scale(1)}30%{transform:scale(1.18,.86)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}

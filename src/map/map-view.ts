@@ -1,10 +1,10 @@
 import type { Leg } from '../game/area';
 import type { BBox, Geo, RegionId } from '../data/types';
-import { reducedMotion } from '../lib/format';
+import { easeInOut, frames, reducedMotion, tween } from '../lib/anim';
 import { WHOLE_MAP, type Point, type ViewBox } from '../lib/geo';
+import { attachGestures } from '../lib/gestures';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 export function svgEl(tag: string, attrs: Record<string, string | number>, parent?: Element): SVGElement {
   const e = document.createElementNS(SVG_NS, tag);
@@ -23,21 +23,37 @@ export function viewAround(boxes: BBox[]): ViewBox {
 }
 
 /** The game map: an SVG the player pans, pinches and taps. Owns its own drawing; the game
- * tells it what to show. Pins and the answer keep a constant size on screen. */
+ * tells it what to show. Pins and the answer keep a constant size on screen. Every animated
+ * step takes the signal of the round phase it belongs to and stops when that phase ends. */
 export class MapView {
   private vb: ViewBox = [...WHOLE_MAP];
   private over!: SVGGElement;
-  private pointers = new Map<number, { x: number; y: number }>();
-  private gesture: { t: number; moved: number; multi: boolean } | null = null;
+  /** the view when the current gesture began */
+  private base: ViewBox = [...WHOLE_MAP];
   /** called with the tapped point in map units */
   onTap: (p: Point) => void = () => {};
 
   constructor(private svg: SVGSVGElement, private geo: Geo) {
-    svg.addEventListener('pointerdown', this.down);
-    svg.addEventListener('pointermove', this.move);
-    svg.addEventListener('pointerup', this.up);
-    svg.addEventListener('pointercancel', this.up);
+    attachGestures(svg, {
+      begin: () => { this.base = [...this.vb] },
+      drag: (dx, dy) => {
+        const u = this.unitsPerPx(), b = this.base;
+        this.set(this.clamp([b[0] - dx * u, b[1] - dy * u, b[2], b[3]]));
+      },
+      pinch: (scale, at, from) => {
+        const b = this.base, [mx, my] = this.mapAt(b, from), w = b[2] / scale, h = b[3] / scale;
+        const r = this.svg.getBoundingClientRect(), u = Math.max(w / r.width, h / r.height);
+        this.set(this.clamp([mx - (at[0] - r.left) * u, my - (at[1] - r.top) * u, w, h]));
+      },
+      tap: (x, y) => this.onTap(this.toMap(x, y)),
+    });
     svg.addEventListener('wheel', e => { e.preventDefault(); this.zoomAt(Math.exp(e.deltaY * .0015), e.clientX, e.clientY) }, { passive: false });
+  }
+
+  /** The map point under a screen point, for a view fitted to the map's shape. */
+  private mapAt(v: ViewBox, [x, y]: [number, number]): Point {
+    const r = this.svg.getBoundingClientRect(), u = Math.max(v[2] / r.width, v[3] / r.height);
+    return [v[0] + (x - r.left) * u, v[1] + (y - r.top) * u];
   }
 
   get view(): ViewBox { return this.vb }
@@ -71,18 +87,8 @@ export class MapView {
     return [cx - w / 2, cy - h / 2, w, h];
   }
 
-  animateTo(to: ViewBox, ms: number): Promise<void> {
-    return new Promise(done => {
-      const from = [...this.vb];
-      if (reducedMotion()) { this.set(to); return done() }
-      const t0 = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - t0) / ms), e = ease(t);
-        this.set(from.map((a, i) => a + (to[i] - a) * e) as ViewBox);
-        if (t < 1) requestAnimationFrame(step); else done();
-      };
-      requestAnimationFrame(step);
-    });
+  animateTo(to: ViewBox, ms: number, signal?: AbortSignal): Promise<void> {
+    return tween(this.vb, to, ms, v => this.set(v as ViewBox), signal, easeInOut);
   }
 
   /** map units per screen pixel */
@@ -107,40 +113,6 @@ export class MapView {
     this.set(this.clamp([mx - (mx - v[0]) * f, my - (my - v[1]) * f, v[2] * f, v[3] * f]));
   }
 
-  // ---- gestures: one finger pans, two pinch, a short still touch taps ----
-  private down = (e: PointerEvent) => {
-    this.svg.setPointerCapture(e.pointerId);
-    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (this.pointers.size === 1) this.gesture = { t: performance.now(), moved: 0, multi: false };
-    else if (this.gesture) this.gesture.multi = true;
-  };
-
-  private move = (e: PointerEvent) => {
-    const p = this.pointers.get(e.pointerId);
-    if (!p) return;
-    const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (this.pointers.size === 1) {
-      if (this.gesture) this.gesture.moved += Math.abs(dx) + Math.abs(dy);
-      const u = this.unitsPerPx(), v = this.vb;
-      this.set(this.clamp([v[0] - dx * u, v[1] - dy * u, v[2], v[3]]));
-    } else if (this.pointers.size === 2) {
-      const [a, b] = [...this.pointers.values()], d0 = Math.hypot(a.x - b.x, a.y - b.y);
-      p.x = e.clientX; p.y = e.clientY;
-      const [c, d] = [...this.pointers.values()], d1 = Math.hypot(c.x - d.x, c.y - d.y);
-      if (d0 > 0 && d1 > 0) this.zoomAt(d0 / d1, (c.x + d.x) / 2, (c.y + d.y) / 2);
-      return;
-    }
-    p.x = e.clientX; p.y = e.clientY;
-  };
-
-  private up = (e: PointerEvent) => {
-    if (!this.pointers.delete(e.pointerId)) return;
-    if (this.pointers.size || !this.gesture) return;
-    const g = this.gesture;
-    this.gesture = null;
-    if (!g.multi && g.moved < 8 && performance.now() - g.t < 600 && e.type === 'pointerup') this.onTap(this.toMap(e.clientX, e.clientY));
-  };
-
   // ---- marks ----
   /** The player's pin; replaces any earlier one. */
   pin(p: Point): void {
@@ -159,19 +131,17 @@ export class MapView {
     this.svg.querySelectorAll<SVGGElement>('.ans').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
   }
 
-  /** Shades the answer's region, zooms to pin and answer, draws the line, pops the answer.
-   * Resolves when the answer has landed; returns the view it settled on. */
   /** Shows the answer: the answer area filled, the straight line from the pin to the spot (dark
    * outside the area, where it counts; yellow inside, where it is free), and the spot itself.
    * Returns the view it settled on. */
-  async showAnswer(answer: Point, pin: Point | null, region: RegionId, area: AreaView): Promise<ViewBox> {
+  async showAnswer(answer: Point, pin: Point | null, region: RegionId, area: AreaView, signal: AbortSignal): Promise<ViewBox> {
     this.svg.querySelector(`.land[data-k="${region}"]`)?.classList.add('ok');
     for (const d of area.paths) svgEl('path', { d, class: 'area' }, this.over);
     const legs: [SVGElement, Point, Point][] = area.legs.map(l =>
       [svgEl('line', { class: l.inside ? 'link free' : 'link', x1: l.from[0], y1: l.from[1], x2: l.from[0], y2: l.from[1] }, this.over), l.from, l.to]);
     const pinG = this.svg.querySelector('.pin.me');
     if (pinG) this.over.appendChild(pinG);   // keep the pin above the line
-    await new Promise(requestAnimationFrame);
+    await frames(16, () => {}, signal);
     const [ax, ay] = answer;
     // frame the area, the spot and the pin
     const xs = [ax, ...(pin ? [pin[0]] : [])], ys = [ay, ...(pin ? [pin[1]] : [])];
@@ -183,19 +153,10 @@ export class MapView {
     const w = Math.max(x1 - x0, 30), h = Math.max(y1 - y0, 30);
     let to: ViewBox = [(x0 + x1) / 2 - w * .65, (y0 + y1) / 2 - h * .65, w * 1.3, h * 1.3];
     to = this.fit(to);
-    await this.animateTo(to, 600);
+    await this.animateTo(to, 600, signal);
     // the pieces draw one after the other, from the pin to the spot, then the spot pops
-    for (const [el, [fx, fy], [tx, ty]] of legs) {
-      await new Promise<void>(done => {
-        const t0 = performance.now(), ms = reducedMotion() ? 0 : 320;
-        const step = (now: number) => {
-          const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - Math.pow(1 - t, 3);
-          el.setAttribute('x2', String(fx + (tx - fx) * e)); el.setAttribute('y2', String(fy + (ty - fy) * e));
-          if (t < 1) requestAnimationFrame(step); else done();
-        };
-        requestAnimationFrame(step);
-      });
-    }
+    for (const [el, from, end] of legs)
+      await tween(from, end, 320, ([x, y]) => { el.setAttribute('x2', String(x)); el.setAttribute('y2', String(y)) }, signal);
     const g = svgEl('g', { class: 'ans', 'data-x': ax, 'data-y': ay }, this.over);
     svgEl('circle', { class: 'ring', cx: 0, cy: 0, r: 15.4 }, g);
     const dot = svgEl('circle', { class: 'dot', cx: 0, cy: 0, r: reducedMotion() ? 7 : 0 }, g);
@@ -208,7 +169,7 @@ export class MapView {
   clearHighlight(): void { this.over.querySelectorAll('.hl').forEach(p => p.remove()) }
 
   /** Outlines shapes (path data) and zooms to them; `room` is how much space to leave around. */
-  highlight(paths: string[], room: number, min: [number, number]): Promise<void> {
+  highlight(paths: string[], room: number, min: [number, number], signal?: AbortSignal): Promise<void> {
     this.clearHighlight();
     const els = paths.map(d => { const p = svgEl('path', { d, class: 'hl' }) as SVGPathElement; this.over.insertBefore(p, this.over.firstChild); return p });
     if (!els.length) return Promise.resolve();
@@ -216,7 +177,7 @@ export class MapView {
     const x0 = Math.min(...bs.map(b => b.x)), y0 = Math.min(...bs.map(b => b.y));
     const x1 = Math.max(...bs.map(b => b.x + b.width)), y1 = Math.max(...bs.map(b => b.y + b.height));
     const w = Math.max((x1 - x0) * room, min[0]), h = Math.max((y1 - y0) * room, min[1]);
-    return this.animateTo(this.fit([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]), 550);
+    return this.animateTo(this.fit([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]), 550, signal);
   }
 
   regionPath(r: RegionId): string | undefined { return this.geo.regions[r] }
