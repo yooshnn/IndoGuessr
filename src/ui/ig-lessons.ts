@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import type { BBox, Chapter, Lessons, LessonWord, NamePoint } from '../data/types';
 import type { World } from '../data/world';
-import { atLeast, cover, GROUPS, makeLesson, odds, oddsAlpha, parts, pips, spread, union, type Lesson } from '../game/lessons';
+import { atLeast, cover, groupScores, GROUPS, makeLesson, odds, oddsAlpha, parts, pips, spread, stars, union, type Lesson } from '../game/lessons';
 import { LessonMap } from '../map/lesson-map';
 import { LightElement } from './base';
 
@@ -336,18 +336,19 @@ export class IgLessons extends LightElement {
   }
 
   private list() {
-    const d = this.data!;
+    const d = this.data!, scores = d.chapters.map(c => c.score), groups = groupScores(d.chapters), gs = [...groups.values()];
     let last = '';
     return d.chapters.map((c, i) => {
       const grp = GROUPS[c.island], head = grp !== last;
       last = grp;
       const n = c.lessons.length, done = this.passed(i), on = this.chosen === i;
       return html`
-        ${head ? html`<div class="grp"><b>${grp}</b><span>${d.chapters.filter(x => GROUPS[x.island] === grp).reduce((a, x) => a + x.lessons.length, 0)} lessons</span></div>` : nothing}
+        ${head ? html`<div class="grp"><b>${grp}</b>${starRow(stars(groups.get(grp)!, gs))}</div>` : nothing}
         <button class="crow ${on ? 'on' : ''}" data-c=${i} @click=${() => this.choose(i)}>
           <span class="num ${done >= n ? 'all' : done ? 'some' : ''}">${i + 1}</span>
-          <span class="nm">${c.name}</span><span class="pg">${c.lessons.map((_, k) => html`<i class=${this.pipsOf(i, k) ? 'on' : ''}></i>`)}</span>
-          <span class="lg">${this.langs(c.lessons.flat())}</span><span class="op">${on ? 'Open ›' : `${n} lessons`}</span>
+          <span class="nm">${c.name}</span>${starRow(stars(c.score, scores))}
+          <span class="lg">${this.langs(c.lessons.flat())}</span>
+          <span class="pg">${c.lessons.map((_, k) => html`<i class=${this.pipsOf(i, k) ? 'on' : ''}></i>`)}${on ? html`<b class="op">›</b>` : nothing}</span>
         </button>`;
     });
   }
@@ -403,6 +404,9 @@ export class IgLessons extends LightElement {
       <div class="go"><button class="sec" @click=${() => this.again()}>Again</button><button @click=${() => this.quit()}>Done</button></div>`;
   }
 }
+
+/** 1-5 stars: how much a chapter (or an island) is worth learning, 5 the most. */
+const starRow = (n: number) => html`<span class="stars" role="img" aria-label="${n} of 5">${[1, 2, 3, 4, 5].map(k => html`<i class=${k <= n ? 'on' : ''}>★</i>`)}</span>`;
 
 /** A rounded box with a tail toward (dx, dy), all one outline. */
 function bubble(x: number, y: number, W: number, H: number, dx: number, dy: number, u: number): string {

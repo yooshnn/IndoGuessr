@@ -51,9 +51,12 @@
 #lessons .clist::-webkit-scrollbar{display:none}
 #lessons .grp{position:sticky;top:0;z-index:2;display:flex;align-items:center;height:64px;background:var(--ink);padding:0 16px}
 #lessons .grp~.grp{margin-top:8px}
-#lessons .grp b{position:relative;isolation:isolate;padding:7px 12px 6px;margin-left:2px;color:var(--ink);font:400 18px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#lessons .grp b{flex:none;white-space:nowrap;position:relative;isolation:isolate;padding:7px 12px 6px;margin-left:2px;color:var(--ink);font:400 18px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 #lessons .grp b::before{content:'';position:absolute;inset:0;background:#fff;transform:skewX(-12deg);z-index:-1}
-#lessons .grp span{margin-left:auto;font:800 12px/1 "Barlow Condensed";letter-spacing:.08em;color:rgb(255 255 255/.55);text-transform:uppercase}
+#lessons .stars{display:flex;gap:1px;font:12px/1 system-ui,sans-serif;letter-spacing:0}
+#lessons .stars i{font-style:normal;color:#dedede}#lessons .stars i.on{color:var(--odds)}
+#lessons .grp .stars{margin-left:auto;font-size:16px;gap:2px}#lessons .grp .stars i{color:rgb(255 255 255/.22)}#lessons .grp .stars i.on{color:var(--yel)}
+#lessons .crow .stars{grid-column:3;grid-row:1;justify-self:end;align-self:center}
 #lessons .crow{position:relative;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:20px 16px;column-gap:12px;row-gap:4px;align-content:center;height:64px;padding:0 16px;text-align:left}
 #lessons .crow+.crow::before{content:'';position:absolute;left:72px;right:16px;top:0;border-top:1px solid #ececec}
 #lessons .crow::after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 2px 2px 0}
@@ -62,10 +65,10 @@
 #lessons .num.some{background:var(--sign);color:#fff}#lessons .num.all{background:var(--sign);color:var(--yel)}
 #lessons .crow .nm{font:400 18px/20px Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lessons .crow .lg{grid-column:2;font-size:12px;line-height:16px;color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#lessons .pg{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:3px;align-items:center;height:20px}
+#lessons .pg{grid-column:3;grid-row:2;justify-self:end;display:flex;gap:3px;align-items:center;height:20px}
 #lessons .pg i,#lessons .pips i{width:8px;height:8px;border-radius:2px;background:#e6e6e6}#lessons .pg i.on{background:var(--sign)}
-#lessons .crow .op{grid-column:3;grid-row:2;justify-self:end;font:800 12px/16px "Barlow Condensed";letter-spacing:.08em;color:#bbb;text-transform:uppercase}
-#lessons .crow.on .op{color:var(--ink)}
+/* the chosen row opens on a second tap: a chevron after its pips says so */
+#lessons .crow .op{margin-left:4px;font:400 18px/1 Anton,sans-serif;color:var(--ink)}
 
 #lessons .sheet{height:var(--sheet);flex:none;gap:0;margin:0;display:flex;flex-direction:column;background:#fff;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
 #lessons .hd{flex:none;display:flex;align-items:center;gap:12px;height:64px;margin:0 -16px;padding:0 16px;background:var(--ink);color:#fff}

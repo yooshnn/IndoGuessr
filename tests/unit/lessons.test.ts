@@ -1,13 +1,23 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Lessons } from '../../src/data/types';
-import { area, makeLesson, parts, pips } from '../../src/game/lessons';
+import { area, groupScores, makeLesson, parts, pips, stars } from '../../src/game/lessons';
 import { seeded } from '../../src/lib/random';
 
 const data: Lessons = JSON.parse(readFileSync(new URL('../../public/data/lessons.json', import.meta.url), 'utf8'));
 const all = data.chapters.flatMap((c, ci) => [...c.lessons.keys(), c.lessons.length].map(k => makeLesson(data, ci, k, seeded(ci * 100 + k))));
 
 describe('lessons', () => {
+  it('stars: 1 for the least worth, 5 for the most, more for more', () => {
+    const scores = data.chapters.map(c => c.score), s = scores.map(x => stars(x, scores));
+    expect(Math.min(...s)).toBe(1);
+    expect(Math.max(...s)).toBe(5);
+    const by = [...data.chapters.keys()].sort((a, b) => scores[a] - scores[b]).map(i => s[i]);
+    expect(by).toEqual([...by].sort((a, b) => a - b));
+    const groups = [...groupScores(data.chapters).values()];
+    expect(groups.map(x => stars(x, groups))).toContain(5);
+  });
+
   it('pips: a third, two thirds, all', () => {
     expect([0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => pips(n, 8))).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 3]);
     expect(pips(0, 0)).toBe(0);

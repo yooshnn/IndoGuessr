@@ -139,6 +139,9 @@ export interface Chapter {
   name: string;
   /** where its words point, [x0, y0, x1, y1] */
   box: BBox;
+  /** what knowing all its words is worth: each word's use (how often it shows up in the game, times how
+   * sure it is, over the square root of its regions), summed */
+  score: number;
   lessons: LessonWord[][];
 }
 
