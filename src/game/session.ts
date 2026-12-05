@@ -6,10 +6,18 @@ import type { Leg, Measure } from './area';
 import { difficulty } from './difficulty';
 import type { HintReader } from './hints';
 import { makeQuestion, type Question, type Want } from './question';
+import { regencyClues } from './regency-hints';
 import { HP_MAX, HP_TIMEOUT, hpDelta, type Medal } from './scoring';
 
-/** How a run is played: the medal. (Study is the lessons, not a run.) */
-export interface Rules { medal: Medal }
+/** What a run's signs show: the whole sign, or only the regency (or city) name. */
+export type Mode = 'signs' | 'regencies';
+export const MODES: Record<Mode, { name: string; what: string }> = {
+  signs: { name: 'Signs', what: 'Full sign' },
+  regencies: { name: 'Regencies', what: 'Kab. only' },
+};
+
+/** How a run is played: the mode and the medal. (Study is the lessons, not a run.) */
+export interface Rules { mode: Mode; medal: Medal }
 
 /** What a run has gathered. A value: scoring a round returns new stats, the old ones stay as they were. */
 export interface Stats {
@@ -63,14 +71,21 @@ const hasMeta = (q: Question): boolean => q.clues.some(c => c.kind === 'meta');
 
 /** Draws a run's signs from its pool. The only state it keeps is its random source. No DOM. */
 export class Deck {
-  constructor(private world: World, private reader: HintReader, private pool: LocationRow[], private rng: Rng = Math.random) {
+  constructor(private world: World, private reader: HintReader, private pool: LocationRow[], private rng: Rng = Math.random, readonly mode: Mode = 'signs') {
     if (!pool.length) throw new Error('empty pool');
   }
 
-  /** The sign for a round (counted from 1). It follows the difficulty curve: it decides whether this
-   * sign has a meta and the regency name, then draws places until one fits. A pool that cannot give such a sign (one region with no metas) gets the
+  /** The sign for a round (counted from 1). Regencies mode: a place drawn as the game's locations
+   * fall (busy regencies come up more), its sign naming the regency or city alone. Signs mode follows
+   * the difficulty curve: it decides whether this sign has a meta and the regency name, then draws
+   * places until one fits. A pool that cannot give such a sign (one region with no metas) gets the
    * closest one. */
   draw(round: number): Question {
+    if (this.mode === 'regencies') {
+      // anywhere in the pool; the result card's lines are the regency mode's own (regency-hints.ts)
+      const q = makeQuestion(this.world, this.reader, pick(this.rng, this.pool), this.rng, { only: true });
+      return { ...q, clues: regencyClues(this.world, this.reader, q) };
+    }
     const d = difficulty(round);
     const want: Want = { meta: chance(this.rng, d.meta), regency: chance(this.rng, d.regency) };
     const ask = () => makeQuestion(this.world, this.reader, pick(this.rng, this.pool), this.rng, want);

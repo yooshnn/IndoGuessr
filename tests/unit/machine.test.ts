@@ -5,7 +5,7 @@ import type { Question } from '../../src/game/question';
 import { HP_MAX, HP_TIMEOUT } from '../../src/game/scoring';
 import type { Deck } from '../../src/game/session';
 
-const play: StartRequest = { medal: 'gold' };
+const play: StartRequest = { mode: 'signs', medal: 'gold' };
 const deck = {} as Deck, q = { id: 1 } as unknown as Question;
 const inside: Measure = { inside: true, km: 0, legs: [] };
 const out = (km: number): Measure => ({ inside: false, km, legs: [] });

@@ -62,6 +62,8 @@ export interface Want {
   regency?: boolean;
   /** pick a village name with a meta (true) or a plain one (false) */
   meta?: boolean;
+  /** regencies mode: the regency (or city) name and nothing else, no province */
+  only?: boolean;
 }
 
 export function makeQuestion(world: World, reader: HintReader, row: LocationRow, rng: Rng, want: Want = {}): Question {
@@ -75,9 +77,10 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
   const kecPattern = !kecAway && !!reader.patternFor(kec, region);
 
   // which levels go on the sign
-  let K = want.regency ?? chance(rng, P_REGENCY);
-  const D = chance(rng, K ? P_VILLAGE.withRegency : P_VILLAGE.without) || (localWord && chance(rng, P_VILLAGE.localWord));
-  let C = !kecAway && chance(rng, K ? P_DISTRICT.withRegency : P_DISTRICT.without);
+  const only = !!want.only;
+  let K = only || (want.regency ?? chance(rng, P_REGENCY));
+  const D = !only && (chance(rng, K ? P_VILLAGE.withRegency : P_VILLAGE.without) || (localWord && chance(rng, P_VILLAGE.localWord)));
+  let C = !only && !kecAway && chance(rng, K ? P_DISTRICT.withRegency : P_DISTRICT.without);
   let desa: string | null = null, desaPattern = false;
   if (D) {
     const pPattern = want.meta == null ? P_PATTERN_VILLAGE : want.meta ? 1 : 0;
@@ -93,16 +96,16 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
     || (alone && ((C && reader.inOneRegion(kec)) || (!!desa && reader.inOneRegion(desa))));
   if (!K && !points) K = true;
   // a district name that points away only goes next to its regency name
-  if (kecAway && K) C = chance(rng, P_DISTRICT.pointsAway);
+  if (kecAway && K && !only) C = chance(rng, P_DISTRICT.pointsAway);
   if (!K && !desa && !C) K = true;
   let provTxt: string | null = null;
-  if (K && chance(rng, P_PROVINCE)) {
+  if (K && !only && chance(rng, P_PROVINCE)) {
     provTxt = province.short && chance(rng, P_SHORT_PROVINCE) ? province.short
       : provinceCode === 34 || provinceCode === 31 ? province.name   // DI Yogyakarta, DKI Jakarta
       : `Provinsi ${province.name}`;
   }
 
-  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt });
+  const [pre, main, provShown] = frame(rng, { place, unit, city, kab, kec, K, C, desa, provTxt, only });
   const txt = [...pre, ...main].map(s => s[0]).join(' ');
   const shown = {
     regency: K && txt.includes(kab),
@@ -122,6 +125,8 @@ export function makeQuestion(world: World, reader: HintReader, row: LocationRow,
 interface FrameInput {
   place: Place; unit: Unit; city: boolean; kab: string; kec: string;
   K: boolean; C: boolean; desa: string | null; provTxt: string | null;
+  /** regencies mode: only the signs that carry the regency (or city) name alone */
+  only: boolean;
 }
 
 /** Picks a sign type that can show the chosen levels and lays the names out on it.
@@ -153,7 +158,8 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
   const n = () => digit(rng);
   const street = () => `Jl. ${pick(rng, W.STREETS)} No. ${n()}${n()}`;
 
-  type Frame = [weight: number, usable: boolean, build: () => [Segment[], Segment[]]];
+  /** `alone`: the sign carries the regency (or city) name and nothing else, for regencies mode */
+  type Frame = [weight: number, usable: boolean, build: () => [Segment[], Segment[]], alone?: true];
   const frames: Frame[] = [
     [4, !!(desa || C || K), () => [[[W.worshipPlace(rng, place.regency.religion), false]], address()]],
     [3, !!desa, () => {
@@ -170,8 +176,8 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
       const rest = address({ desa: true, kec: true });
       return [[[pick(rng, W.DISTRICT_OFFICES), false]], [[kec + (rest.length ? ',' : ''), true], ...rest]];
     }],
-    [3, K && !desa && !C, () => [[[pick(rng, city ? W.CITY_SIGNS : W.REGENCY_SIGNS), false]], kabProv()]],
-    [2, K && !desa && !C, () => [[[`Dirgahayu ke-${10 + n() * 7}`, false]], kabProv()]],
+    [3, K && !desa && !C, () => [[[pick(rng, city ? W.CITY_SIGNS : W.REGENCY_SIGNS), false]], kabProv()], true],
+    [2, K && !desa && !C, () => [[[`Dirgahayu ke-${10 + n() * 7}`, false]], kabProv()], true],
     [3, K && !desa, () => [[[pick(rng, W.SHOPS), false]], [[`${street()},`, false], ...address({ desa: true })]]],
     [2, K && city && !desa && !C && !provTxt, () => [[[pick(rng, W.BUSINESSES), false], [kab, true]], [[street(), false]]]],
     // election banner for the regency council: the electoral district (Dapil) and the district in it
@@ -195,7 +201,8 @@ function frame(rng: Rng, f: FrameInput): [Segment[], Segment[], string | null] {
       return [[[province.short, true], [pick(rng, W.SHOP_WORDS), false]], sKab()];
     }],
   ];
-  const usable = frames.filter(f => f[1]);
+  // regencies mode: the regency's own signs (welcome, anniversary), no street or shop to read
+  const usable = frames.filter(x => x[1] && (!f.only || x[3]));
   let r = rng() * usable.reduce((a, f) => a + f[0], 0), chosen = usable[0];
   for (const f of usable) { if ((r -= f[0]) < 0) { chosen = f; break } }
   const [pre, main] = chosen[2]();

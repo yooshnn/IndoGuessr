@@ -5,7 +5,12 @@ Indonesian placenames.
 
 Play: https://yooshnn.github.io/indoguessr/
 
-- **Play**: 6,000 HP (also the cap). Every sign has an answer area: the smallest unit it names (a
+- **Play** opens two modes, then the medals (PLAY again goes back to the modes; the mode played last has
+  a yellow dot and is kept between visits). **Signs** reads whole signs and gets harder round by round
+  (below). **Regencies** shows only the regency or city name (Kab. Sleman, Kota Medan, on signs that
+  carry just that), drawn as the game's locations fall, so busy regencies come up more; its answer area
+  is that regency. Everything else is the same: the island picked, the medals, HP, the breakdown.
+- **HP**: 6,000 (also the cap). Every sign has an answer area: the smallest unit it names (a
   district, or a village's district; the regency when it names only that). Always one area. A pin inside heals 1,000. Outside, the straight line from the pin to the spot counts only where it
   runs outside the area (the result draws that part dark, the part inside yellow): the medal
   sets where that costs nothing — Silver 200 km, Gold 50 km (about the average miss for that

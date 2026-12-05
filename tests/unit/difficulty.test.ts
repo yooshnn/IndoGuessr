@@ -48,3 +48,17 @@ describe('play mode follows the curve', () => {
     expect(Math.abs(got.kab - want.regency)).toBeLessThan(0.07);
   });
 });
+
+describe('regencies mode', () => {
+  const w = world(), reader = new HintReader(w);
+  it('shows the regency (or city) name and nothing else, at any round, and asks for the regency', () => {
+    const deck = new Deck(w, reader, w.rows, seeded(7), 'regencies');
+    for (const round of [1, 30, 90]) for (let i = 0; i < 300; i++) {
+      const q = deck.draw(round), txt = [...q.pre, ...q.main].map(s => s[0]).join(' ');
+      expect(q.shown).toEqual({ regency: true, province: null, district: null, village: null });
+      expect(txt).toContain(q.place.regency.name);
+      expect(txt).not.toMatch(/Jl\.|Kec\.|Desa|Provinsi/);
+      expect(q.area).toEqual({ kind: 'kab', code: q.place.code.slice(0, 5) });
+    }
+  });
+});

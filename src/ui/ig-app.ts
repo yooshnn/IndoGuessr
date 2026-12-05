@@ -4,7 +4,7 @@ import type { IslandId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
 import { HintReader } from '../game/hints';
 import { MEDALS } from '../game/scoring';
-import { Deck } from '../game/session';
+import { Deck, MODES } from '../game/session';
 import { loadChoices, saveChoices, type Choices } from '../game/settings';
 import { effect, Slot, wait } from '../lib/anim';
 import { WHOLE_MAP, type ViewBox } from '../lib/geo';
@@ -56,7 +56,7 @@ export class IgApp extends LightElement {
   constructor() {
     super();
     this.state = this.machine.state;
-    this.choices = { island: null };
+    this.choices = { island: null, mode: 'signs' };
     this.wipeOut = false;
     this.toLessons = false;
     this.machine.subscribe((s, prev) => this.changed(s, prev));
@@ -121,7 +121,8 @@ export class IgApp extends LightElement {
     const w = this.world!, island = this.choices.island;
     const pool = island ? w.rows.filter(row => w.islandOf(w.regionOfRow(row)) === island) : w.rows;
     if (!pool.length) return;
-    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool) });
+    if (req.mode !== this.choices.mode) this.setChoices({ mode: req.mode });
+    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool, Math.random, req.mode) });
   }
 
   /** Where the run is: the map flies from all of Indonesia to the picked island, which lights up,
@@ -159,6 +160,7 @@ export class IgApp extends LightElement {
       <div class="wipe ${s.at === 'starting' || this.toLessons ? 'in' : this.wipeOut ? 'out' : ''} ${this.toLessons || s.at === 'lessons' ? 'lessons' : req?.medal ?? ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>
         <i></i><i><div class="wc">
+          ${req?.mode === 'regencies' && !this.toLessons && s.at !== 'lessons' ? html`<em class="wmode">${MODES.regencies.name}</em>` : null}
           <b>${this.toLessons || s.at === 'lessons' ? 'Lessons' : MEDALS[req?.medal ?? 'gold'].name}</b>
           ${w && (this.toLessons || s.at === 'lessons') ? this.wipeMap(w, true) : w && req ? this.wipeMap(w) : null}
         </div></i>

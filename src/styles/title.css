@@ -36,8 +36,8 @@
 #title h1{position:relative;z-index:3;pointer-events:none;transform-origin:left bottom;transition:transform .3s;font:400 clamp(56px,17vw,100px)/.92 Anton,sans-serif;text-transform:uppercase;text-shadow:0 5px 0 var(--deep)}
 #title .lic{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;font-size:13px;text-decoration:underline;min-height:36px;opacity:.85}
 
-/* the launch panel: tilted black slabs on a red halftone. PLAY opens the medals in place and pushes
-   STUDY out to the right; a fold grows and collapses with its slab. The open slab turns white. */
+/* the launch panel: tilted black slabs on a red halftone. PLAY opens the modes in place (a mode, the
+   medals) and pushes LESSONS out to the right; a fold grows and collapses with its slab. The open slab turns white. */
 .launch{flex:none;background:var(--red) radial-gradient(rgb(0 0 0/.2) 1.3px,transparent 1.7px) 0 0/9px 9px;border-top:5px solid var(--ink);padding:4px 0 calc(16px + env(safe-area-inset-bottom));overflow:hidden}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.3,0,.2,1)}
 .fold.on{grid-template-rows:1fr}
@@ -66,6 +66,17 @@
 .slab.picked{animation:pick .3s ease-out forwards}
 @keyframes pick{40%{transform:scale(1.1) rotate(-4deg)}100%{transform:scale(1.04) rotate(-3deg)}}
 /* medals: the disc and the name in the medal's own bright colour */
+.slab.kind:nth-of-type(1){--r:-1.5deg;--x:26px}.slab.kind:nth-of-type(2){--r:1.2deg;--x:38px}
+/* a mode's mini sign: green, white edge, the line it plays on */
+.slab.kind i{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:64px;height:40px;border-radius:5px;background:#0f6b45;border:2px solid #fff;outline:2px solid #0f6b45;color:#fff;font:400 12px/1 Anton,sans-serif;font-style:normal;letter-spacing:.02em}
+.slab.kind i small{font:800 7px/1 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.slab.kind.regencies i{font-size:15px}
+.slab.kind span{white-space:nowrap;font-size:15px}
+/* the mode played last: a small yellow dot after its name */
+.slab.kind.last b::after{content:'';display:inline-block;width:9px;height:9px;margin:0 0 6px 8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 2px var(--ink);vertical-align:middle}
+.slab.play .now{margin-left:auto;font:400 22px/1 Anton,sans-serif;opacity:1;color:var(--yel)}
+.slab.play.sel .now{color:var(--ink)}
+.slab.play .now+svg{margin-left:10px}
 .slab.medal i{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 3px var(--ink),inset -5px -5px 0 rgb(0 0 0/.18),inset 4px 4px 0 rgb(255 255 255/.55)}
 .slab.medal b{color:var(--t)}
 .slab.medal.picked b{color:var(--ink)}
@@ -84,6 +95,9 @@
 .wipe .wc{position:absolute;top:8.33%;bottom:8.33%;left:23.68%;right:23.68%;transform:skewX(18deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .wipe b{position:relative;z-index:1;transform:rotate(-6deg);font:400 clamp(56px,18vw,120px)/1 Anton,sans-serif;color:var(--t,#fff);text-transform:uppercase;text-shadow:6px 6px 0 var(--red)}
 .wipe.in b{animation:stampin .4s cubic-bezier(.2,1.4,.4,1) .62s both}
+/* regencies mode: its name stamps in first, small, above the medal */
+.wipe .wmode{position:relative;z-index:1;margin-bottom:-6px;padding:4px 12px 3px;transform:rotate(-6deg);background:#0f6b45;border:3px solid #fff;outline:3px solid #0f6b45;border-radius:6px;font:400 clamp(20px,6vw,32px)/1 Anton,sans-serif;font-style:normal;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.wipe.in .wmode{animation:stampin .35s cubic-bezier(.2,1.4,.4,1) .48s both}
 @keyframes stampin{from{transform:rotate(-6deg) scale(2.2);opacity:0}}
 /* where the run is: the camera flies from Indonesia to the island, which lights up */
 .wmap{width:min(100%,520px);height:auto;margin:-4px 0;overflow:hidden;--e:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask:var(--e);-webkit-mask-composite:source-in;mask:var(--e);mask-composite:intersect}

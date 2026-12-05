@@ -3,7 +3,8 @@
   npm run build && python3 tests/e2e/check.py [--dist DIR] [--shots DIR]
 
 Needs: pip install playwright; playwright install chromium.
-Checks on two phone sizes: rounds start and finish without page errors, NEXT stays on screen even
+Checks on two phone sizes: rounds start and finish without page errors (signs mode, and a regencies
+run to GAME OVER), NEXT stays on screen even
 when the explanation is long (the card scrolls instead), tapping a region tag outlines it on the map,
 the area picker and HOME work, play mode reaches GAME OVER, and a lesson runs from the list to its
 result.
@@ -77,6 +78,8 @@ async def rounds(p, dist, w, h, shots):
     if vb[0] < -21:
         problems.append(f'map did not spring back after dragging past the edge ({vb[0]:.0f})')
     await pg.click('#play')
+    await pg.wait_for_timeout(600)
+    await pg.click('[data-mode="signs"]')
     await pg.wait_for_timeout(600)
     await pg.click('[data-medal="silver"]')
     await pg.wait_for_selector('#guess:not([hidden])')
@@ -222,17 +225,30 @@ async def play(p, dist, w, h, shots):
     problems = []
     if shots:
         await pg.screenshot(path=f'{shots}/title_{w}x{h}.png')
-    # PLAY opens the medals in place, pushing STUDY out
+    # PLAY opens the modes in place, pushing LESSONS out; a mode opens the medals; this run is regencies
     await pg.click('#play')
     await pg.wait_for_timeout(600)
     if await pg.evaluate("()=>document.getElementById('study').closest('.fold').getBoundingClientRect().height") > 2:
-        problems.append('STUDY still showing with the medals open')
+        problems.append('LESSONS still showing with the modes open')
+    if not await pg.locator('[data-mode="regencies"]').is_visible():
+        problems.append('modes did not open')
+    if shots:
+        await pg.screenshot(path=f'{shots}/modes_{w}x{h}.png')
+    await pg.click('[data-mode="regencies"]')
+    await pg.wait_for_timeout(600)
     if not await pg.locator('[data-medal="platinum"]').is_visible():
         problems.append('medals did not open')
+    if 'Regencies' not in (await pg.locator('#play').text_content() or ''):
+        problems.append('PLAY does not say which mode')
     if shots:
         await pg.screenshot(path=f'{shots}/medals_{w}x{h}.png')
     await pg.click('[data-medal="platinum"]')
     await pg.wait_for_selector('#guess:not([hidden])')
+    shown = await pg.evaluate("()=>{const s=document.querySelector('ig-app').state;return [s.req.mode, s.round && s.round.q ? s.round.q.shown : null]}")
+    if shown[0] != 'regencies':
+        problems.append('the run is not in regencies mode')
+    elif shown[1] and (shown[1]['district'] or shown[1]['village'] or shown[1]['province'] or not shown[1]['regency']):
+        problems.append(f'a regencies sign shows more than the regency: {shown[1]}')
     for i in range(30):
         # guess far away (top-left corner of the map) to lose HP fast
         box = await pg.locator('#map').bounding_box()
@@ -314,6 +330,8 @@ async def fast(p, dist, w, h):
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
     await pg.click('#play')
+    await pg.wait_for_timeout(600)
+    await pg.click('[data-mode="signs"]')
     await pg.wait_for_timeout(600)
     await pg.click('[data-medal="silver"]')
     await pg.wait_for_selector('#guess:not([hidden])')
