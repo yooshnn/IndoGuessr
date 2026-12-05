@@ -185,16 +185,16 @@ export class MapView {
     return this.animateTo(this.fit([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]), 550, signal);
   }
 
-  /** Shades regions by how likely each is, given a meta's spread (% per region): the likelier, the
-   * darker (colour only, no numbers). The meta's own group is outlined. Leaves the camera
-   * where it is; the caller zooms if it wants to. */
+  /** Shades regions by how likely each is, given a meta's spread (% per region): the share itself
+   * sets the shade, the same scale everywhere (50% and up is full), colour only, no numbers. The
+   * meta's own group is outlined. Leaves the camera where it is; the caller zooms if it wants to. */
   shade(dist: Record<RegionId, number>, group: RegionId[]): SVGPathElement[] {
     this.clearHighlight();
-    const top = Math.max(1, ...Object.values(dist)), first = this.over.firstChild, out: SVGPathElement[] = [];
+    const first = this.over.firstChild, out: SVGPathElement[] = [];
     for (const [r, pct] of Object.entries(dist).sort((a, b) => a[1] - b[1])) {
       const d = this.geo.regions[r];
       if (!d) continue;
-      const p = svgEl('path', { d, class: `hl heat${group.includes(r) ? ' in' : ''}`, style: `--a:${(.12 + .62 * pct / top).toFixed(2)}` }, this.over) as SVGPathElement;
+      const p = svgEl('path', { d, class: `hl heat${group.includes(r) ? ' in' : ''}`, style: `--a:${Math.min(1, Math.sqrt(pct / 50)).toFixed(2)}` }, this.over) as SVGPathElement;
       this.over.insertBefore(p, first);
       out.push(p);
     }

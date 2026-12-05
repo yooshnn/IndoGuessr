@@ -22,6 +22,10 @@ Play: https://yooshnn.github.io/indoguessr/
   camera moves to the pick. The start screen names it too: after the medal stamps in, the camera
   flies from all of Indonesia to the island, which lights up, and a road sign names it. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
 
+Colour on the map means the same everywhere: yellow is the truth (the answer, its area, what was
+right), red is the player (the pin, what was lost), green is what signs suggest (how likely each region
+is, darker = likelier), white is what is picked. The red outlines are just the coastline.
+
 ## How it runs
 
 The app is one state machine (`src/app/machine.ts`). Every state carries what it needs and no more,

@@ -4,7 +4,11 @@
    PICTURE: 손가락으로 움직이는 흰 지도 + 결과의 스트리트뷰
    COLOUR and TYPE: #D7141A 빨강, 흰색, 먹색, 노랑 강조 / Anton + Barlow Condensed + Gothic A1, 인도네시아어 위 한글 루비
    LAYOUT: 두 씬, 떠 있는 체력바, 지도를 밀어 올리는 결과 판 */
-:root{--red:#D7141A;--deep:#A50E13;--ink:#141414;--white:#fff;--grey:#ebe7e2;--yel:#FFD43B;color-scheme:light}
+:root{--red:#D7141A;--deep:#A50E13;--ink:#141414;--white:#fff;--grey:#ebe7e2;--yel:#FFD43B;color-scheme:light;
+  /* what colour means on the map, everywhere: yellow is the truth (the answer, its area, what was right),
+     red is the player (the pin, what was lost), green is what signs suggest (how likely a region is,
+     darker = likelier), white is what is picked. Red outlines are only the map's own coastline. */
+  --truth:#FFD43B;--mine:#D7141A;--odds:#0f6b45}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
 body{font:16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--ink);overflow:hidden}
