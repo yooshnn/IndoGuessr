@@ -14,8 +14,8 @@ Play: https://yooshnn.github.io/indoguessr/
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Lessons** (the title's second button) open over slabs like a run starts: the word stamps in over all of
   Indonesia lighting up, then the camera flies to the first chapter as the list rises. 20 chapters, 67 lessons of up to four words each, grouped by island.
-  Each island group and each chapter has 1-5 stars for how much it is worth learning (its words' use, on a
-  log scale from the least to the most: 5 learn it, 1 if you are keen). The list
+  The chapters and island groups most worth learning are marked Recommended: the top 40% by score (the use
+  of their words), so never more than half; inside an island they come first. The list
   shows on a map strip what the chosen chapter covers; a chapter shows its lessons as a road over its area
   and the chosen lesson's words below (tap one to shade where it points). A lesson teaches each word on
   the map: its real names where they really are (dots, and a few as small signs), with how likely each
@@ -167,7 +167,7 @@ Built by `tools/lessons.py` from hints.json, places.json, geo.json and bnd/: eac
 its own the way hints.py scores a pattern (kept from 70%, 5 names); chapters are hand-made themes listed
 there, kept with their island, and inside them everything goes by use (how often a word shows up in the
 game, times how sure it is, over the square root of the regions it points to): the words of a chapter
-in that order, four to a lesson, and the chapters of an island by their first lesson; up to 160 real names per word, each placed at a random point inside its own district's outline
+in that order, four to a lesson, and the chapters of an island by score; up to 160 real names per word, each placed at a random point inside its own district's outline
 (districts at their middle). Names with abbreviations, slashes or single letters are left out.
 Loaded only when Study is opened (about 760 kB).
 

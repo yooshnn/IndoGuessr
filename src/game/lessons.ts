@@ -61,11 +61,12 @@ export function spread(w: LessonWord, boxes: Record<RegionId, BBox>): BBox {
   return atLeast([q(xs, .075), q(ys, .075), q(xs, .925), q(ys, .925)], 150, 75);
 }
 
-/** 1 to 5 stars for a score among others: on a log scale from the lowest (1) to the highest (5), as
- * the scores run from a few words in one small region to the Malay words of two islands. */
-export function stars(score: number, all: readonly number[]): number {
-  const lo = Math.log(Math.min(...all)), hi = Math.log(Math.max(...all));
-  return hi > lo ? 1 + Math.round(4 * (Math.log(score) - lo) / (hi - lo)) : 3;
+/** Recommended: the scores in the top 40% of their kind (chapters among chapters, island groups among
+ * groups), so fewer than half ever are. */
+export const RECOMMENDED = .4;
+export function recommended(score: number, all: readonly number[]): boolean {
+  const n = Math.floor(all.length * RECOMMENDED);
+  return n > 0 && score >= [...all].sort((a, b) => b - a)[n - 1];
 }
 
 /** Each island group's score: its chapters' summed. */

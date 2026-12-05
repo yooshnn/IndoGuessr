@@ -53,10 +53,10 @@
 #lessons .grp~.grp{margin-top:8px}
 #lessons .grp b{flex:none;white-space:nowrap;position:relative;isolation:isolate;padding:7px 12px 6px;margin-left:2px;color:var(--ink);font:400 18px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 #lessons .grp b::before{content:'';position:absolute;inset:0;background:#fff;transform:skewX(-12deg);z-index:-1}
-#lessons .stars{display:flex;gap:1px;font:12px/1 system-ui,sans-serif;letter-spacing:0}
-#lessons .stars i{font-style:normal;color:#dedede}#lessons .stars i.on{color:var(--odds)}
-#lessons .grp .stars{margin-left:auto;font-size:16px;gap:2px}#lessons .grp .stars i{color:rgb(255 255 255/.22)}#lessons .grp .stars i.on{color:var(--yel)}
-#lessons .crow .stars{grid-column:3;grid-row:1;justify-self:end;align-self:center}
+/* recommended: a yellow tag, the one mark of worth in the list */
+#lessons .rec{flex:none;align-self:center;padding:4px 6px 3px;border-radius:4px;background:var(--yel);color:var(--ink);font:800 11px/1 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+#lessons .grp .rec{margin-left:auto;font-size:13px;padding:5px 8px 4px}
+#lessons .crow .rec{grid-column:3;grid-row:1;justify-self:end}
 #lessons .crow{position:relative;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:20px 16px;column-gap:12px;row-gap:4px;align-content:center;height:64px;padding:0 16px;text-align:left}
 #lessons .crow+.crow::before{content:'';position:absolute;left:72px;right:16px;top:0;border-top:1px solid #ececec}
 #lessons .crow::after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 2px 2px 0}

@@ -10,8 +10,8 @@ words shared by Sumatra and Kalimantan are one chapter of their own. Inside, eve
 useful it is: a word's use is how often it shows up in the game (its names, weighted by game
 locations, as in the scoring) times how sure it is, over the square root of how many regions it
 points to. Words are ordered by use and cut into lessons of at most four, so a chapter's first lesson
-holds its most useful words; within an island group the chapters go by the use of their first lesson.
-Each chapter keeps its score (the use of all its words); the list turns scores into 1-5 stars.
+holds its most useful words. A chapter's score is the use of all its words; within an island group the
+chapters go by score, and the list recommends the top 40% of chapters and of island groups.
 
 Each word carries the real names that have it (up to MAX_POINTS), each placed inside its own district
 outline: the lesson shows them on the map and draws its questions from them. Names that would read
@@ -190,7 +190,6 @@ def build():
         for sz in sizes:
             lessons.append(ws[at:at + sz])
             at += sz
-        first = sum(use(w) for w in lessons[0])
         score = sum(use(w) for w in ws)   # all its words: what knowing the whole chapter is worth
         for w in ws:
             w.pop('pid')
@@ -202,9 +201,10 @@ def build():
         cover = {r for w in own for r in (w['regions'] if not w['islands'] else [r for r, v in w['dist'].items() if v >= 10])}
         bs = [region_box[r] for r in cover if r in region_box]
         box = [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)]
-        chapters.append((first, dict(island=isl, name=name, box=[round(v, 1) for v in box], score=round(score, 2), lessons=lessons)))
+        chapters.append((score, dict(island=isl, name=name, box=[round(v, 1) for v in box], score=round(score, 2), lessons=lessons)))
 
-    # island groups stay in their place (west to east); inside one, the chapters go by their first lesson
+    # island groups stay in their place (west to east); inside one, the chapters go by their score, so the
+    # recommended ones come first
     group = {'sumatra': 0, 'malay': 1, 'kalimantan': 2, 'java': 3, 'bali': 4, 'nusa': 4, 'sulawesi': 5, 'maluku': 5}
     chapters = [c for _, c in sorted(chapters, key=lambda fc: (group[fc[1]['island']], -fc[0]))]
 
