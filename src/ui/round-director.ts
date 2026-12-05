@@ -31,7 +31,7 @@ export interface Stage {
   focusNext(): void;
   /** the result panel's count-up into the damage chip */
   playResult(signal: AbortSignal): Promise<HTMLElement>;
-  land(delta: number, bar: HTMLElement, signal: AbortSignal): void;
+  land(delta: number, bar: HTMLElement, signal: AbortSignal): Promise<unknown>;
 }
 
 /** The next round, fetched while the current one is on screen. */
@@ -133,12 +133,16 @@ export class RoundDirector {
         await fly(await stage.playResult(signal), bar, signal);
         if (learn) {
           const before = stage.shownAverage(), after = Math.round(average(stats));
-          stage.land(before == null ? 0 : after - before, bar, signal);
-          await tween([before ?? 0], [after], 450, ([v]) => stage.showAverage(Math.round(v)), signal);
+          await Promise.all([
+            stage.land(before == null ? 0 : after - before, bar, signal),
+            tween([before ?? 0], [after], 450, ([v]) => stage.showAverage(Math.round(v)), signal),
+          ]);
         } else {
           stage.showHP(stats.hp);
-          stage.land(res.delta, bar, signal);
+          await stage.land(res.delta, bar, signal);
         }
+        // only once the landing has played: ending the phase cancels what is still running
+        signal.throwIfAborted();
         this.send({ type: 'landed' });
         return;
       }

@@ -7,21 +7,24 @@ const BUMP: Keyframe[] = [
   { transform: 'scale(1)' }, { transform: 'scale(1.18,.86)', offset: .3 },
   { transform: 'scale(.95,1.06)', offset: .6 }, { transform: 'scale(1)' },
 ];
-const SHAKE: Keyframe[] = [0, -2, 4, -7, 7, -7, 7, -7, 4, -2, 0].map(x => ({ transform: `translateX(${x}px)` }));
+const SHAKE: Keyframe[] = [0, -1, 3, -4, 4, -4, 3, -2, 1, 0].map(x => ({ transform: `translateX(${x}px)` }));
 const RED = 'rgb(215 20 26 / .65)', YELLOW = 'rgb(255 212 59 / .6)';
 
-/** A loss shakes the scene and reddens the screen's edges, a gain glows yellow; the bar that took it
- * bounces and flashes (`flash`: the part of the bar that changes colour, with its hurt and heal colours). */
-export function land(delta: number, parts: { scene: Element; edge: HTMLElement; bar: Element; flash: { el: Element; hurt: Keyframe; heal: Keyframe } }, signal?: AbortSignal): void {
+/** A loss shakes the scene a little and reddens the screen's edges, a gain glows yellow; the bar
+ * that took it bounces and flashes (`flash`: the part of the bar that changes colour, with its hurt
+ * and heal colours). Resolves when all of it has played: the phase must wait for it, as its signal
+ * cancels whatever is still playing when the phase ends. */
+export function land(delta: number, parts: { scene: Element; edge: HTMLElement; bar: Element; flash: { el: Element; hurt: Keyframe; heal: Keyframe } }, signal?: AbortSignal): Promise<unknown> {
   const { scene, edge, bar, flash } = parts;
-  void once(bar, BUMP, { duration: 350, easing: 'cubic-bezier(.3,1.6,.5,1)' }, signal);
-  if (!delta) return;
-  const hurt = delta < 0;
-  edge.style.background = `radial-gradient(transparent 45%, ${hurt ? RED : YELLOW})`;
-  void once(edge, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: hurt ? 700 : 900, easing: 'ease-out' }, signal);
-  if (hurt) void once(scene, SHAKE, { duration: 450, easing: 'cubic-bezier(.36,.07,.19,.97)' }, signal);
-  const c = hurt ? flash.hurt : flash.heal;
-  void once(flash.el, [c, { ...c, offset: .35 }, {}], { duration: 1100, easing: 'ease-out' }, signal);
+  const all = [once(bar, BUMP, { duration: 350, easing: 'cubic-bezier(.3,1.6,.5,1)' }, signal)];
+  if (delta) {
+    const hurt = delta < 0, c = hurt ? flash.hurt : flash.heal;
+    edge.style.background = `radial-gradient(transparent 45%, ${hurt ? RED : YELLOW})`;
+    all.push(once(edge, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: hurt ? 700 : 900, easing: 'ease-out' }, signal));
+    if (hurt) all.push(once(scene, SHAKE, { duration: 420, easing: 'cubic-bezier(.36,.07,.19,.97)' }, signal));
+    all.push(once(flash.el, [c, { ...c, offset: .35 }, {}], { duration: 1100, easing: 'ease-out' }, signal));
+  }
+  return Promise.all(all);
 }
 
 /** Sends a copy of `from` in an arc onto `to`; the original stays hidden (the chip is spent on the hit). */
