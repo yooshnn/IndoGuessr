@@ -81,6 +81,7 @@ export class IgGame extends LightElement {
     this.session = session;
     this.home = home;
     this.setHP(session.hp, true);
+    cancelAnimationFrame(this.avgAnim);
     this.average = null;
     this.prefetch();
     await this.next!.photo;
@@ -148,8 +149,12 @@ export class IgGame extends LightElement {
     const chip = await this.resultPanel.play();
     await this.fly(chip, this.querySelector<HTMLElement>(s.learn ? '#score' : '#hp')!);
     if (this.result !== r) return;
-    if (s.learn) this.average = s.average;
-    else { this.setHP(r.hpAfter); this.hitFX(r.delta) }
+    if (s.learn) {
+      // the average takes the hit like the HP bar does: down hurts, up heals
+      const before = this.average, after = s.average;
+      this.tweenAverage(before ?? 0, after);
+      this.hitFX(before == null ? 0 : after - before, this.querySelector<HTMLElement>('#score')!);
+    } else { this.setHP(r.hpAfter); this.hitFX(r.delta, this.querySelector<HTMLElement>('#hp')!) }
   }
 
   private onNext() {
@@ -229,8 +234,24 @@ export class IgGame extends LightElement {
     hp.setAttribute('aria-valuenow', String(Math.max(0, v)));
   }
 
-  private hitFX(delta: number) {
-    const fx = this.querySelector<HTMLElement>('#fx')!, game = this.querySelector<HTMLElement>('#game')!, hp = this.querySelector<HTMLElement>('#hp')!;
+  /** Counts the average on the pill from one value to the next. */
+  private tweenAverage(from: number, to: number) {
+    cancelAnimationFrame(this.avgAnim);
+    if (reducedMotion()) { this.average = to; return }
+    const t0 = performance.now(), ms = 450;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / ms);
+      this.average = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) this.avgAnim = requestAnimationFrame(step);
+    };
+    this.avgAnim = requestAnimationFrame(step);
+  }
+  private avgAnim = 0;
+
+  /** The landing: a loss shakes the screen and reddens its edges, a gain glows yellow; the bar
+   * that took it (HP, or the study average) bounces and shows which. */
+  private hitFX(delta: number, bar: HTMLElement) {
+    const fx = this.querySelector<HTMLElement>('#fx')!, game = this.querySelector<HTMLElement>('#game')!, hp = bar;
     fx.className = 'fx';
     void fx.offsetWidth;
     if (delta < 0) {
@@ -238,6 +259,7 @@ export class IgGame extends LightElement {
       game.classList.remove('shake'); void game.offsetWidth; game.classList.add('shake');
     } else if (delta > 0) fx.className = 'fx heal';
     hp.classList.toggle('heal', delta > 0);
+    hp.classList.toggle('hurt', delta < 0);
     hp.classList.remove('hit'); void hp.offsetWidth; hp.classList.add('hit');
   }
 
