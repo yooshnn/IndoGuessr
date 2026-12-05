@@ -43,3 +43,16 @@ export async function fly(from: HTMLElement, to: HTMLElement, signal?: AbortSign
   } finally { copy.remove() }
   signal?.throwIfAborted();
 }
+
+const STAMP: Keyframe[] = [
+  { opacity: 0, transform: 'scale(.5) rotate(-8deg)' },
+  { opacity: 1, transform: 'scale(1.05) rotate(-3deg)', offset: .3 },
+  { opacity: 1, transform: 'scale(1) rotate(-3deg)', offset: .75 },
+  { opacity: 0, transform: 'scale(1.2) rotate(-3deg)' },
+];
+
+/** The round's title stamps in and fades ("ROUND 3", "GO!"). */
+export function stamp(el: HTMLElement, text: string, signal?: AbortSignal): void {
+  el.textContent = text;
+  void once(el, STAMP, { duration: 700, easing: 'ease-out' }, signal);
+}

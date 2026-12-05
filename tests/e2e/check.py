@@ -191,8 +191,8 @@ async def fast(p, dist, w, h, mode):
         problems.append(f'{left} answer marks left on the next round map')
     if await pg.evaluate("()=>document.querySelectorAll('.flying').length"):
         problems.append('a flying chip was left behind')
-    shown = await pg.evaluate("""()=>{const s=document.querySelector('ig-app').state.session;
-      return s ? [s.learn ? Math.round(s.average) : s.hp, document.getElementById(s.learn ? 'score' : 'hpTxt').textContent.replace(/[^0-9]/g,'')] : null}""")
+    shown = await pg.evaluate("""()=>{const a=document.querySelector('ig-app').state, s=a.stats, learn=a.req && a.req.mode==='learn';
+      return s ? [learn ? Math.round(s.score / s.rounds) : s.hp, document.getElementById(learn ? 'score' : 'hpTxt').textContent.replace(/[^0-9]/g,'')] : null}""")
     if shown and shown[1] and str(shown[0]) != shown[1]:
         problems.append(f'{"average" if mode == "learn" else "HP"} shows {shown[1]}, the session has {shown[0]}')
     await b.close()

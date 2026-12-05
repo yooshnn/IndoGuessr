@@ -19,5 +19,3 @@
 .over button+button{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
 .flash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
 .flash span{font:400 clamp(44px,13vw,96px)/1 Anton,sans-serif;background:var(--ink);color:#fff;padding:6px 18px;opacity:0}
-.flash.go span{animation:stamp .7s ease-out forwards}
-@keyframes stamp{0%{opacity:0;transform:scale(.5) rotate(-8deg)}30%{opacity:1;transform:scale(1.05) rotate(-3deg)}75%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.2) rotate(-3deg)}}

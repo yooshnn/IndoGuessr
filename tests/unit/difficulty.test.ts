@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { difficulty } from '../../src/game/difficulty';
 import { HintReader } from '../../src/game/hints';
-import { Session } from '../../src/game/session';
+import { Deck } from '../../src/game/session';
 import { seeded } from '../../src/lib/random';
 import { world } from './world';
 
@@ -25,11 +25,10 @@ describe('difficulty curve', () => {
 describe('play mode follows the curve', () => {
   const w = world(), reader = new HintReader(w);
   const shares = (round: number, n = 600) => {
-    const s = new Session(w, reader, w.rows, 'game', seeded(round));
-    s.rounds = round - 1;
+    const s = new Deck(w, reader, w.rows, 'game', seeded(round));
     let meta = 0, kab = 0, bare = 0;
     for (let i = 0; i < n; i++) {
-      const q = s.nextQuestion();
+      const q = s.draw(round);
       const m = q.clues.some(c => c.kind === 'meta');
       if (m) meta++;
       if (q.shown.regency) kab++;
@@ -50,10 +49,9 @@ describe('play mode follows the curve', () => {
   });
 
   it('study mode is unchanged by the round', () => {
-    const s = new Session(w, reader, w.rows, 'learn', seeded(1));
-    s.rounds = 60;
+    const s = new Deck(w, reader, w.rows, 'learn', seeded(1));
     let kab = 0;
-    for (let i = 0; i < 600; i++) if (s.nextQuestion().shown.regency) kab++;
+    for (let i = 0; i < 600; i++) if (s.draw(61).shown.regency) kab++;
     expect(kab / 600).toBeGreaterThan(0.85);
   });
 });

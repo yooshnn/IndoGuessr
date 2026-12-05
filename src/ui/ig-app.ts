@@ -4,7 +4,7 @@ import type { IslandId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
 import { HintReader } from '../game/hints';
 import { MEDALS } from '../game/scoring';
-import { Session } from '../game/session';
+import { Deck } from '../game/session';
 import { loadChoices, saveChoices, type Choices } from '../game/settings';
 import { effect, Slot, wait } from '../lib/anim';
 import { WHOLE_MAP, type ViewBox } from '../lib/geo';
@@ -66,13 +66,13 @@ export class IgApp extends LightElement {
     if (s.at === prev.at) return;
     const signal = this.effects.next();
     if (prev.at === 'starting' && s.at === 'run') this.wipeOut = true;
-    if (s.at === 'starting') effect(() => this.getReady(s.session, signal));
+    if (s.at === 'starting') effect(() => this.getReady(s.deck, signal));
   }
 
   /** While the slabs cover the screen: the first round's photo loads, then the run begins. */
-  private async getReady(session: Session, signal: AbortSignal) {
+  private async getReady(deck: Deck, signal: AbortSignal) {
     await this.updateComplete;
-    await Promise.all([this.game.prepare(session, this.homeView(), signal), wait(WIPE_MS, signal)]);
+    await Promise.all([this.game.prepare(deck, this.homeView(), signal), wait(WIPE_MS, signal)]);
     this.machine.send({ type: 'ready' });
   }
 
@@ -91,7 +91,7 @@ export class IgApp extends LightElement {
     const w = this.world!, island = this.choices.island;
     const pool = island ? w.rows.filter(row => w.islandOf(w.regionOfRow(row)) === island) : w.rows;
     if (!pool.length) return;
-    this.machine.send({ type: 'start', req, session: new Session(w, this.reader!, pool, req.mode, Math.random, req.medal) });
+    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool, req.mode) });
   }
 
   render() {
@@ -107,8 +107,8 @@ export class IgApp extends LightElement {
         @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)}></ig-title>
       ${w ? html`<ig-game .world=${w} .run=${run} .send=${send}></ig-game>` : null}
       <ig-licenses ?open=${s.at === 'title' && s.licenses} @close=${() => send({ type: 'licenses', open: false })}></ig-licenses>
-      <ig-game-over ?open=${s.at === 'over'} .rounds=${s.at === 'over' ? s.session.rounds : 0} .medal=${req?.medal ?? 'gold'}
-        .distances=${s.at === 'over' ? s.session.distances : []}
+      <ig-game-over ?open=${s.at === 'over'} .rounds=${s.at === 'over' ? s.stats.rounds : 0} .medal=${req?.medal ?? 'gold'}
+        .distances=${s.at === 'over' ? s.stats.distances : []}
         @again=${() => req && this.start(req)} @home=${() => send({ type: 'home' })}></ig-game-over>
       <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.mode === 'game' ? req.medal : ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>

@@ -8,7 +8,7 @@ export class IgGameOver extends LightElement {
   static properties = { open: { type: Boolean }, rounds: { type: Number }, distances: { attribute: false }, medal: { type: String } };
   declare open: boolean;
   declare rounds: number;
-  declare distances: number[];
+  declare distances: readonly number[];
   declare medal: Medal;
 
   constructor() { super(); this.open = false; this.rounds = 0; this.distances = []; this.medal = 'gold' }

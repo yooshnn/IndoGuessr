@@ -27,14 +27,20 @@ loading → title (licenses over it) → starting → run → over → starting 
 ```
 
 `step(state, event)` is pure and ignores events that mean nothing in the current state (a second
-GUESS, a NEXT before the answer). Components render the state and send events; they never hold
-state of their own beyond what is on screen (an open list, a running count).
+GUESS, a NEXT before the answer). It also scores: a run's stats (HP, rounds, points, distances) are
+values held in the state, and `scoreRound` (game/session.ts) turns a measured guess into new stats
+and a result. The UI measures where the pin lies against the answer area (that needs the outlines)
+and sends that; it never decides a score. A `Deck` draws the run's signs. Components render the
+state and send events; they hold nothing of their own beyond what is on screen (an open list, a
+running count).
 
-Effects belong to the state that started them. Entering a state (or a round phase) hands its
-effects an `AbortSignal`; leaving it aborts them. The clock, loading the answer area, the reveal
+Effects belong to the state that started them. Every round phase the machine enters gets the next
+`seq` number; the `RoundDirector` (ui/round-director.ts) runs a phase's effects on an `AbortSignal`
+for as long as that number is on screen, and aborts them when it changes. The clock, loading the answer area, the reveal
 (map, count, the chip flying to the bar) all run on that signal, so nothing from a round that was
 skipped can draw on the next one. Landing effects are one-shot Web Animations (`ui/fx.ts`) that
-leave no classes behind. Both maps share one gesture state machine (`lib/gestures.ts`:
+leave no classes behind (the round title stamp too). The director drives the scene only through a
+small `Stage` interface; `ig-game` renders and provides it. Both maps share one gesture state machine (`lib/gestures.ts`:
 idle → pressed → dragging ⇄ pinching).
 
 ## Layout
@@ -46,11 +52,12 @@ src/
   app/machine.ts        the app state machine: states, events, step(), keys (pure)
   data/                 types of the data files, World (loading and lookups)
   game/                 rules, no DOM: hints.ts reads names, question.ts builds a sign and its
-                        clues, sign.ts holds the made-up wording, session.ts scores a run,
-                        scoring.ts, settings.ts (saved choices)
-  map/map-view.ts       the SVG map: pan, pinch, pins, answer animation, outlines
-  ui/                   Lit components: ig-app, ig-title (+ title-map.ts), ig-dialogs, ig-game,
-                        ig-result, ig-game-over; fx.ts landing effects; text.ts renders signs,
+                        clues, sign.ts holds the made-up wording, session.ts (Deck, Stats,
+                        scoreRound), scoring.ts, area.ts, difficulty.ts, settings.ts
+  map/                  map-view.ts the SVG map (pan, pinch, pins, answer animation);
+                        outlines.ts loads district and regency outlines
+  ui/                   Lit components: ig-app, ig-title (+ title-map.ts), ig-dialogs, ig-game
+                        (+ round-director.ts), ig-result, ig-game-over; fx.ts one-shot effects; text.ts renders signs,
                         Korean readings and clue chips
   lib/                  anim.ts (cancellable animation), gestures.ts, hangul.ts, geo.ts,
                         random.ts, format.ts
