@@ -16,8 +16,9 @@ export const MODES: Record<Mode, { name: string; what: string }> = {
   regencies: { name: 'Regencies', what: 'Kab. only' },
 };
 
-/** How a run is played: the mode and the medal. (Study is the lessons, not a run.) */
-export interface Rules { mode: Mode; medal: Medal }
+/** How a run is played: the mode and the medal. (Study is the lessons, not a run.) `scale`: the map's
+ * size against all of Indonesia (scoring.ts mapScale), set when the run starts; 1 when unset. */
+export interface Rules { mode: Mode; medal: Medal; scale?: number }
 
 /** What a run has gathered. A value: scoring a round returns new stats, the old ones stay as they were. */
 export interface Stats {
@@ -55,7 +56,7 @@ export function scoreRound(stats: Stats, rules: Rules, q: Question, pin: Point |
   const m: Measure | null = !pin ? null
     : area ?? { inside: false, km: km(unproject(...pin), [q.place.lng, q.place.lat]), legs: [{ from: pin, to: project(q.place.lng, q.place.lat), inside: false }] };
   const inside = !!m?.inside;
-  const delta = m ? hpDelta(m.km, inside, rules.medal) : HP_TIMEOUT;
+  const delta = m ? hpDelta(m.km, inside, rules.medal, rules.scale ?? 1) : HP_TIMEOUT;
   const hp = Math.min(HP_MAX, stats.hp + delta);
   const result: RoundResult = { km: m?.km ?? null, inside, legs: m?.legs ?? [], delta, hpBefore: stats.hp, hpAfter: hp, over: hp <= 0 };
   const next: Stats = {

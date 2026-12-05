@@ -3,7 +3,7 @@ import { keyEvent, Machine, type App, type StartRequest } from '../app/machine';
 import type { IslandId } from '../data/types';
 import { loadWorld, type World } from '../data/world';
 import { HintReader } from '../game/hints';
-import { MEDALS } from '../game/scoring';
+import { mapScale, MEDALS } from '../game/scoring';
 import { Deck, MODES } from '../game/session';
 import { loadChoices, saveChoices, type Choices } from '../game/settings';
 import { effect, Slot, wait } from '../lib/anim';
@@ -122,7 +122,9 @@ export class IgApp extends LightElement {
     const pool = island ? w.rows.filter(row => w.islandOf(w.regionOfRow(row)) === island) : w.rows;
     if (!pool.length) return;
     if (req.mode !== this.choices.mode) this.setChoices({ mode: req.mode });
-    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool, Math.random, req.mode) });
+    // the medals are set for all of Indonesia; on one island they scale with its size, as GeoGuessr's do
+    const rules = { ...req, scale: mapScale(pool) };
+    this.machine.send({ type: 'start', req: rules, deck: new Deck(w, this.reader!, pool, Math.random, req.mode) });
   }
 
   /** Where the run is: the map flies from all of Indonesia to the picked island, which lights up,

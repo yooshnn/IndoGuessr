@@ -14,7 +14,9 @@ Play: https://yooshnn.github.io/indoguessr/
   district, or a village's district; the regency when it names only that). Always one area. A pin inside heals 1,000. Outside, the straight line from the pin to the spot counts only where it
   runs outside the area (the result draws that part dark, the part inside yellow): the medal
   sets where that costs nothing — Silver 200 km, Gold 50 km (about the average miss for that
-  GeoGuessr Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
+  GeoGuessr Explorer medal on a map our size), Platinum none (anything outside costs). On one island these
+  scale with its size, as GeoGuessr's do with a map's (the diagonal of its locations' box over all of
+  Indonesia's, 4,030 km): Sumatra about half (Gold 24 km), Java a quarter (13 km), Bali a twenty-fifth (2 km). Every 10x farther costs
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Lessons** (the title's second button) open over slabs like a run starts: the word stamps in over all of

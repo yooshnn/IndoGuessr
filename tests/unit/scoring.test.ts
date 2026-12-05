@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { measure } from '../../src/game/area';
-import { HP_MAX, hpDelta, MEDALS } from '../../src/game/scoring';
+import { HP_MAX, hpDelta, mapScale, MEDALS } from '../../src/game/scoring';
+import { world } from './world';
 
 describe('scoring', () => {
   it('starts and caps HP at 6000', () => expect(HP_MAX).toBe(6000));
@@ -15,6 +16,21 @@ describe('scoring', () => {
     expect(hpDelta(500, false, 'gold')).toBe(-1000);
     expect(hpDelta(5, false, 'gold')).toBe(1000);
     expect(hpDelta(50000, false, 'gold')).toBe(-2000);
+  });
+
+  it('on a smaller map the medals scale with its size', () => {
+    expect(hpDelta(25, false, 'gold', .5)).toBe(0);
+    expect(hpDelta(50, false, 'gold', .5)).toBe(-300);
+    expect(hpDelta(100, false, 'silver', .5)).toBe(0);
+    expect(hpDelta(25, false, 'platinum', .5)).toBe(hpDelta(50, false, 'platinum'));
+  });
+
+  it('measures a map by its locations: all of Indonesia is 1, an island less', () => {
+    const w = world();
+    expect(mapScale(w.rows)).toBeCloseTo(1, 1);
+    const java = mapScale(w.rows.filter(r => w.islandOf(w.regionOfRow(r)) === 'java'));
+    expect(java).toBeGreaterThan(.2);
+    expect(java).toBeLessThan(.32);
   });
 
   it('platinum always costs outside the area', () => {
