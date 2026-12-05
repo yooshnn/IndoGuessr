@@ -23,10 +23,9 @@
 .tap{background:rgb(255 255 255/.16);border-radius:6px;padding:0 6px;margin:0 -2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tap.on{background:rgb(255 255 255/.38)}
 .hl{fill:rgb(255 212 59/.28);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
-/* a meta's spread: each region shaded by its share, the meta's own group outlined, shares written on */
+/* a meta's spread: each region shaded by its share, the meta's own group outlined */
 .hl.heat{fill:var(--red);fill-opacity:var(--a);stroke:#fff;stroke-width:.8}
 .hl.heat.in{stroke:var(--ink);stroke-width:2.2}
-.hlab text{font:400 13px Anton,sans-serif;fill:#fff;stroke:var(--ink);stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
 /* lower half: white sheet to the edges, red NEXT (red over white, like the flag) */
 .sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;margin:0 -14px calc(-12px - env(safe-area-inset-bottom));background:#fff;color:var(--ink);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
 /* the card scrolls, which also clips sideways: a small gutter keeps region tags and their % badge whole

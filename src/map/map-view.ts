@@ -128,7 +128,7 @@ export class MapView {
   private scaleMarks(): void {
     const s = this.unitsPerPx();
     this.svg.querySelectorAll<SVGGElement>('.pin').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s * 1.3})`));
-    this.svg.querySelectorAll<SVGGElement>('.ans, .hlab').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
+    this.svg.querySelectorAll<SVGGElement>('.ans').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) scale(${s})`));
   }
 
   /** Shows the answer: the answer area filled, the straight line from the pin to the spot (dark
@@ -186,7 +186,7 @@ export class MapView {
   }
 
   /** Shades regions by how likely each is, given a meta's spread (% per region): the likelier, the
-   * darker, each share written on its region. The meta's own group is outlined. Leaves the camera
+   * darker (colour only, no numbers). The meta's own group is outlined. Leaves the camera
    * where it is; the caller zooms if it wants to. */
   shade(dist: Record<RegionId, number>, group: RegionId[]): SVGPathElement[] {
     this.clearHighlight();
@@ -197,11 +197,7 @@ export class MapView {
       const p = svgEl('path', { d, class: `hl heat${group.includes(r) ? ' in' : ''}`, style: `--a:${(.12 + .62 * pct / top).toFixed(2)}` }, this.over) as SVGPathElement;
       this.over.insertBefore(p, first);
       out.push(p);
-      if (pct < 5) continue;
-      const b = p.getBBox(), g = svgEl('g', { class: 'hl hlab', 'data-x': b.x + b.width / 2, 'data-y': b.y + b.height / 2 }, this.over);
-      svgEl('text', { y: 4 }, g).textContent = `${pct}%`;
     }
-    this.scaleMarks();
     return out;
   }
 
