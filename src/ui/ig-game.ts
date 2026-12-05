@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import type { Event, Round } from '../app/machine';
 import type { World } from '../data/world';
-import type { Clue, Question } from '../game/question';
+import type { Question } from '../game/question';
 import { HP_MAX } from '../game/scoring';
 import type { Deck } from '../game/session';
 import { fmt } from '../lib/format';
@@ -14,7 +14,7 @@ import type { IgResult, ZoomTarget } from './ig-result';
 import './ig-result';
 import { streetViewLink } from './photo';
 import { RoundDirector, type RunView, type Stage } from './round-director';
-import { chip, segments } from './text';
+import { segments } from './text';
 
 export type { RunView } from './round-director';
 
@@ -27,33 +27,26 @@ const mono = (t: string) => [...t].map(c => `<span class="${/\d/.test(c) ? 'dg' 
 export class IgGame extends LightElement {
   static properties = {
     world: { attribute: false }, outlines: { attribute: false }, run: { attribute: false }, send: { attribute: false },
-    average: { state: true }, photo: { state: true }, shading: { state: true },
+    photo: { state: true },
   };
   declare world: World;
   /** district and regency outlines, shared with GAME OVER */
   declare outlines: OutlineStore;
   declare run: RunView | null;
   declare send: (e: Event) => void;
-  /** study mode: the average on the pill as it counts to the run's */
-  declare average: number | null;
   /** the round on screen has a Street View photo (none without a key: the red board shows) */
   declare photo: boolean;
-  /** study mode: the meta whose spread the map is shading, if one was tapped */
-  declare shading: Clue | null;
 
   private director!: RoundDirector;
 
   constructor() {
     super();
     this.run = null;
-    this.average = null;
     this.photo = false;
-    this.shading = null;
     this.send = () => {};
   }
 
   private get round(): Round | null { return this.run?.round ?? null }
-  private get learn() { return this.run?.req.mode === 'learn' }
   /** the question on screen (none while the next photo loads) */
   private get q(): Question | null { const r = this.round; return r && r.phase !== 'loading' ? r.q : null }
   private get result() { const r = this.round; return r && (r.phase === 'reveal' || r.phase === 'done') ? r.result : null }
@@ -74,10 +67,7 @@ export class IgGame extends LightElement {
   prepare(deck: Deck, home: ViewBox, signal: AbortSignal) { return this.director.prepare(deck, home, signal) }
 
   updated(changed: Map<string, unknown>) {
-    if (changed.has('run')) {
-      if (this.shading && !this.q?.clues.includes(this.shading)) this.shading = null;   // a new sign: nothing shaded
-      this.director.follow(this.run);
-    }
+    if (changed.has('run')) this.director.follow(this.run);
   }
 
   /** The scene's side of the director: where things are drawn. */
@@ -85,7 +75,7 @@ export class IgGame extends LightElement {
     return {
       map,
       photoSlot: () => this.$('#sv'),
-      bar: learn => this.$(learn ? '#score' : '#hp'),
+      bar: () => this.$('#hp'),
       showHP: (v, instant = false) => {
         const r = Math.max(0, v) / HP_MAX, ghost = this.$('#hpGhost');
         this.$('#hpFill').style.transform = `scaleX(${r})`;
@@ -96,8 +86,6 @@ export class IgGame extends LightElement {
         this.$('#hpTxt').innerHTML = mono(fmt(Math.max(0, v)));
         this.$('#hp').setAttribute('aria-valuenow', String(Math.max(0, v)));
       },
-      showAverage: v => { this.average = v },
-      shownAverage: () => this.average,
       showClock: left => {
         const sec = String(Math.floor(left / 1000)).padStart(2, '0'), cs = String(Math.floor(left % 1000 / 10)).padStart(2, '0');
         this.$('#tmTxt').innerHTML = mono(`${sec}:${cs}`);
@@ -110,9 +98,7 @@ export class IgGame extends LightElement {
       playResult: signal => this.$<IgResult>('ig-result').play(signal),
       land: (delta, bar, signal) => land(delta, {
         scene: this.$('#game'), edge: this.$('#fx'), bar,
-        flash: bar.id === 'score'
-          ? { el: bar, hurt: { background: '#fff', color: 'var(--red)', borderColor: 'var(--ink)' }, heal: { background: 'var(--yel)', color: 'var(--ink)', borderColor: 'var(--ink)' } }
-          : { el: this.$('#hpFill'), hurt: { background: '#fff' }, heal: { background: 'var(--yel)' } },
+        flash: { el: this.$('#hpFill'), hurt: { background: '#fff' }, heal: { background: 'var(--yel)' } },
       }, signal),
     };
   }
@@ -129,23 +115,8 @@ export class IgGame extends LightElement {
   }
 
   // ---- view ----
-  private hintBar(q: Question) {
-    if (!this.learn || this.result) return null;
-    const metas = q.clues.filter(x => x.kind === 'meta');
-    // a meta can be tapped: the map shades where names with it are; again (or another) to change
-    const tap = (c: Clue) => {
-      this.shading = this.shading === c ? null : c;
-      this.director.shade(this.shading);
-    };
-    return html`<div class="hint" id="hint">${q.clues.length
-      ? q.clues.map(c => c.kind === 'meta' && c.dist
-        ? html`<button class="hm ${this.shading === c ? 'on' : ''}" @click=${() => tap(c)}>${chip(c, metas.indexOf(c))} ${c.ko}</button>`
-        : html`<span>${chip(c, c.kind === 'meta' ? metas.indexOf(c) : -1)} ${c.ko}</span>`)
-      : html`<span>지명 패턴 없음 · 감으로</span>`}</div>`;
-  }
-
   render() {
-    const { q, result, learn } = this, r = this.round, on = learn || !!result;
+    const { q, result } = this, r = this.round, on = !!result;
     const aiming = r?.phase === 'aiming', pin = r && r.phase !== 'loading' ? r.pin : null;
     const guess = !q ? 'LOADING…' : pin ? 'GUESS' : 'TAP THE MAP';
     const cls = ['scene', q && this.photo ? 'ph' : '', result ? 'done' : ''].filter(Boolean).join(' ');
@@ -155,16 +126,14 @@ export class IgGame extends LightElement {
           <div class="sv" id="sv"></div>
           <div class="hud">
             <button class="home" id="home" aria-label="Home" @click=${() => this.send({ type: 'home' })}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax=${HP_MAX} ?hidden=${learn}>
+            <div class="hp" id="hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax=${HP_MAX}>
               <i class="ghost" id="hpGhost"></i><i class="fill" id="hpFill"></i>
               <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><span class="mono" id="hpTxt">${fmt(HP_MAX)}</span></b>
             </div>
-            <span class="tm" id="tm" ?hidden=${learn}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b class="mono" id="tmTxt"></b></span>
-            <span class="pill" id="score" ?hidden=${!learn}>${this.average != null ? `AVG ${fmt(this.average)}` : 'STUDY'}</span>
+            <span class="tm" id="tm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b class="mono" id="tmTxt"></b></span>
           </div>
           <div class="cap" id="cap">
             <div class="sign"><p class="pre" id="pre">${q ? segments(q.pre, on, q.clues) : null}</p><p class="name" id="name">${q ? segments(q.main, on, q.clues) : null}</p></div>
-            ${q ? this.hintBar(q) : null}
           </div>
           ${q ? html`<a class="open" id="photoLink" target="_blank" rel="noopener" href=${streetViewLink(q.place.pano, q.place.heading)}>STREET VIEW ↗</a>` : null}
         </div>
@@ -172,7 +141,7 @@ export class IgGame extends LightElement {
           <svg id="map" role="img" aria-label="Map of Indonesia. Tap to drop a pin."></svg>
           <button class="guess" id="guess" ?hidden=${!!result} ?disabled=${!aiming || !pin} @click=${() => this.send({ type: 'guess' })}>${guess}</button>
         </div>
-        <ig-result .world=${this.world} .q=${result ? q : null} .result=${result} ?learn=${learn}
+        <ig-result .world=${this.world} .q=${result ? q : null} .result=${result}
           @zoom=${(e: CustomEvent<ZoomTarget>) => q && this.director.zoom(e.detail, q)} @next=${() => this.send({ type: 'next' })}></ig-result>
       </section>
       <div class="fx" id="fx" aria-hidden="true"></div>

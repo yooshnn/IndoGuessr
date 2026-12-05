@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { measure } from '../../src/game/area';
-import { HP_MAX, hpDelta, MEDALS, points } from '../../src/game/scoring';
+import { HP_MAX, hpDelta, MEDALS } from '../../src/game/scoring';
 
 describe('scoring', () => {
   it('starts and caps HP at 6000', () => expect(HP_MAX).toBe(6000));
@@ -22,11 +22,6 @@ describe('scoring', () => {
     expect(hpDelta(1, false, 'platinum')).toBeLessThan(0);
     expect(hpDelta(50, false, 'platinum')).toBe(-1000);
     expect(hpDelta(5000, false, 'platinum')).toBe(-2000);
-  });
-
-  it('gives 5000 points inside, 4500 at 50 km out', () => {
-    expect(points(0, true)).toBe(5000);
-    expect(points(50)).toBe(4500);
   });
 });
 

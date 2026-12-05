@@ -23,5 +23,5 @@ rt{font:500 max(10px,.36em)/1.1 system-ui,"Apple SD Gothic Neo","Malgun Gothic",
 @keyframes slam{0%{transform:scale(2) rotate(-6deg);opacity:0}60%{transform:scale(.96) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* custom elements only group markup; layout comes from what they render */
-ig-app,ig-title,ig-game,ig-result,ig-licenses,ig-game-over{display:contents}
+ig-app,ig-title,ig-game,ig-result,ig-licenses,ig-game-over,ig-lessons{display:contents}
 

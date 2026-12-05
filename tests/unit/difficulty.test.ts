@@ -25,7 +25,7 @@ describe('difficulty curve', () => {
 describe('play mode follows the curve', () => {
   const w = world(), reader = new HintReader(w);
   const shares = (round: number, n = 600) => {
-    const s = new Deck(w, reader, w.rows, 'game', seeded(round));
+    const s = new Deck(w, reader, w.rows, seeded(round));
     let meta = 0, kab = 0, bare = 0;
     for (let i = 0; i < n; i++) {
       const q = s.draw(round);
@@ -46,12 +46,5 @@ describe('play mode follows the curve', () => {
     const want = difficulty(round), got = shares(round);
     expect(Math.abs(got.meta - want.meta)).toBeLessThan(0.07);
     expect(Math.abs(got.kab - want.regency)).toBeLessThan(0.07);
-  });
-
-  it('study mode is unchanged by the round', () => {
-    const s = new Deck(w, reader, w.rows, 'learn', seeded(1));
-    let kab = 0;
-    for (let i = 0; i < 600; i++) if (s.draw(61).shown.regency) kab++;
-    expect(kab / 600).toBeGreaterThan(0.85);
   });
 });

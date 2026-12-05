@@ -3,15 +3,14 @@ import type { StartRequest } from '../app/machine';
 import type { IslandId } from '../data/types';
 import type { World } from '../data/world';
 import { MEDALS, type Medal } from '../game/scoring';
-import type { Mode } from '../game/session';
 import type { Choices } from '../game/settings';
 import { LightElement } from './base';
 import { TitleMap } from './title-map';
 
 /** Title scene. The tag at the top left opens the island list (All Indonesia first); picking one
  * moves the camera there. The map can also be tapped (an island, or the picked one again for all)
- * and dragged. PLAY opens the medals in place; STUDY starts right away.
- * Events: pick (detail: island or null), open-licenses, start (detail: StartRequest). */
+ * and dragged. PLAY opens the medals in place; STUDY opens the lessons.
+ * Events: pick (detail: island or null), open-licenses, start (detail: StartRequest), study. */
 export class IgTitle extends LightElement {
   static properties = {
     world: { attribute: false }, choices: { attribute: false }, starting: { attribute: false }, active: { type: Boolean },
@@ -65,14 +64,13 @@ export class IgTitle extends LightElement {
       ${Object.entries(g.regions).map(([r, d]) => svg`<path class=${pick && w.islandOf(r) !== pick ? 'rg off' : 'rg'} d=${d}></path>`)}`;
   }
 
-  private go(mode: Mode, medal: Medal = 'gold') {
-    this.emit<StartRequest>('start', { mode, medal });
+  private go(medal: Medal) {
+    this.emit<StartRequest>('start', { medal });
   }
 
   /** the slab of the run being started shows picked */
-  private picked(mode: Mode, medal?: Medal) {
-    const s = this.starting;
-    return s && s.mode === mode && (!medal || s.medal === medal) ? 'picked' : '';
+  private picked(medal: Medal) {
+    return this.starting?.medal === medal ? 'picked' : '';
   }
 
   render() {
@@ -82,7 +80,7 @@ export class IgTitle extends LightElement {
     const fold = (on: boolean, body: unknown, cls = '') => html`<div class="fold ${cls} ${on ? 'on' : ''}" ?inert=${!on}><div>${body}</div></div>`;
     const chevron = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const medal = (m: Medal, i: number) => html`
-      <button class="slab medal ${m} ${this.picked('game', m)}" style="--i:${i}" data-medal=${m} ?disabled=${!ready} @click=${() => this.go('game', m)}>
+      <button class="slab medal ${m} ${this.picked(m)}" style="--i:${i}" data-medal=${m} ?disabled=${!ready} @click=${() => this.go(m)}>
         <i aria-hidden="true"></i><b>${MEDALS[m].name}</b><span>${MEDALS[m].who}</span>
       </button>`;
     return html`
@@ -105,7 +103,7 @@ export class IgTitle extends LightElement {
           <button class="slab mode play ${open ? 'sel' : ''}" id="play" ?disabled=${!ready} aria-expanded=${open}
             @click=${() => { this.panel = open ? 'none' : 'medals' }}><b>Play</b>${chevron}</button>
           ${fold(open, html`<div role="group" aria-label="Medal">${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>`, 'choices')}
-          ${fold(!open, html`<button class="slab mode study ${this.picked('learn')}" id="study" ?disabled=${!ready} @click=${() => this.go('learn')}><b>Study</b>${chevron}</button>`)}
+          ${fold(!open, html`<button class="slab mode study" id="study" ?disabled=${!ready} @click=${() => this.emit('study')}><b>Study</b>${chevron}</button>`)}
           ${!world || this.starting ? html`<p class="note" id="note">LOADING…</p>` : null}
         </div>
       </section>`;

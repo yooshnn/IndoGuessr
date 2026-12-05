@@ -15,6 +15,7 @@ import './ig-dialogs';
 import './ig-game';
 import type { IgGame, RunView } from './ig-game';
 import './ig-game-over';
+import './ig-lessons';
 import type { OverView } from './ig-game-over';
 import './ig-title';
 
@@ -104,7 +105,7 @@ export class IgApp extends LightElement {
     const w = this.world!, island = this.choices.island;
     const pool = island ? w.rows.filter(row => w.islandOf(w.regionOfRow(row)) === island) : w.rows;
     if (!pool.length) return;
-    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool, req.mode) });
+    this.machine.send({ type: 'start', req, deck: new Deck(w, this.reader!, pool) });
   }
 
   /** Where the run is: the map flies from all of Indonesia to the picked island, which lights up,
@@ -133,15 +134,16 @@ export class IgApp extends LightElement {
         ?active=${s.at === 'loading' || s.at === 'title' || s.at === 'starting'}
         @pick=${(e: CustomEvent<IslandId | null>) => this.setChoices({ island: e.detail })}
         @open-licenses=${() => send({ type: 'licenses', open: true })}
-        @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)}></ig-title>
+        @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)} @study=${() => send({ type: 'lessons' })}></ig-title>
+      <ig-lessons .world=${w} ?active=${s.at === 'lessons'} @home=${() => send({ type: 'home' })}></ig-lessons>
       ${w ? html`<ig-game .world=${w} .outlines=${this.outlines} .run=${run} .send=${send}></ig-game>` : null}
       <ig-licenses ?open=${s.at === 'title' && s.licenses} @close=${() => send({ type: 'licenses', open: false })}></ig-licenses>
       <ig-game-over .world=${w} .outlines=${this.outlines} .over=${over} .send=${send}
         @again=${() => req && this.start(req)} @home=${() => send({ type: 'home' })}></ig-game-over>
-      <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.mode === 'game' ? req.medal : ''}" aria-hidden="true"
+      <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.medal ?? ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>
         <i></i><i><div class="wc">
-          <b>${req?.mode === 'learn' ? 'Study' : MEDALS[req?.medal ?? 'gold'].name}</b>
+          <b>${MEDALS[req?.medal ?? 'gold'].name}</b>
           ${w && req ? this.wipeMap(w) : null}
         </div></i>
       </div>`;

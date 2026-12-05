@@ -5,7 +5,7 @@ import type { Question } from '../../src/game/question';
 import { HP_MAX, HP_TIMEOUT } from '../../src/game/scoring';
 import type { Deck } from '../../src/game/session';
 
-const play: StartRequest = { mode: 'game', medal: 'gold' }, study: StartRequest = { mode: 'learn', medal: 'gold' };
+const play: StartRequest = { medal: 'gold' };
 const deck = {} as Deck, q = { id: 1 } as unknown as Question;
 const inside: Measure = { inside: true, km: 0, legs: [] };
 const out = (km: number): Measure => ({ inside: false, km, legs: [] });
@@ -46,14 +46,12 @@ describe('app machine', () => {
     expect(step(title, { type: 'landed' })).toBe(title);
   });
 
-  it('scores in the transition: HP in play, points in study, nothing twice', () => {
+  it('scores in the transition, nothing twice', () => {
     const s = run(...aiming(), ...guess(inside));
     expect(stats(s)).toMatchObject({ hp: HP_MAX, rounds: 1, distances: [0] });
     expect(step(s, { type: 'measured', area: inside })).toBe(s);   // a second measure scores nothing
     const far = run(...aiming(), ...guess(out(500)));
     expect(stats(far).hp).toBe(HP_MAX - 1000);   // Gold: 10x the 50 km line costs 1000
-    const st = run(...aiming(study), ...guess(inside), ...next, ...guess(out(50)));
-    expect(stats(st)).toMatchObject({ hp: HP_MAX, rounds: 2, score: 5000 + 4500 });
   });
 
   it('keeps the stats it had: earlier states are not changed by later ones', () => {
@@ -75,8 +73,6 @@ describe('app machine', () => {
     expect(stats(over)).toMatchObject({ hp: 0, rounds: 3, distances: [] });
     expect(step(over, { type: 'start', req: play, deck }).at).toBe('starting');
     expect(step(over, { type: 'home' }).at).toBe('title');
-    // study never ends on its own
-    expect(at(run(...aiming(study), ...timeout, ...next, ...timeout, ...next, ...timeout, { type: 'next' }))).toBe('run:loading');
   });
 
   it('keeps every play round for the breakdown, and opens one round of it at a time', () => {
@@ -91,8 +87,15 @@ describe('app machine', () => {
     expect(keyEvent(open, 'Escape')).toEqual({ type: 'inspect', n: null });
     expect(keyEvent(over, 'Escape')).toBeNull();
     expect(step(open, { type: 'inspect', n: null })).toEqual(over);
-    // study keeps no log
-    expect(stats(run(...aiming(study), ...guess(inside))).log).toEqual([]);
+  });
+
+  it('opens the lessons from the title only, and HOME closes them', () => {
+    const title = run({ type: 'loaded' }), lessons = step(title, { type: 'lessons' });
+    expect(lessons).toEqual({ at: 'lessons' });
+    expect(step(lessons, { type: 'home' })).toEqual({ at: 'title', licenses: false });
+    const a = run(...aiming());
+    expect(step(a, { type: 'lessons' })).toBe(a);
+    expect(step(lessons, { type: 'start', req: play, deck })).toBe(lessons);
   });
 
   it('opens licenses only over the title', () => {

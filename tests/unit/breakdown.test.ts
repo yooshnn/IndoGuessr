@@ -8,7 +8,7 @@ import { seeded } from '../../src/lib/random';
 import { world } from './world';
 
 const w = world(), reader = new HintReader(w), rng = seeded(7);
-const result = (delta: number): RoundResult => ({ km: 100, inside: false, legs: [], delta, points: 0, hpBefore: 6000, hpAfter: 6000 + delta, over: false });
+const result = (delta: number): RoundResult => ({ km: 100, inside: false, legs: [], delta, hpBefore: 6000, hpAfter: 6000 + delta, over: false });
 /** A question whose sign has a meta pointing at its own region, and its regency name. */
 const withMeta = (): Question => {
   for (const row of w.rows) {

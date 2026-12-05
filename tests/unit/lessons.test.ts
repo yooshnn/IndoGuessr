@@ -1,0 +1,49 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { Lessons } from '../../src/data/types';
+import { area, makeLesson, parts, pips } from '../../src/game/lessons';
+import { seeded } from '../../src/lib/random';
+
+const data: Lessons = JSON.parse(readFileSync(new URL('../../public/data/lessons.json', import.meta.url), 'utf8'));
+const all = data.chapters.flatMap((c, ci) => [...c.lessons.keys(), c.lessons.length].map(k => makeLesson(data, ci, k, seeded(ci * 100 + k))));
+
+describe('lessons', () => {
+  it('pips: a third, two thirds, all', () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => pips(n, 8))).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 3]);
+    expect(pips(0, 0)).toBe(0);
+  });
+
+  it('every lesson has questions, each with four different names and one answer', () => {
+    for (const l of all) {
+      expect(l.asks.length, `${data.chapters[l.chapter].name} ${l.index}`).toBeGreaterThanOrEqual(l.final ? 3 : 4);
+      for (const a of l.asks) {
+        expect(a.options).toHaveLength(4);
+        expect(new Set(a.options.map(p => p[2])).size).toBe(4);
+        expect(a.options.filter(p => p === a.answer)).toHaveLength(1);
+      }
+    }
+  });
+
+  it('the answer is from the lesson area with the word; the others are from elsewhere without any lesson word', () => {
+    for (const l of all) {
+      const home = new Set(l.words.flatMap(area));
+      for (const a of l.asks) {
+        expect(home.has(a.answer[3])).toBe(true);
+        if (a.word.unit) expect(a.answer[5]).toBe(a.word.text);
+        else expect(parts(a.word, a.answer[2])[1]).not.toBe('');
+        for (const p of a.options.filter(p => p !== a.answer)) {
+          expect(home.has(p[3])).toBe(false);
+          for (const w of l.words) if (!w.unit) expect(parts(w, p[2])[1], `${p[2]} has ${w.text}`).toBe('');
+        }
+        expect(new Set(a.options.map(p => p[3])).size).toBe(4);
+      }
+    }
+  });
+
+  it('learning names are not asked', () => {
+    for (const l of all) {
+      const seen = new Set(l.examples.flat().map(p => p[2]));
+      for (const a of l.asks) expect(seen.has(a.answer[2])).toBe(false);
+    }
+  });
+});

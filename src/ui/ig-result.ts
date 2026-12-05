@@ -17,12 +17,11 @@ export type ZoomTarget = { kind: 'region' } | { kind: 'regency' } | { kind: 'dis
 export class IgResult extends LightElement {
   static properties = {
     world: { attribute: false }, q: { attribute: false }, result: { attribute: false },
-    learn: { type: Boolean }, active: { state: true },
+    active: { state: true },
   };
   declare world: World;
   declare q: Question | null;
   declare result: RoundResult | null;
-  declare learn: boolean;
   /** the tapped name, as its data-z key */
   declare active: string | null;
 
@@ -30,7 +29,6 @@ export class IgResult extends LightElement {
     super();
     this.q = null;
     this.result = null;
-    this.learn = false;
     this.active = null;
   }
 
@@ -53,18 +51,17 @@ export class IgResult extends LightElement {
 
   private get metas() { return this.q?.clues.filter(c => c.kind === 'meta') ?? [] }
 
-  /** Once the answer has landed: the distance counts up, then turns into the damage (or points)
-   * chip. Resolves with the chip, which the game sends flying to the HP bar (or the average). */
+  /** Once the answer has landed: the distance counts up, then turns into the damage chip.
+   * Resolves with the chip, which the game sends flying to the HP bar. */
   async play(signal: AbortSignal): Promise<HTMLElement> {
     await this.updateComplete;
     const r = this.result!, km = this.querySelector('#km')!, chip = this.querySelector<HTMLElement>('#dmg')!;
     if (r.km != null && !r.inside) await countTo(km, 0, r.km < 1 ? Math.round(r.km * 1000) : Math.round(r.km), COUNT_MS, fmt, signal);
     else await wait(COUNT_MS, signal);
     // the distance converts: the chip stamps in and its number runs up to the damage, then punches
-    const value = this.learn ? r.points : Math.abs(r.delta);
-    const sign = this.learn ? '' : r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±', unit = this.learn ? ' PTS' : '';
+    const value = Math.abs(r.delta), sign = r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±';
     chip.classList.add('shown');
-    await countTo(chip, 0, value, RUN_MS, v => `${sign}${fmt(v)}${unit}`, signal);
+    await countTo(chip, 0, value, RUN_MS, v => `${sign}${fmt(v)}`, signal);
     chip.classList.add('punch');
     await wait(POP_MS, signal);
     return chip;
@@ -86,12 +83,12 @@ export class IgResult extends LightElement {
   }
 
   render() {
-    const { q, result: r, learn, world } = this;
+    const { q, result: r, world } = this;
     if (!q || !r) return html`<section class="res" id="res" hidden></section>`;
     const { place } = q, city = place.regency.kind === 'kota';
     const unit = r.km == null || r.inside ? '' : r.km < 1 ? 'M' : 'KM';
-    const good = learn ? r.points >= 4500 : r.delta >= 0;
-    const tag = learn ? `${fmt(r.points)} PTS` : `${r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±'}${fmt(Math.abs(r.delta))}`;
+    const good = r.delta >= 0;
+    const tag = `${r.delta > 0 ? '+' : r.delta < 0 ? '−' : '±'}${fmt(Math.abs(r.delta))}`;
     const on = (z: string) => this.active === z ? 'tap on' : 'tap';
     return html`
       <section class="res" id="res" aria-live="polite" @click=${this.tap}>

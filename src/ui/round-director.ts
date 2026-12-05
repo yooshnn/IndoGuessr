@@ -1,9 +1,9 @@
 import type { Event, Round, StartRequest } from '../app/machine';
 import { measure } from '../game/area';
-import type { Clue, Question } from '../game/question';
+import type { Question } from '../game/question';
 import { HP_MAX, ROUND_MS } from '../game/scoring';
-import { average, type Deck, type Stats } from '../game/session';
-import { effect, frames, Slot, tween } from '../lib/anim';
+import type { Deck, Stats } from '../game/session';
+import { effect, frames, Slot } from '../lib/anim';
 import { project, WHOLE_MAP, type ViewBox } from '../lib/geo';
 import type { MapView } from '../map/map-view';
 import type { OutlineStore } from '../map/outlines';
@@ -18,11 +18,9 @@ export interface RunView { req: StartRequest; deck: Deck; stats: Stats; round: R
 export interface Stage {
   readonly map: MapView;
   photoSlot(): Element;
-  /** the bar a round's damage (or points) lands on */
-  bar(learn: boolean): HTMLElement;
+  /** the bar a round's damage lands on */
+  bar(): HTMLElement;
   showHP(hp: number, instant?: boolean): void;
-  showAverage(v: number | null): void;
-  shownAverage(): number | null;
   showClock(leftMs: number): void;
   showPhoto(has: boolean): void;
   flash(text: string, signal: AbortSignal): void;
@@ -55,7 +53,6 @@ export class RoundDirector {
   async prepare(deck: Deck, home: ViewBox, signal: AbortSignal): Promise<void> {
     this.home = home;
     this.next = null;
-    this.stage.showAverage(null);
     this.stage.showHP(HP_MAX, true);
     await this.prefetch(deck, 1).photo;
     signal.throwIfAborted();
@@ -87,7 +84,7 @@ export class RoundDirector {
   }
 
   private async enter(run: RunView, signal: AbortSignal): Promise<void> {
-    const { round: r, stats, req, deck } = run, learn = req.mode === 'learn', stage = this.stage;
+    const { round: r, stats, deck } = run, stage = this.stage;
     switch (r.phase) {
       case 'loading': {
         const n = this.next ?? this.prefetch(deck, stats.rounds + 1);
@@ -103,16 +100,13 @@ export class RoundDirector {
       case 'aiming': {
         // the bars show what the run holds, even when the last landing was skipped
         stage.showHP(stats.hp);
-        if (learn) stage.showAverage(stats.rounds ? Math.round(average(stats)) : null);
         await stage.settle();
         stage.map.reset();
         await frames(16, () => {}, signal);
         stage.map.set(stage.map.fit(this.home));
-        stage.flash(learn ? 'GO!' : `ROUND ${stats.rounds + 1}`, signal);
-        if (!learn) {
-          await frames(ROUND_MS, t => stage.showClock(ROUND_MS * (1 - t)), signal, t => t);
-          this.send({ type: 'timeout' });
-        }
+        stage.flash(`ROUND ${stats.rounds + 1}`, signal);
+        await frames(ROUND_MS, t => stage.showClock(ROUND_MS * (1 - t)), signal, t => t);
+        this.send({ type: 'timeout' });
         return;
       }
       case 'answering': {
@@ -128,19 +122,11 @@ export class RoundDirector {
         stage.focusNext();
         const res = r.result, paths = await this.outlines.area(r.q);
         this.fitView = await stage.map.showAnswer(project(r.q.place.lng, r.q.place.lat), r.pin, r.q.place.region, { paths, legs: res.legs }, signal);
-        // the damage (or points) flies from the result to the HP bar (or the average) and lands there
-        const bar = stage.bar(learn);
+        // the damage flies from the result to the HP bar and lands there
+        const bar = stage.bar();
         await fly(await stage.playResult(signal), bar, signal);
-        if (learn) {
-          const before = stage.shownAverage(), after = Math.round(average(stats));
-          await Promise.all([
-            stage.land(before == null ? 0 : after - before, bar, signal),
-            tween([before ?? 0], [after], 450, ([v]) => stage.showAverage(Math.round(v)), signal),
-          ]);
-        } else {
-          stage.showHP(stats.hp);
-          await stage.land(res.delta, bar, signal);
-        }
+        stage.showHP(stats.hp);
+        await stage.land(res.delta, bar, signal);
         // only once the landing has played: ending the phase cancels what is still running
         signal.throwIfAborted();
         this.send({ type: 'landed' });
@@ -148,13 +134,6 @@ export class RoundDirector {
       }
       case 'done': return;
     }
-  }
-
-  /** Study mode, while aiming: shades where a meta on the sign points (null clears it). The camera
-   * stays with the player. */
-  shade(c: Clue | null): void {
-    const map = this.stage.map;
-    if (c?.dist) map.shade(c.dist, c.regions ?? []); else map.clearHighlight();
   }
 
   /** Outlines what was tapped on the result and zooms to it; null zooms back out. Lives within the

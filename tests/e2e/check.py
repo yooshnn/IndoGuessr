@@ -3,9 +3,10 @@
   npm run build && python3 tests/e2e/check.py [--dist DIR] [--shots DIR]
 
 Needs: pip install playwright; playwright install chromium.
-Checks on two phone sizes, in study and play mode: rounds start and finish without page errors,
-NEXT stays on screen even when the explanation is long (the card scrolls instead), tapping a
-region tag outlines it on the map, the area picker and HOME work, and play mode reaches GAME OVER.
+Checks on two phone sizes: rounds start and finish without page errors, NEXT stays on screen even
+when the explanation is long (the card scrolls instead), tapping a region tag outlines it on the map,
+the area picker and HOME work, play mode reaches GAME OVER, and a lesson runs from the list to its
+result.
 Question rules themselves are unit-tested (npm test)."""
 import argparse, asyncio, mimetypes, os
 from playwright.async_api import async_playwright
@@ -44,7 +45,7 @@ async def guess(pg):
     await pg.wait_for_timeout(1400)
 
 
-async def study(p, dist, w, h, shots):
+async def rounds(p, dist, w, h, shots):
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
     # the where tag opens the island list: pick Java, then All Indonesia again
@@ -75,7 +76,9 @@ async def study(p, dist, w, h, shots):
     vb = await pg.evaluate("()=>document.getElementById('art').getAttribute('viewBox').split(' ').map(Number)")
     if vb[0] < -21:
         problems.append(f'map did not spring back after dragging past the edge ({vb[0]:.0f})')
-    await pg.click('#study')
+    await pg.click('#play')
+    await pg.wait_for_timeout(600)
+    await pg.click('[data-medal="silver"]')
     await pg.wait_for_selector('#guess:not([hidden])')
     # the game scene must actually show: the map's middle is not covered by a dark layer
     await pg.wait_for_timeout(900)
@@ -87,10 +90,12 @@ async def study(p, dist, w, h, shots):
     if sum(px.getdata()) / (px.width * px.height) < 60:
         problems.append('game scene looks blank (map covered)')
     zoomed = stretched = False
-    for i in range(40):   # hints are on about a third of signs; keep going until one has a region tag
+    for i in range(40):   # early signs nearly all have a meta; keep going until one has a region tag
         if zoomed and stretched and i >= 8:
             break
         await guess(pg)
+        if await pg.locator('#next').text_content() == 'RESULTS':
+            break
         if not stretched:   # a long explanation scrolls inside the card; NEXT stays on screen
             await pg.evaluate("()=>{const c=document.getElementById('clue'),r=c.querySelector('.cl:last-child')||c.firstElementChild;"
                               "for(let k=0;k<20;k++)c.appendChild(r.cloneNode(true));dispatchEvent(new Event('resize'))}")
@@ -117,12 +122,96 @@ async def study(p, dist, w, h, shots):
         await pg.click('#next')
         await pg.wait_for_timeout(500)
     if not zoomed:
-        problems.append('no round with a region tag in 40 rounds')
-    await pg.click('#home')
+        problems.append('no round with a region tag')
+    if await pg.locator('#next').text_content() == 'RESULTS':
+        await pg.click('#next')
+        await pg.wait_for_timeout(400)
+        await pg.click('#overOv #home')
+    else:
+        await pg.click('#home')
     if not await pg.locator('#title:not([hidden])').count():
         problems.append('HOME did not return to the title')
     await b.close()
-    return report(f'study {w}x{h}', problems, errors)
+    return report(f'rounds {w}x{h}', problems, errors)
+
+
+async def lessons(p, dist, w, h, shots):
+    """STUDY opens the lessons: the list, a chapter, a lesson learned and answered all right, its
+    pips, then home."""
+    b, pg, errors = await open_site(p, dist, w, h)
+    problems = []
+    L = "document.querySelector('ig-lessons')"
+    await pg.click('#study')
+    await pg.wait_for_selector('#lessons .crow')
+    await pg.wait_for_timeout(1200)
+    if await pg.locator('#lessons .crow').count() != 20:
+        problems.append(f"{await pg.locator('#lessons .crow').count()} chapters listed, not 20")
+    if not await pg.locator('#lmap .rg.cov').count():
+        problems.append('the list map shows no cover')
+    if await pg.evaluate("()=>{const s=document.getElementById('lessons');return s.scrollWidth>s.clientWidth}"):
+        problems.append('lessons scroll sideways')
+    if shots:
+        await pg.screenshot(path=f'{shots}/lessons_{w}x{h}.png')
+    # a row is chosen with one tap, opened with the second
+    await pg.click('#lessons .crow[data-c="9"]')
+    await pg.wait_for_timeout(800)
+    if not await pg.locator('#lessons .crow[data-c="9"].on').count():
+        problems.append('tapping a chapter did not choose it')
+    await pg.click('#lessons .crow[data-c="9"]')
+    await pg.wait_for_timeout(1200)
+    if await pg.locator('#lmap .node').count() != 3:
+        problems.append('chapter 10 does not show its 2 lessons and the final')
+    if shots:
+        await pg.screenshot(path=f'{shots}/chapter_{w}x{h}.png')
+    sheet = '#lessons .sheet.on'
+    await pg.click(f'{sheet} .go button:last-child')   # START
+    await pg.wait_for_timeout(1500)
+    if not await pg.locator('#lmap .tag').count():
+        problems.append('learning shows no names on the map')
+    if shots:
+        await pg.screenshot(path=f'{shots}/learn_{w}x{h}.png')
+    words = await pg.evaluate(f"()=>{L}.run.lesson.words.length")
+    for _ in range(words):
+        await pg.click(f'{sheet} .go button:last-child')
+        await pg.wait_for_timeout(300)
+    await pg.wait_for_timeout(900)
+    if not await pg.locator('#lmap .rg.ask').count():
+        problems.append('the quiz lights no region')
+    asks = await pg.evaluate(f"()=>{L}.run.lesson.asks.length")
+    for i in range(asks):
+        j = await pg.evaluate(f"()=>{{const r={L}.run,a=r.lesson.asks[r.i];return a.options.indexOf(a.answer)}}")
+        await pg.locator(f'{sheet} .opt').nth(j).click()
+        await pg.wait_for_timeout(250)
+        if i == 0:
+            if not await pg.locator(f'{sheet} .opt.right').count():
+                problems.append('the right answer is not marked')
+            if await pg.locator('#lmap .tag').count() != 4:
+                problems.append('the four names do not show on the map')
+            if shots:
+                await pg.screenshot(path=f'{shots}/quiz_{w}x{h}.png')
+        if not await pg.evaluate("()=>[...document.querySelectorAll('#lessons .sheet.on .opt')].every(o=>o.scrollWidth<=o.clientWidth+1)"):
+            problems.append(f'an option overflows its row in question {i + 1}')
+        await pg.click(f'{sheet} .go button')
+        await pg.wait_for_timeout(150)
+    await pg.wait_for_timeout(900)
+    if (await pg.locator(f'{sheet} .hd h2').text_content() or '').split('/')[0].strip() != str(asks):
+        problems.append('the result does not count every right answer')
+    if shots:
+        await pg.screenshot(path=f'{shots}/clear_{w}x{h}.png')
+    await pg.click(f'{sheet} .go button:last-child')   # DONE
+    await pg.wait_for_timeout(1200)
+    if await pg.locator(f'{sheet} .pips i.on').count() != 3:
+        problems.append('all right did not give three pips')
+    await pg.click(f'{sheet} .out')
+    await pg.wait_for_timeout(1000)
+    if not await pg.locator('#lessons .crow[data-c="9"] .pg i.on').count():
+        problems.append('the list does not show the lesson done')
+    await pg.click('#lessons .home')
+    await pg.wait_for_timeout(500)
+    if not await pg.locator('#title:not([hidden])').count():
+        problems.append('home did not return to the title')
+    await b.close()
+    return report(f'lessons {w}x{h}', problems, errors)
 
 
 async def play(p, dist, w, h, shots):
@@ -215,18 +304,15 @@ async def play(p, dist, w, h, shots):
     return report(f'play {w}x{h}', problems, errors)
 
 
-async def fast(p, dist, w, h, mode):
+async def fast(p, dist, w, h):
     """Answers and skips the result at once, round after round: nothing from the skipped round
-    may linger (answer marks on the map, flying chips), and the HP bar or average must still
-    show what the session holds."""
+    may linger (answer marks on the map, flying chips), and the HP bar must still show what the
+    session holds."""
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
-    if mode == 'game':
-        await pg.click('#play')
-        await pg.wait_for_timeout(600)
-        await pg.click('[data-medal="silver"]')
-    else:
-        await pg.click('#study')
+    await pg.click('#play')
+    await pg.wait_for_timeout(600)
+    await pg.click('[data-medal="silver"]')
     await pg.wait_for_selector('#guess:not([hidden])')
     for i in range(4):
         await pg.wait_for_selector('#guess:not([hidden]):not([disabled]), #guess:not([hidden])')
@@ -243,12 +329,12 @@ async def fast(p, dist, w, h, mode):
         problems.append(f'{left} answer marks left on the next round map')
     if await pg.evaluate("()=>document.querySelectorAll('.flying').length"):
         problems.append('a flying chip was left behind')
-    shown = await pg.evaluate("""()=>{const a=document.querySelector('ig-app').state, s=a.stats, learn=a.req && a.req.mode==='learn';
-      return s ? [learn ? Math.round(s.score / s.rounds) : s.hp, document.getElementById(learn ? 'score' : 'hpTxt').textContent.replace(/[^0-9]/g,'')] : null}""")
+    shown = await pg.evaluate("""()=>{const s=document.querySelector('ig-app').state.stats;
+      return s ? [s.hp, document.getElementById('hpTxt').textContent.replace(/[^0-9]/g,'')] : null}""")
     if shown and shown[1] and str(shown[0]) != shown[1]:
-        problems.append(f'{"average" if mode == "learn" else "HP"} shows {shown[1]}, the session has {shown[0]}')
+        problems.append(f'HP shows {shown[1]}, the session has {shown[0]}')
     await b.close()
-    return report(f'fast skip ({mode}) {w}x{h}', problems, errors)
+    return report(f'fast skip {w}x{h}', problems, errors)
 
 
 def report(name, problems, errors):
@@ -265,9 +351,10 @@ async def main():
     if a.shots:
         os.makedirs(a.shots, exist_ok=True)
     async with async_playwright() as p:
-        results = [await study(p, a.dist, 390, 844, a.shots), await study(p, a.dist, 360, 720, a.shots),
+        results = [await rounds(p, a.dist, 390, 844, a.shots), await rounds(p, a.dist, 360, 720, a.shots),
                    await play(p, a.dist, 390, 844, a.shots),
-                   await fast(p, a.dist, 390, 844, 'learn'), await fast(p, a.dist, 390, 844, 'game')]
+                   await lessons(p, a.dist, 390, 844, a.shots), await lessons(p, a.dist, 360, 720, a.shots),
+                   await fast(p, a.dist, 390, 844)]
     raise SystemExit(0 if all(results) else 1)
 
 

@@ -3,7 +3,7 @@ import type { Question } from '../game/question';
 import { FRESH, scoreRound, type Deck, type RoundResult, type Rules, type Stats } from '../game/session';
 import type { Point } from '../lib/geo';
 
-/** What a start asks for: study, or play at a medal. */
+/** What a start asks for: the medal. */
 export type StartRequest = Rules;
 
 /** One round. Each phase holds what it needs and nothing else. `seq` numbers the phases a run has
@@ -22,13 +22,15 @@ export type Round = { seq: number } & (
   | { phase: 'reveal'; q: Question; pin: Point | null; result: RoundResult }
   | { phase: 'done'; q: Question; pin: Point | null; result: RoundResult });
 
-/** The whole app. Licenses is an overlay on the title; GAME OVER is a state of its own: the run's
+/** The whole app. Licenses is an overlay on the title; the lessons are a scene of their own (what they
+ * have open is theirs: nothing in them changes the app); GAME OVER is a state of its own: the run's
  * breakdown, with one round opened over it (`inspect`, its number) or none. A run's stats live
  * here, and only here. */
 export type App =
   | { at: 'loading' }
   | { at: 'failed' }
   | { at: 'title'; licenses: boolean }
+  | { at: 'lessons' }
   | { at: 'starting'; req: StartRequest; deck: Deck }
   | { at: 'run'; req: StartRequest; deck: Deck; stats: Stats; round: Round }
   | { at: 'over'; req: StartRequest; deck: Deck; stats: Stats; round: Round; inspect: number | null };
@@ -36,6 +38,7 @@ export type App =
 export type Event =
   | { type: 'loaded' } | { type: 'failed' }
   | { type: 'licenses'; open: boolean }
+  | { type: 'lessons' }
   | { type: 'start'; req: StartRequest; deck: Deck }
   | { type: 'ready' }                       // the first round's photo is in: the run begins
   | { type: 'round'; q: Question }          // a round's photo is in
@@ -57,7 +60,8 @@ export function step(s: App, e: Event): App {
     case 'licenses': return s.at === 'title' && s.licenses !== e.open ? { ...s, licenses: e.open } : s;
     case 'start': return s.at === 'title' || s.at === 'over' ? { at: 'starting', req: e.req, deck: e.deck } : s;
     case 'ready': return s.at === 'starting' ? { at: 'run', req: s.req, deck: s.deck, stats: FRESH, round: { seq: 1, phase: 'loading' } } : s;
-    case 'home': return s.at === 'run' || s.at === 'over' ? { at: 'title', licenses: false } : s;
+    case 'lessons': return s.at === 'title' ? { at: 'lessons' } : s;
+    case 'home': return s.at === 'run' || s.at === 'over' || s.at === 'lessons' ? { at: 'title', licenses: false } : s;
     case 'inspect': return s.at === 'over' && s.inspect !== e.n && (e.n === null || (e.n >= 1 && e.n <= s.stats.log.length)) ? { ...s, inspect: e.n } : s;
   }
   if (s.at !== 'run') return s;

@@ -58,7 +58,7 @@ function rangesIn(text: string, metas: Clue[]): Range[] {
   return out;
 }
 
-/** A sign line. When `on` (after answering, or in study mode), place names are marked and the
+/** A sign line. When `on` (after answering), place names are marked and the
  * metas in `clues` are coloured where they sit. */
 export function segments(segs: Segment[], on: boolean, clues: Clue[] = []) {
   const metas = on ? clues.filter(c => c.kind === 'meta') : [];

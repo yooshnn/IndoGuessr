@@ -5,14 +5,13 @@ import { chance, digit, pick, type Rng } from '../lib/random';
 import type { HintReader } from './hints';
 import * as W from './sign';
 
-/** A piece of sign text and whether it is a place name. Names are marked after answering and in
- * study mode; village words like Nagari are hints, coloured from the clue list instead. */
+/** A piece of sign text and whether it is a place name. Names are marked after answering; village words like Nagari are hints, coloured from the clue list instead. */
 export type Segment = [text: string, highlight: boolean];
 
 /** Where a clue sits on the sign: characters [start, end) of a word or name that is on it. */
 export interface Mark { in: string; start: number; end: number }
 
-/** A line on the result card or in the study hint bar. */
+/** A line on the result card. */
 export interface Clue {
   /** fact: the regency or province itself; meta: a hint with regions and a %; gloss: a word's meaning */
   kind: 'fact' | 'meta' | 'gloss';

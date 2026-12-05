@@ -41,7 +41,7 @@ PATTERNS = [  # id, language, words
                       word('Lhok', '만·깊은 곳'), word('Krueng', '강'), word('Cot', '언덕'), word('Meunasah', '마을 기도소'),
                       word('Keude', '시장'), word('Teungoh', '가운데'), word('Rayeuk', '큰'), word('Baro', '새'),
                       word('Baroh', '해안 쪽'), word('Tunong', '내륙 쪽'), word('Teupin', '나루'), word('Ie', '물'),
-                      word('Lhee', '3'), word('Drien', '두리안'), word('Tanoh', '땅'), word('Buloh', '대나무'),
+                      word('Lhee', '셋'), word('Drien', '두리안'), word('Tanoh', '땅'), word('Buloh', '대나무'),
                       word('Ujong', '끝')]),
     ('minang', '미낭어', [word('Koto', '마을'), word('Gadang', '큰'), word('Kampuang', '마을')]),
     ('talang', '남부 수마트라 말레이어', [word('Talang', '개간 마을'), word('Lubuk', '깊은 웅덩이'), word('Dusun', '마을')]),

@@ -106,3 +106,44 @@ export interface Geo {
 }
 
 export interface Outlines { kab: Record<string, string>; kec: Record<DistrictCode, string> }
+
+/** A real name with a lesson word, where it is: [x, y] in map units (inside its own district),
+ * the name, its region, its regency's name, and the label above it on a sign (Desa, Gampong, Kec. ...). */
+export type NamePoint = [number, number, string, RegionId, string, string];
+
+/** A word of a lesson (data/lessons.json, from tools/lessons.py), scored on its own. */
+export interface LessonWord {
+  text: string;
+  /** its meaning, in Korean */
+  ko: string;
+  /** the language, in Korean */
+  lang: string;
+  /** how often the best group holds it */
+  pct: number;
+  regions: RegionId[];
+  /** counted by whole islands, when no small group holds it */
+  islands: IslandId[] | null;
+  /** % of its names per region */
+  dist: Record<RegionId, number>;
+  names: number;
+  /** the word's regular expressions (on UPPERCASE names); none for village words */
+  rx: string[];
+  /** a village word fixed by law (Gampong, Nagari ...): it is the label above the name */
+  unit?: boolean;
+  pts: NamePoint[];
+}
+
+export interface Chapter {
+  /** island, or 'malay' for the Malay words of Sumatra and Kalimantan */
+  island: string;
+  name: string;
+  /** where its words point, [x0, y0, x1, y1] */
+  box: BBox;
+  lessons: LessonWord[][];
+}
+
+export interface Lessons {
+  chapters: Chapter[];
+  regionIsland: Record<RegionId, IslandId>;
+  regionBox: Record<RegionId, BBox>;
+}
