@@ -187,6 +187,24 @@ PATTERNS = [  # id, language, words
     ('riau_bagan', '리아우 말레이어', [word('Bagan', '어로 기지'), word('Sialang', '꿀벌 나무')]),
     ('batak_par', '바탁어', [stem('Par-', '접두사 (자음 앞)', r'PAR(?=[BCDFGHJKLMNPSTW])')]),
     ('pakpak', '팍팍·싱킬어', [('Lae', '물·강 (뒤에 이름이 이어질 때)', W + r'LAE\s')]),
+    # ---- 75-85% (weak, shown with their %): cut in round 2 only for falling short of 85%, with the
+    # spread rule met (>= 20 names, 8 districts, 3 regencies) ----
+    ('wangi', '자와·순다어', [('-wangi', '향기로운 (붙여 쓴 것만)', r'(?<=[A-Z])WANGI\b')]),
+    ('jawa_kampung', '자와어', [word('Pakis', '고사리'), word('Dukuh', '촌락'), word('Bakalan', '자와 마을 말'),
+                              word('Gondang', '자와 마을 말'), word('Gayam', '가얌 나무')]),
+    ('simalungun', '시말룽운 씨족명', [word('Purba', '씨족명'), word('Saragih', '씨족명'), word('Damanik', '씨족명'),
+                                   word('Sinaga', '씨족명'), word('Girsang', '씨족명')]),
+    ('baringin', '미낭·바탁어', [word('Baringin', '반얀나무')]),
+    ('iah', '미낭·아체어 소리', [('-iah', '끝소리', r'IAH\b')]),
+    ('pekan', '말레이어 (북수마트라·리아우)', [word('Pekan', '장터')]),
+    ('ulak', '남부 수마트라 말레이어', [word('Ulak', '소용돌이')]),
+    ('kemang', '남부 수마트라 말레이어', [word('Kemang', '크망 망고나무')]),
+    ('pagar', '남부 수마트라 말레이어', [word('Pagar', '울타리')]),
+    ('menang', '남부 수마트라 말레이어', [word('Menang', '이긴')]),
+    ('aun', '다완어 (티모르) 지명', [('-aun', '끝소리 (Daun 같은 낱말도 걸림)', r'AUN\b')]),
+    ('gor_aa', '고론탈로 지명', [('-aa', '끝소리', r'AA\b')]),
+    ('lango', '고론탈로·북술라웨시 지명', [('-lango', '끝소리', r'LANGO\b')]),
+    ('dd', '부기스·카일리어 소리', [('dd', '겹자음 (단어 안)', r'(?<=[A-Z])DD')]),
 ]
 # everyday words; most are spread everywhere and get dropped by the score, which is the point
 GENERIC = [('Air', '물·개울', '말레이어'), ('Lebak', '저지대', '순다·자와어'), ('Padang', '들판', '말레이어'),

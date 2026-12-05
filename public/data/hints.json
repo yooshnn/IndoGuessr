@@ -2216,6 +2216,374 @@
    "names": 29
   },
   {
+   "id": "wangi",
+   "lang": "자와·순다어",
+   "words": [
+    {
+     "text": "-wangi",
+     "ko": "향기로운 (붙여 쓴 것만)",
+     "rx": "(?<=[A-Z])WANGI\\b"
+    }
+   ],
+   "regions": [
+    "banten",
+    "jabar",
+    "jateng",
+    "diy",
+    "jatim"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 165,
+   "islands": [
+    "java"
+   ]
+  },
+  {
+   "id": "jawa_kampung",
+   "lang": "자와어",
+   "words": [
+    {
+     "text": "Pakis",
+     "ko": "고사리",
+     "rx": "(?:^|[\\s-])PAKIS\\b"
+    },
+    {
+     "text": "Dukuh",
+     "ko": "촌락",
+     "rx": "(?:^|[\\s-])DUKUH\\b"
+    },
+    {
+     "text": "Bakalan",
+     "ko": "자와 마을 말",
+     "rx": "(?:^|[\\s-])BAKALAN\\b"
+    },
+    {
+     "text": "Gondang",
+     "ko": "자와 마을 말",
+     "rx": "(?:^|[\\s-])GONDANG\\b"
+    },
+    {
+     "text": "Gayam",
+     "ko": "가얌 나무",
+     "rx": "(?:^|[\\s-])GAYAM\\b"
+    }
+   ],
+   "regions": [
+    "jatim",
+    "jateng"
+   ],
+   "pct": 79,
+   "tier": "weak",
+   "names": 101
+  },
+  {
+   "id": "simalungun",
+   "lang": "시말룽운 씨족명",
+   "words": [
+    {
+     "text": "Purba",
+     "ko": "씨족명",
+     "rx": "(?:^|[\\s-])PURBA\\b"
+    },
+    {
+     "text": "Saragih",
+     "ko": "씨족명",
+     "rx": "(?:^|[\\s-])SARAGIH\\b"
+    },
+    {
+     "text": "Damanik",
+     "ko": "씨족명",
+     "rx": "(?:^|[\\s-])DAMANIK\\b"
+    },
+    {
+     "text": "Sinaga",
+     "ko": "씨족명",
+     "rx": "(?:^|[\\s-])SINAGA\\b"
+    },
+    {
+     "text": "Girsang",
+     "ko": "씨족명",
+     "rx": "(?:^|[\\s-])GIRSANG\\b"
+    }
+   ],
+   "regions": [
+    "sumut",
+    "riau"
+   ],
+   "pct": 98,
+   "tier": "strong",
+   "names": 46
+  },
+  {
+   "id": "baringin",
+   "lang": "미낭·바탁어",
+   "words": [
+    {
+     "text": "Baringin",
+     "ko": "반얀나무",
+     "rx": "(?:^|[\\s-])BARINGIN\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 29,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "iah",
+   "lang": "미낭·아체어 소리",
+   "words": [
+    {
+     "text": "-iah",
+     "ko": "끝소리",
+     "rx": "IAH\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung",
+    "kalbar",
+    "kalteng",
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 31,
+   "islands": [
+    "sumatra",
+    "kalimantan"
+   ]
+  },
+  {
+   "id": "pekan",
+   "lang": "말레이어 (북수마트라·리아우)",
+   "words": [
+    {
+     "text": "Pekan",
+     "ko": "장터",
+     "rx": "(?:^|[\\s-])PEKAN\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 36,
+   "islands": [
+    "sumatra"
+   ]
+  },
+  {
+   "id": "ulak",
+   "lang": "남부 수마트라 말레이어",
+   "words": [
+    {
+     "text": "Ulak",
+     "ko": "소용돌이",
+     "rx": "(?:^|[\\s-])ULAK\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 54,
+   "islands": [
+    "sumatra"
+   ]
+  },
+  {
+   "id": "kemang",
+   "lang": "남부 수마트라 말레이어",
+   "words": [
+    {
+     "text": "Kemang",
+     "ko": "크망 망고나무",
+     "rx": "(?:^|[\\s-])KEMANG\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 24,
+   "islands": [
+    "sumatra"
+   ]
+  },
+  {
+   "id": "pagar",
+   "lang": "남부 수마트라 말레이어",
+   "words": [
+    {
+     "text": "Pagar",
+     "ko": "울타리",
+     "rx": "(?:^|[\\s-])PAGAR\\b"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut",
+    "sumbar",
+    "riau",
+    "jambi",
+    "sumsel",
+    "babel",
+    "bengkulu",
+    "lampung"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 75,
+   "islands": [
+    "sumatra"
+   ]
+  },
+  {
+   "id": "menang",
+   "lang": "남부 수마트라 말레이어",
+   "words": [
+    {
+     "text": "Menang",
+     "ko": "이긴",
+     "rx": "(?:^|[\\s-])MENANG\\b"
+    }
+   ],
+   "regions": [
+    "sumsel",
+    "lampung"
+   ],
+   "pct": 86,
+   "tier": "strong",
+   "names": 26
+  },
+  {
+   "id": "aun",
+   "lang": "다완어 (티모르) 지명",
+   "words": [
+    {
+     "text": "-aun",
+     "ko": "끝소리 (Daun 같은 낱말도 걸림)",
+     "rx": "AUN\\b"
+    }
+   ],
+   "regions": [
+    "timor"
+   ],
+   "pct": 82,
+   "tier": "weak",
+   "names": 33
+  },
+  {
+   "id": "gor_aa",
+   "lang": "고론탈로 지명",
+   "words": [
+    {
+     "text": "-aa",
+     "ko": "끝소리",
+     "rx": "AA\\b"
+    }
+   ],
+   "regions": [
+    "gorontalo",
+    "sultra",
+    "sulteng"
+   ],
+   "pct": 75,
+   "tier": "weak",
+   "names": 67
+  },
+  {
+   "id": "lango",
+   "lang": "고론탈로·북술라웨시 지명",
+   "words": [
+    {
+     "text": "-lango",
+     "ko": "끝소리",
+     "rx": "LANGO\\b"
+    }
+   ],
+   "regions": [
+    "gorontalo",
+    "sulut"
+   ],
+   "pct": 78,
+   "tier": "weak",
+   "names": 25
+  },
+  {
+   "id": "dd",
+   "lang": "부기스·카일리어 소리",
+   "words": [
+    {
+     "text": "dd",
+     "ko": "겹자음 (단어 안)",
+     "rx": "(?<=[A-Z])DD"
+    }
+   ],
+   "regions": [
+    "sulsel",
+    "sulteng"
+   ],
+   "pct": 79,
+   "tier": "weak",
+   "names": 40
+  },
+  {
    "id": "w_air",
    "lang": "말레이어",
    "words": [
