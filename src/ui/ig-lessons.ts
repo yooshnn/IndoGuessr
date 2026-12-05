@@ -19,6 +19,7 @@ interface Run {
 
 type View = 'list' | 'chapter' | 'run';
 
+const INDONESIA: BBox = [10, 30, 1410, 710];
 const LIST_MAP = 200;   // px of map the chapter list leaves showing
 const SHEET = 354;      // px, the lesson sheets (--sheet in lessons.css)
 
@@ -35,11 +36,13 @@ const close = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 
 export class IgLessons extends LightElement {
   static properties = {
     world: { attribute: false }, active: { type: Boolean },
-    data: { state: true }, view: { state: true }, chosen: { state: true }, lesson: { state: true }, shade: { state: true }, run: { state: true },
+    data: { state: true }, landed: { state: true }, view: { state: true }, chosen: { state: true }, lesson: { state: true }, shade: { state: true }, run: { state: true },
   };
   declare world: World | null;
   declare active: boolean;
   declare data: Lessons | null;
+  /** the arrival is over: the sheets may come up */
+  declare landed: boolean;
   declare view: View;
   /** the chapter chosen in the list */
   declare chosen: number;
@@ -51,13 +54,16 @@ export class IgLessons extends LightElement {
   /** best pips per lesson ("chapter:lesson"), this session */
   private best = new Map<string, number>();
   private map: LessonMap | null = null;
-  private loading = false;
+  /** the arrival camera has played since the scene became active */
+  private arrived = false;
+  private loading: Promise<void> | null = null;
 
   constructor() {
     super();
     this.world = null;
     this.active = false;
     this.data = null;
+    this.landed = false;
     this.view = 'list';
     this.chosen = 0;
     this.lesson = 0;
@@ -65,11 +71,10 @@ export class IgLessons extends LightElement {
     this.run = null;
   }
 
-  private load() {
-    if (this.data || this.loading) return;
-    this.loading = true;
-    fetch('data/lessons.json').then(r => { if (!r.ok) throw new Error(`lessons.json ${r.status}`); return r.json() })
-      .then((d: Lessons) => { this.data = d }).catch(e => { console.error(e); this.loading = false });
+  /** Loads the curriculum, once (the app starts this while the slabs cover the title). */
+  load(): Promise<void> {
+    return this.loading ??= fetch('data/lessons.json').then(r => { if (!r.ok) throw new Error(`lessons.json ${r.status}`); return r.json() })
+      .then((d: Lessons) => { this.data = d }).catch(e => { console.error(e); this.loading = null; throw e });
   }
 
   // ---- what the player has ----
@@ -94,14 +99,21 @@ export class IgLessons extends LightElement {
 
   // ---- navigation ----
   updated(changed: Map<string, unknown>) {
-    if (changed.has('active') && this.active) this.load();
+    if (changed.has('active') && !this.active) { this.arrived = false; this.landed = false }
+    if (changed.has('active') && this.active) void this.load().catch(() => {});
     const svg = this.querySelector<SVGSVGElement>('#lmap');
-    if (svg && this.data && this.world && !this.map) {
+    if (svg && this.data && this.world && this.active && !this.map) {
       this.map = new LessonMap(svg, () => this.covered());
       this.map.paint = () => this.paint();
+      new ResizeObserver(() => { this.sizeList(); if (this.map && this.landed && !this.map.moving) this.map.set(this.map.fit(this.targetBox()[0], this.targetBox()[1])) }).observe(svg);
+    }
+    // arriving: all of Indonesia, then the camera flies to where the lessons are as the slabs sweep off
+    if (this.map && this.active && (changed.has('active') || !this.arrived)) {
+      this.arrived = true;
       this.sizeList();
-      this.map.set(this.map.fit(this.listBox(), 1.3));
-      new ResizeObserver(() => { this.sizeList(); if (this.map && !this.map.moving) this.map.set(this.map.fit(this.targetBox()[0], this.targetBox()[1])) }).observe(svg);
+      this.map.set(this.map.fit(INDONESIA, 1.05));
+      // the slabs sweep off over .7s; the camera sets off as they clear, the sheet rises behind it
+      setTimeout(() => { this.landed = true; void this.camera(900) }, 450);
     }
     if (this.map && (changed.has('view') || changed.has('chosen') || changed.has('lesson') || changed.has('shade') || changed.has('run'))) this.paint();
   }
@@ -109,6 +121,7 @@ export class IgLessons extends LightElement {
   /** px of map the sheet on screen covers */
   private covered() {
     const s = this.querySelector<HTMLElement>('#lessons');
+    if (!this.landed) return 0;   // arriving: all of Indonesia on the whole screen
     return this.view === 'list' ? (s ? s.clientHeight - this.topH() - LIST_MAP : 0) : SHEET;
   }
   private topH() { return this.querySelector<HTMLElement>('#lessons .top')?.offsetHeight ?? 64 }
@@ -130,7 +143,7 @@ export class IgLessons extends LightElement {
     if (r.phase === 'learn') return [spread(r.lesson.words[r.i], this.data!.regionBox), 1.25];
     return [r.lesson.frame, 1.15];
   }
-  private async camera() {
+  private async camera(ms = 650) {
     const map = this.map;
     if (!map) return;
     map.setTags('');
@@ -144,7 +157,7 @@ export class IgLessons extends LightElement {
       map.setTags(this.learnTags(r.lesson.words[r.i]));
       map.view = keep;
     }
-    await map.fly(b, pad);
+    await map.fly(b, pad, ms);
   }
 
   private choose(ci: number) {
@@ -306,9 +319,9 @@ export class IgLessons extends LightElement {
       <section class="scene" id="lessons" ?hidden=${!this.active}>
         <div class="top">${d && W ? this.top() : html`<h1>Lessons</h1>`}</div>
         <div class="mapw"><svg id="lmap" @click=${(e: MouseEvent) => this.tapMap(e)}></svg></div>
-        <div class="clist ${view === 'list' ? 'on' : ''}" ?inert=${view !== 'list'}>${d && W ? this.list() : nothing}</div>
-        <div class="sheet ${view === 'chapter' ? 'on' : ''}" ?inert=${view !== 'chapter'}>${d && W ? this.chapterSheet() : nothing}</div>
-        <div class="sheet ${view === 'run' ? 'on' : ''}" ?inert=${view !== 'run'}>${d && W && this.run ? this.runSheet(this.run) : nothing}</div>
+        <div class="clist ${view === 'list' && this.landed ? 'on' : ''}" ?inert=${view !== 'list'}>${d && W ? this.list() : nothing}</div>
+        <div class="sheet ${view === 'chapter' && this.landed ? 'on' : ''}" ?inert=${view !== 'chapter'}>${d && W ? this.chapterSheet() : nothing}</div>
+        <div class="sheet ${view === 'run' && this.landed ? 'on' : ''}" ?inert=${view !== 'run'}>${d && W && this.run ? this.runSheet(this.run) : nothing}</div>
       </section>`;
   }
 

@@ -75,7 +75,7 @@
 .platinum{--c:linear-gradient(135deg,#d6fff9 0%,#5fe3ff 40%,#a77bff 100%);--t:#7ff0ff}
 .note{background:var(--ink);color:#fff;text-align:center;font:400 15px/1 Anton,sans-serif;letter-spacing:.06em;padding:8px 0 10px}
 
-/* starting a run: a red then a black slab wipe across, the black one carrying the medal (or STUDY) */
+/* starting a run: a red then a black slab wipe across, the black one carrying the medal (or LESSONS) */
 .wipe{position:fixed;inset:0;z-index:60;pointer-events:none;visibility:hidden;overflow:hidden}
 .wipe i{position:absolute;inset:-10% -45%;transform:translateX(115%) skewX(-18deg);display:grid;place-items:center}
 .wipe i:first-child{background:var(--red)}
@@ -96,6 +96,10 @@
 @keyframes wfly{to{transform:var(--to)}}
 @keyframes wlit{to{fill:#fff}}
 .wipe.out .wmap g{transform:var(--to)}.wipe.out .wmap path.lit{fill:#fff}
+/* to the lessons: the word in yellow, and all of Indonesia lights up in the odds' yellow */
+.wipe.lessons{--t:var(--yel)}
+.wipe.lessons.in .wmap path.lit{animation-name:wlitodds}.wipe.lessons.out .wmap path.lit{fill:var(--odds)}
+@keyframes wlitodds{to{fill:var(--odds)}}
 /* and a road sign names it, like the signs of the game */
 .wsign{display:flex;align-items:center;gap:10px;background:#0f6b45;color:#fff;border:3px solid #fff;outline:3px solid #0f6b45;border-radius:7px;padding:6px 16px 7px 12px;box-shadow:0 8px 18px rgb(0 0 0/.5);transform:rotate(-2deg);
   font:800 clamp(24px,7.5vw,34px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}

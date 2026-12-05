@@ -16,12 +16,15 @@ import './ig-game';
 import type { IgGame, RunView } from './ig-game';
 import './ig-game-over';
 import './ig-lessons';
+import type { IgLessons } from './ig-lessons';
 import type { OverView } from './ig-game-over';
 import './ig-title';
 
 /** The slabs cover the screen, the name stamps in, the camera flies to where the run is and its
  * road sign goes up, then it holds a moment (see .wipe in title.css); the run starts no sooner. */
 const WIPE_MS = 1900;
+/** The same slabs for the lessons: the word stamps in over all of Indonesia lighting up, no road sign. */
+const LESSONS_WIPE_MS = 1500;
 
 /** The start screen's map: an SVG of this size, all of Indonesia first, then the run's island. */
 const WIPE_W = 400, WIPE_H = 300;
@@ -36,11 +39,13 @@ function fitInto([x0, y0, x1, y1]: readonly number[], fill: number): string {
 /** Root: owns the app state machine, the data and the player's choices. It renders the scenes from
  * the state and runs the app-level effects (loading the data, getting a run started). */
 export class IgApp extends LightElement {
-  static properties = { state: { state: true }, choices: { state: true }, wipeOut: { state: true } };
+  static properties = { state: { state: true }, choices: { state: true }, wipeOut: { state: true }, toLessons: { state: true } };
   declare state: App;
   declare choices: Choices;
   /** the slabs are sweeping off the first round, once, after the start */
   declare wipeOut: boolean;
+  /** the slabs are covering the title on the way to the lessons */
+  declare toLessons: boolean;
   private machine = new Machine();
   private world: World | null = null;
   private reader: HintReader | null = null;
@@ -53,6 +58,7 @@ export class IgApp extends LightElement {
     this.state = this.machine.state;
     this.choices = { island: null };
     this.wipeOut = false;
+    this.toLessons = false;
     this.machine.subscribe((s, prev) => this.changed(s, prev));
   }
 
@@ -79,7 +85,7 @@ export class IgApp extends LightElement {
     this.state = s;
     if (s.at === prev.at) return;
     const signal = this.effects.next();
-    if (prev.at === 'starting' && s.at === 'run') this.wipeOut = true;
+    if ((prev.at === 'starting' && s.at === 'run') || s.at === 'lessons') this.wipeOut = true;
     if (s.at === 'starting') effect(() => this.getReady(s.deck, signal));
   }
 
@@ -88,6 +94,16 @@ export class IgApp extends LightElement {
     await this.updateComplete;
     await Promise.all([this.game.prepare(deck, this.homeView(), signal), wait(WIPE_MS, signal)]);
     this.machine.send({ type: 'ready' });
+  }
+
+  /** Slabs in, the lessons' data loading meanwhile, then the lessons under the slabs sweeping off. */
+  private async openLessons() {
+    if (this.toLessons || this.state.at !== 'title') return;
+    this.toLessons = true;
+    const lessons = this.querySelector<IgLessons>('ig-lessons')!;
+    await Promise.all([wait(LESSONS_WIPE_MS), lessons.load().catch(() => {})]);
+    this.toLessons = false;
+    this.machine.send({ type: 'lessons' });
   }
 
   private setChoices(c: Partial<Choices>) {
@@ -110,8 +126,8 @@ export class IgApp extends LightElement {
 
   /** Where the run is: the map flies from all of Indonesia to the picked island, which lights up,
    * and a road sign names it. All of Indonesia stays whole and lights up entirely. */
-  private wipeMap(w: World) {
-    const island = this.choices.island, geo = w.geo;
+  private wipeMap(w: World, lessons = false) {
+    const island = lessons ? null : this.choices.island, geo = w.geo;
     const to = island ? fitInto(geo.bbox[island], .84) : fitInto(WHOLE, .9);
     return html`
       <svg class="wmap" viewBox="0 0 ${WIPE_W} ${WIPE_H}">
@@ -120,7 +136,7 @@ export class IgApp extends LightElement {
           ${Object.entries(geo.islands).map(([id, d]) => svg`<path class=${!island || id === island ? 'lit' : ''} d=${d}/>`)}
         </g>
       </svg>
-      <p class="wsign"><svg viewBox="0 0 30 30"><path d="M4 15h18M15 7l8 8-8 8"/></svg>${island ? w.islandName(island) : 'All Indonesia'}</p>`;
+      ${lessons ? null : html`<p class="wsign"><svg viewBox="0 0 30 30"><path d="M4 15h18M15 7l8 8-8 8"/></svg>${island ? w.islandName(island) : 'All Indonesia'}</p>`}`;
   }
 
   render() {
@@ -134,17 +150,17 @@ export class IgApp extends LightElement {
         ?active=${s.at === 'loading' || s.at === 'title' || s.at === 'starting'}
         @pick=${(e: CustomEvent<IslandId | null>) => this.setChoices({ island: e.detail })}
         @open-licenses=${() => send({ type: 'licenses', open: true })}
-        @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)} @study=${() => send({ type: 'lessons' })}></ig-title>
+        @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)} @study=${() => this.openLessons()}></ig-title>
       <ig-lessons .world=${w} ?active=${s.at === 'lessons'} @home=${() => send({ type: 'home' })}></ig-lessons>
       ${w ? html`<ig-game .world=${w} .outlines=${this.outlines} .run=${run} .send=${send}></ig-game>` : null}
       <ig-licenses ?open=${s.at === 'title' && s.licenses} @close=${() => send({ type: 'licenses', open: false })}></ig-licenses>
       <ig-game-over .world=${w} .outlines=${this.outlines} .over=${over} .send=${send}
         @again=${() => req && this.start(req)} @home=${() => send({ type: 'home' })}></ig-game-over>
-      <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.medal ?? ''}" aria-hidden="true"
+      <div class="wipe ${s.at === 'starting' || this.toLessons ? 'in' : this.wipeOut ? 'out' : ''} ${this.toLessons || s.at === 'lessons' ? 'lessons' : req?.medal ?? ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>
         <i></i><i><div class="wc">
-          <b>${MEDALS[req?.medal ?? 'gold'].name}</b>
-          ${w && req ? this.wipeMap(w) : null}
+          <b>${this.toLessons || s.at === 'lessons' ? 'Lessons' : MEDALS[req?.medal ?? 'gold'].name}</b>
+          ${w && (this.toLessons || s.at === 'lessons') ? this.wipeMap(w, true) : w && req ? this.wipeMap(w) : null}
         </div></i>
       </div>`;
   }

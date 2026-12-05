@@ -9,7 +9,7 @@ import { TitleMap } from './title-map';
 
 /** Title scene. The tag at the top left opens the island list (All Indonesia first); picking one
  * moves the camera there. The map can also be tapped (an island, or the picked one again for all)
- * and dragged. PLAY opens the medals in place; STUDY opens the lessons.
+ * and dragged. PLAY opens the medals in place; LESSONS opens the lessons (the button keeps the id study).
  * Events: pick (detail: island or null), open-licenses, start (detail: StartRequest), study. */
 export class IgTitle extends LightElement {
   static properties = {
@@ -103,7 +103,7 @@ export class IgTitle extends LightElement {
           <button class="slab mode play ${open ? 'sel' : ''}" id="play" ?disabled=${!ready} aria-expanded=${open}
             @click=${() => { this.panel = open ? 'none' : 'medals' }}><b>Play</b>${chevron}</button>
           ${fold(open, html`<div role="group" aria-label="Medal">${(['silver', 'gold', 'platinum'] as const).map(medal)}</div>`, 'choices')}
-          ${fold(!open, html`<button class="slab mode study" id="study" ?disabled=${!ready} @click=${() => this.emit('study')}><b>Study</b>${chevron}</button>`)}
+          ${fold(!open, html`<button class="slab mode study" id="study" ?disabled=${!ready} @click=${() => this.emit('study')}><b>Lessons</b>${chevron}</button>`)}
           ${!world || this.starting ? html`<p class="note" id="note">LOADING…</p>` : null}
         </div>
       </section>`;

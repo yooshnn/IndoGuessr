@@ -136,13 +136,13 @@ async def rounds(p, dist, w, h, shots):
 
 
 async def lessons(p, dist, w, h, shots):
-    """STUDY opens the lessons: the list, a chapter, a lesson learned and answered all right, its
+    """LESSONS (#study) opens the lessons: the list, a chapter, a lesson learned and answered all right, its
     pips, then home."""
     b, pg, errors = await open_site(p, dist, w, h)
     problems = []
     L = "document.querySelector('ig-lessons')"
     await pg.click('#study')
-    await pg.wait_for_selector('#lessons .crow')
+    await pg.wait_for_selector('#lessons:not([hidden]) .clist.on')   # after the slabs and the camera's arrival
     await pg.wait_for_timeout(1200)
     if await pg.locator('#lessons .crow').count() != 20:
         problems.append(f"{await pg.locator('#lessons .crow').count()} chapters listed, not 20")

@@ -12,7 +12,8 @@ Play: https://yooshnn.github.io/indoguessr/
   GeoGuessr Explorer medal on a map our size), Platinum none (anything outside costs). Every 10x farther costs
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
-- **Study** is lessons: 20 chapters, 67 lessons of up to four words each, grouped by island. The list
+- **Lessons** (the title's second button) open over slabs like a run starts: the word stamps in over all of
+  Indonesia lighting up, then the camera flies to the first chapter as the list rises. 20 chapters, 67 lessons of up to four words each, grouped by island. The list
   shows on a map strip what the chosen chapter covers; a chapter shows its lessons as a road over its area
   and the chosen lesson's words below (tap one to shade where it points). A lesson teaches each word on
   the map: its real names where they really are (dots, and a few as small signs), with how likely each
