@@ -185,7 +185,7 @@ export class MapView {
     return this.animateTo(this.fit([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]), 550, signal);
   }
 
-  /** Shades regions by how likely each is, given a meta's spread (% per region): the share itself
+  /** Shades regions (yellow, the truth's colour) by how likely each is, given a meta's spread (% per region): the share itself
    * sets the shade, the same scale everywhere (50% and up is full), colour only, no numbers. The
    * meta's own group is outlined. Leaves the camera where it is; the caller zooms if it wants to. */
   shade(dist: Record<RegionId, number>, group: RegionId[]): SVGPathElement[] {

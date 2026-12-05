@@ -22,9 +22,10 @@ Play: https://yooshnn.github.io/indoguessr/
   camera moves to the pick. The start screen names it too: after the medal stamps in, the camera
   flies from all of Indonesia to the island, which lights up, and a road sign names it. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
 
-Colour on the map means the same everywhere: yellow is the truth (the answer, its area, what was
-right), red is the player (the pin, what was lost), green is what signs suggest (how likely each region
-is, darker = likelier), white is what is picked. The red outlines are just the coastline.
+Colour on the map means the same everywhere: yellow is the truth and how close to it (the answer and
+its area in full, with a dark edge; how likely each region is given the signs, from pale to strong
+yellow), red is the player (the pin, what was lost), white is what is picked. The red outlines are just
+the coastline; green is only the signs themselves.
 
 ## How it runs
 
