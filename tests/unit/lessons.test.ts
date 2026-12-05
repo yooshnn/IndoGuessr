@@ -40,10 +40,19 @@ describe('lessons', () => {
     }
   });
 
-  it('learning names are not asked', () => {
+  it('learns by three different names, and asks no name twice', () => {
+    for (const l of all) {
+      for (const ex of l.examples) expect(new Set(ex.map(p => p[2])).size).toBe(ex.length);
+      expect(new Set(l.asks.map(a => a.answer[2])).size).toBe(l.asks.length);
+    }
+  });
+
+  it('asks names not learned by, where the word has enough of them', () => {
+    let asked = 0, learned = 0;
     for (const l of all) {
       const seen = new Set(l.examples.flat().map(p => p[2]));
-      for (const a of l.asks) expect(seen.has(a.answer[2])).toBe(false);
+      for (const a of l.asks) { asked++; if (seen.has(a.answer[2])) learned++ }
     }
+    expect(learned / asked).toBeLessThan(.08);   // about 5%: words that are whole names (Kepatihan)
   });
 });

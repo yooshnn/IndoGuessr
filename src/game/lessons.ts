@@ -92,7 +92,7 @@ const shuffle = <T>(rng: Rng, a: T[]): T[] => {
 };
 
 /** Builds a lesson. Each word gets two questions (one in a final). The answer is a real name from the
- * lesson's area with the word, not one of the names it was learned by. The three wrong options are real
+ * lesson's area with the word, one it was not learned by when there is one. The three wrong options are real
  * names with none of the lesson's words from outside its area: one from its own island when there is
  * one, two from anywhere; each from a different region, and no more than 5 letters longer or shorter
  * than the answer, so length gives nothing away. For a village word the options carry their labels. */
@@ -100,16 +100,20 @@ export function makeLesson(data: Lessons, chapter: number, index: number, rng: R
   const c = data.chapters[chapter], final = index === c.lessons.length;
   const words = final ? c.lessons.flat() : c.lessons[index];
   const home = new Set(words.flatMap(area)), islands = new Set<IslandId>([...home].map(r => data.regionIsland[r]));
-  const examples = words.map(w => [...w.pts].sort((a, b) => +home.has(b[3]) - +home.has(a[3])).slice(0, 3));
+  // three different names to learn each word by, from its area first
+  const distinct = (ps: NamePoint[]) => ps.filter((p, i) => ps.findIndex(q => q[2] === p[2]) === i);
+  const examples = words.map(w => distinct([...w.pts].sort((a, b) => +home.has(b[3]) - +home.has(a[3]))).slice(0, 3));
   const rxs = words.flatMap(w => w.rx.map(x => new RegExp(x)));
   const clean = (n: string) => !rxs.some(x => x.test(n.toUpperCase()));
   const pool: NamePoint[] = [], seen = new Set<string>();
   for (const cc of data.chapters) for (const w of cc.lessons.flat()) for (const p of w.pts)
     if (!home.has(p[3]) && !seen.has(p[2]) && clean(p[2])) { seen.add(p[2]); pool.push(p) }
   const asks: Ask[] = [];
-  const learned = new Set(examples.flat().map(p => p[2]));
+  // answers: names not learned by first (some words are whole names, Kepatihan, and then a learned
+  // name can come back), and never the same name twice in a lesson
+  const learned = new Set(examples.flat().map(p => p[2])), asked = new Set<string>();
   words.forEach(w => {
-    const own = shuffle(rng, w.pts.filter(p => home.has(p[3]) && !learned.has(p[2])));
+    const own = distinct(shuffle(rng, w.pts.filter(p => home.has(p[3]) && !asked.has(p[2])))).sort((a, b) => +learned.has(a[2]) - +learned.has(b[2]));
     for (let t = 0; t < (final ? 1 : 2) && t < own.length; t++) {
       const answer = own[t], len = answer[2].length;
       const fits = (p: NamePoint) => Math.abs(p[2].length - len) <= 5 && (!w.unit || (p[5] !== 'Kec.' && p[5] !== w.text));
@@ -117,7 +121,7 @@ export function makeLesson(data: Lessons, chapter: number, index: number, rng: R
       const near = mixed.find(p => fits(p) && islands.has(data.regionIsland[p[3]]));
       if (near) by.set(near[3], near);
       for (const p of mixed) { if (by.size >= 3) break; if (fits(p) && !by.has(p[3])) by.set(p[3], p) }
-      if (by.size === 3) asks.push({ word: w, answer, options: shuffle(rng, [answer, ...by.values()]) });
+      if (by.size === 3) { asked.add(answer[2]); asks.push({ word: w, answer, options: shuffle(rng, [answer, ...by.values()]) }) }
     }
   });
   shuffle(rng, asks);
