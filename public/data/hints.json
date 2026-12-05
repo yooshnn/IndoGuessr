@@ -60,6 +60,21 @@
      "text": "Pardomuan",
      "ko": "만나는 곳",
      "rx": "(?:^|[\\s-])PARDOMUAN\\b"
+    },
+    {
+     "text": "Janji",
+     "ko": "약속",
+     "rx": "(?:^|[\\s-])JANJI\\b"
+    },
+    {
+     "text": "Pagaran",
+     "ko": "마을",
+     "rx": "(?:^|[\\s-])PAGARAN\\b"
+    },
+    {
+     "text": "Onan",
+     "ko": "장터",
+     "rx": "(?:^|[\\s-])ONAN\\b"
     }
    ],
    "regions": [
@@ -67,7 +82,7 @@
    ],
    "pct": 99,
    "tier": "strong",
-   "names": 267
+   "names": 333
   },
   {
    "id": "karo",
@@ -82,31 +97,46 @@
      "text": "Bah",
      "ko": "물",
      "rx": "(?:^|[\\s-])BAH\\b"
+    },
+    {
+     "text": "Namo",
+     "ko": "깊은 웅덩이",
+     "rx": "(?:^|[\\s-])NAMO\\b"
     }
    ],
    "regions": [
     "sumut"
    ],
-   "pct": 95,
+   "pct": 96,
    "tier": "strong",
-   "names": 55
+   "names": 76
   },
   {
    "id": "nias",
    "lang": "니아스어",
    "words": [
     {
-     "text": "Hili-",
-     "ko": "언덕 (Hilir 제외)",
-     "rx": "^HILI(?!R)"
+     "text": "Hili",
+     "ko": "언덕 (Hilir·Hilia·Hilie 제외)",
+     "rx": "HILI(?![RAE])"
+    },
+    {
+     "text": "Ono-",
+     "ko": "자손",
+     "rx": "(?:^|[\\s-])ONO(?=[A-Z])"
+    },
+    {
+     "text": "Bawo-",
+     "ko": "언덕",
+     "rx": "(?:^|[\\s-])BAWO"
     }
    ],
    "regions": [
     "sumut"
    ],
-   "pct": 98,
+   "pct": 99,
    "tier": "strong",
-   "names": 124
+   "names": 216
   },
   {
    "id": "aceh",
@@ -151,6 +181,71 @@
      "text": "Meunasah",
      "ko": "마을 기도소",
      "rx": "(?:^|[\\s-])MEUNASAH\\b"
+    },
+    {
+     "text": "Keude",
+     "ko": "시장",
+     "rx": "(?:^|[\\s-])KEUDE\\b"
+    },
+    {
+     "text": "Teungoh",
+     "ko": "가운데",
+     "rx": "(?:^|[\\s-])TEUNGOH\\b"
+    },
+    {
+     "text": "Rayeuk",
+     "ko": "큰",
+     "rx": "(?:^|[\\s-])RAYEUK\\b"
+    },
+    {
+     "text": "Baro",
+     "ko": "새",
+     "rx": "(?:^|[\\s-])BARO\\b"
+    },
+    {
+     "text": "Baroh",
+     "ko": "해안 쪽",
+     "rx": "(?:^|[\\s-])BAROH\\b"
+    },
+    {
+     "text": "Tunong",
+     "ko": "내륙 쪽",
+     "rx": "(?:^|[\\s-])TUNONG\\b"
+    },
+    {
+     "text": "Teupin",
+     "ko": "나루",
+     "rx": "(?:^|[\\s-])TEUPIN\\b"
+    },
+    {
+     "text": "Ie",
+     "ko": "물",
+     "rx": "(?:^|[\\s-])IE\\b"
+    },
+    {
+     "text": "Lhee",
+     "ko": "3",
+     "rx": "(?:^|[\\s-])LHEE\\b"
+    },
+    {
+     "text": "Drien",
+     "ko": "두리안",
+     "rx": "(?:^|[\\s-])DRIEN\\b"
+    },
+    {
+     "text": "Tanoh",
+     "ko": "땅",
+     "rx": "(?:^|[\\s-])TANOH\\b"
+    },
+    {
+     "text": "Buloh",
+     "ko": "대나무",
+     "rx": "(?:^|[\\s-])BULOH\\b"
+    },
+    {
+     "text": "Ujong",
+     "ko": "끝",
+     "rx": "(?:^|[\\s-])UJONG\\b"
     }
    ],
    "regions": [
@@ -158,7 +253,7 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 247
+   "names": 326
   },
   {
    "id": "minang",
@@ -312,15 +407,25 @@
      "text": "Gedung",
      "ko": "건물·궁",
      "rx": "(?:^|[\\s-])GEDUNG\\b"
+    },
+    {
+     "text": "Balak",
+     "ko": "큰",
+     "rx": "(?:^|[\\s-])BALAK\\b"
+    },
+    {
+     "text": "Lunik",
+     "ko": "작은",
+     "rx": "(?:^|[\\s-])LUNIK\\b"
     }
    ],
    "regions": [
     "lampung",
     "bengkulu"
    ],
-   "pct": 85,
+   "pct": 86,
    "tier": "strong",
-   "names": 147
+   "names": 162
   },
   {
    "id": "ci",
@@ -414,36 +519,36 @@
     {
      "text": "Suko-",
      "ko": "기쁨",
-     "rx": "(?:^|[\\s-])SUKO"
+     "rx": "(?:^|[\\s-])SUKO(?=[A-Z])"
     },
     {
      "text": "Wono-",
      "ko": "숲",
-     "rx": "(?:^|[\\s-])WONO"
+     "rx": "(?:^|[\\s-])WONO(?=[A-Z])"
     },
     {
      "text": "Mojo-",
      "ko": "마자나무 열매",
-     "rx": "(?:^|[\\s-])MOJO"
+     "rx": "(?:^|[\\s-])MOJO(?=[A-Z])"
     },
     {
      "text": "Purwo-",
      "ko": "처음",
-     "rx": "(?:^|[\\s-])PURWO"
+     "rx": "(?:^|[\\s-])PURWO(?=[A-Z])"
     },
     {
      "text": "-rejo · -harjo",
-     "ko": "번영",
-     "rx": "(REJO|HARJO)\\b"
+     "ko": "번영 (붙여 쓴 것만)",
+     "rx": "(?<=[A-Z])(REJO|HARJO)\\b"
     }
    ],
    "regions": [
     "jatim",
     "jateng"
    ],
-   "pct": 66,
+   "pct": 77,
    "tier": "weak",
-   "names": 2113
+   "names": 1791
   },
   {
    "id": "kali",
@@ -509,6 +614,41 @@
      "text": "Kauh",
      "ko": "서",
      "rx": "(?:^|[\\s-])KAUH\\b"
+    },
+    {
+     "text": "Klod",
+     "ko": "바다 쪽",
+     "rx": "(?:^|[\\s-])KLOD\\b"
+    },
+    {
+     "text": "Delod",
+     "ko": "바다 쪽",
+     "rx": "(?:^|[\\s-])DELOD\\b"
+    },
+    {
+     "text": "Dauh",
+     "ko": "서쪽",
+     "rx": "(?:^|[\\s-])DAUH\\b"
+    },
+    {
+     "text": "Dangin",
+     "ko": "동쪽",
+     "rx": "(?:^|[\\s-])DANGIN\\b"
+    },
+    {
+     "text": "Dajan",
+     "ko": "산 쪽",
+     "rx": "(?:^|[\\s-])DAJAN\\b"
+    },
+    {
+     "text": "Tukad",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])TUKAD"
+    },
+    {
+     "text": "Yeh",
+     "ko": "물",
+     "rx": "(?:^|[\\s-])YEH\\b"
     }
    ],
    "regions": [
@@ -516,7 +656,7 @@
    ],
    "pct": 100,
    "tier": "strong",
-   "names": 41
+   "names": 65
   },
   {
    "id": "sasak",
@@ -531,15 +671,29 @@
      "text": "Lendang",
      "ko": "들판",
      "rx": "(?:^|[\\s-])LENDANG\\b"
+    },
+    {
+     "text": "Tanak",
+     "ko": "땅",
+     "rx": "(?:^|[\\s-])TANAK\\b"
+    },
+    {
+     "text": "Montong",
+     "ko": "언덕",
+     "rx": "(?:^|[\\s-])MONTONG"
+    },
+    {
+     "text": "Bagik",
+     "ko": "(뜻 미확인)",
+     "rx": "(?:^|[\\s-])BAGIK"
     }
    ],
    "regions": [
-    "lombok",
-    "sumbawa"
+    "lombok"
    ],
-   "pct": 98,
+   "pct": 91,
    "tier": "strong",
-   "names": 17
+   "names": 46
   },
   {
    "id": "golo",
@@ -720,16 +874,26 @@
      "text": "Anjir",
      "ko": "운하",
      "rx": "(?:^|[\\s-])ANJIR\\b"
+    },
+    {
+     "text": "Tatah",
+     "ko": "수로",
+     "rx": "(?:^|[\\s-])TATAH\\b"
+    },
+    {
+     "text": "Antasan",
+     "ko": "운하",
+     "rx": "(?:^|[\\s-])ANTASAN\\b"
     }
    ],
    "regions": [
-    "kalteng",
     "kalsel",
+    "kalteng",
     "kaltim"
    ],
-   "pct": 89,
+   "pct": 91,
    "tier": "strong",
-   "names": 36
+   "names": 52
   },
   {
    "id": "bonto",
@@ -770,9 +934,9 @@
    "lang": "부기스·마카사르·만다르어",
    "words": [
     {
-     "text": "cc · bb · pp · kk · tt",
+     "text": "cc · bb · pp · kk · tt · nn · mm · ngng",
      "ko": "겹자음 (단어 안)",
-     "rx": "(?<=[A-Z])(CC|BB|PP|KK|TT)"
+     "rx": "(?<=[A-Z])(CC|BB|PP|KK|TT|NN|MM|NGNG)"
     }
    ],
    "regions": [
@@ -781,7 +945,7 @@
    ],
    "pct": 87,
    "tier": "strong",
-   "names": 446
+   "names": 557
   },
   {
    "id": "tanete",
@@ -996,6 +1160,16 @@
      "text": "Ake",
      "ko": "물",
      "rx": "(?:^|[\\s-])AKE"
+    },
+    {
+     "text": "Gam-",
+     "ko": "마을·나라 (Gam 뒤 모음·b·p 제외)",
+     "rx": "(?:^|[\\s-])GAM(?![AEIOUBP])"
+    },
+    {
+     "text": "Soa",
+     "ko": "마을 구역 (Soak·Soal 제외)",
+     "rx": "(?:^|[\\s-])SOA(?![KL])"
     }
    ],
    "regions": [
@@ -1003,7 +1177,7 @@
    ],
    "pct": 98,
    "tier": "strong",
-   "names": 21
+   "names": 49
   },
   {
    "id": "wee",
@@ -1030,14 +1204,19 @@
      "text": "Lewo",
      "ko": "마을",
      "rx": "(?:^|[\\s-])LEWO"
+    },
+    {
+     "text": "Ile",
+     "ko": "산",
+     "rx": "(?:^|[\\s-])ILE"
     }
    ],
    "regions": [
     "flores"
    ],
-   "pct": 89,
+   "pct": 92,
    "tier": "strong",
-   "names": 22
+   "names": 29
   },
   {
    "id": "prenasal",
@@ -1067,6 +1246,974 @@
    "pct": 88,
    "tier": "strong",
    "names": 104
+  },
+  {
+   "id": "banjar",
+   "lang": "반자르어",
+   "words": [
+    {
+     "text": "Hanyar",
+     "ko": "새로운",
+     "rx": "(?:^|[\\s-])HANYAR\\b"
+    },
+    {
+     "text": "Guntung",
+     "ko": "샛강",
+     "rx": "(?:^|[\\s-])GUNTUNG\\b"
+    },
+    {
+     "text": "Lok",
+     "ko": "만",
+     "rx": "(?:^|[\\s-])LOK\\b"
+    },
+    {
+     "text": "Murung",
+     "ko": "강굽이 곶",
+     "rx": "(?:^|[\\s-])MURUNG\\b"
+    }
+   ],
+   "regions": [
+    "kalsel",
+    "kaltim"
+   ],
+   "pct": 88,
+   "tier": "strong",
+   "names": 56
+  },
+  {
+   "id": "ngaju",
+   "lang": "응아주 다약어",
+   "words": [
+    {
+     "text": "Tewang",
+     "ko": "응아주 지명 말",
+     "rx": "(?:^|[\\s-])TEWANG\\b"
+    },
+    {
+     "text": "Natai",
+     "ko": "응아주 지명 말",
+     "rx": "(?:^|[\\s-])NATAI\\b"
+    },
+    {
+     "text": "Dirung",
+     "ko": "응아주 지명 말",
+     "rx": "(?:^|[\\s-])DIRUNG\\b"
+    },
+    {
+     "text": "Hurung",
+     "ko": "응아주 지명 말",
+     "rx": "(?:^|[\\s-])HURUNG\\b"
+    },
+    {
+     "text": "Kereng",
+     "ko": "응아주 지명 말",
+     "rx": "(?:^|[\\s-])KERENG\\b"
+    }
+   ],
+   "regions": [
+    "kalteng"
+   ],
+   "pct": 96,
+   "tier": "strong",
+   "names": 35
+  },
+  {
+   "id": "dayak_q",
+   "lang": "브누아크·툰중·파세르어 소리",
+   "words": [
+    {
+     "text": "-q",
+     "ko": "끝소리 q (성문 폐쇄음)",
+     "rx": "Q\\b"
+    }
+   ],
+   "regions": [
+    "kaltim"
+   ],
+   "pct": 89,
+   "tier": "strong",
+   "names": 42
+  },
+  {
+   "id": "kutai",
+   "lang": "쿠타이 말레이어",
+   "words": [
+    {
+     "text": "Loa",
+     "ko": "쿠타이 지명 말",
+     "rx": "(?:^|[\\s-])LOA\\b"
+    },
+    {
+     "text": "Tepian",
+     "ko": "강가 나루터",
+     "rx": "(?:^|[\\s-])TEPIAN\\b"
+    },
+    {
+     "text": "Rapak",
+     "ko": "쿠타이 지명 말",
+     "rx": "(?:^|[\\s-])RAPAK\\b"
+    }
+   ],
+   "regions": [
+    "kaltim"
+   ],
+   "pct": 96,
+   "tier": "strong",
+   "names": 30
+  },
+  {
+   "id": "kalbar_dayak",
+   "lang": "서칼리만탄 다약어",
+   "words": [
+    {
+     "text": "Tapang",
+     "ko": "나무 이름",
+     "rx": "(?:^|[\\s-])TAPANG\\b"
+    },
+    {
+     "text": "Landau",
+     "ko": "서칼리만탄 지명 말",
+     "rx": "(?:^|[\\s-])LANDAU\\b"
+    },
+    {
+     "text": "Tembawang",
+     "ko": "옛 마을 숲밭",
+     "rx": "(?:^|[\\s-])TEMBAWANG\\b"
+    },
+    {
+     "text": "Mungguk",
+     "ko": "서칼리만탄 지명 말",
+     "rx": "(?:^|[\\s-])MUNGGUK\\b"
+    }
+   ],
+   "regions": [
+    "kalbar"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 28
+  },
+  {
+   "id": "iban_en",
+   "lang": "이반계 다약어",
+   "words": [
+    {
+     "text": "Engk- · Ent-",
+     "ko": "첫소리",
+     "rx": "(?:^|[\\s-])(ENGK|ENT)"
+    }
+   ],
+   "regions": [
+    "kalbar"
+   ],
+   "pct": 89,
+   "tier": "strong",
+   "names": 21
+  },
+  {
+   "id": "sumbawa",
+   "lang": "숨바와·비마어",
+   "words": [
+    {
+     "text": "Brang",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])BRANG\\b"
+    },
+    {
+     "text": "Ai",
+     "ko": "물",
+     "rx": "(?:^|[\\s-])AI\\b"
+    },
+    {
+     "text": "Olat",
+     "ko": "산",
+     "rx": "(?:^|[\\s-])OLAT\\b"
+    },
+    {
+     "text": "Nae",
+     "ko": "큰",
+     "rx": "(?:^|[\\s-])NAE\\b"
+    },
+    {
+     "text": "Oi",
+     "ko": "물 (Oin- 제외)",
+     "rx": "(?:^|[\\s-])OI(?:\\b|(?!N)(?=[A-Z]))"
+    },
+    {
+     "text": "Sori",
+     "ko": "강 (Sorik 제외)",
+     "rx": "(?:^|[\\s-])SORI(?!K)"
+    },
+    {
+     "text": "-bou",
+     "ko": "새로운 (끝에 붙음)",
+     "rx": "BOU\\b"
+    },
+    {
+     "text": "Rasa",
+     "ko": "마을 (Rasau·Rasan 제외)",
+     "rx": "(?:^|[\\s-])RASA(?![UN])"
+    },
+    {
+     "text": "Wadu",
+     "ko": "돌 (Waduk·Wadung 제외)",
+     "rx": "(?:^|[\\s-])WADU(?![KN])"
+    }
+   ],
+   "regions": [
+    "sumbawa"
+   ],
+   "pct": 93,
+   "tier": "strong",
+   "names": 50
+  },
+  {
+   "id": "manggarai",
+   "lang": "망가라이어",
+   "words": [
+    {
+     "text": "Satar",
+     "ko": "평지 (뜻 미확인)",
+     "rx": "(?:^|[\\s-])SATAR\\b"
+    },
+    {
+     "text": "Poco",
+     "ko": "산",
+     "rx": "(?:^|[\\s-])POCO\\b"
+    },
+    {
+     "text": "Pong",
+     "ko": "(뜻 미확인)",
+     "rx": "(?:^|[\\s-])PONG\\b"
+    },
+    {
+     "text": "Rana",
+     "ko": "호수",
+     "rx": "(?:^|[\\s-])RANA\\b"
+    },
+    {
+     "text": "Mese",
+     "ko": "큰",
+     "rx": "(?:^|[\\s-])MESE\\b"
+    },
+    {
+     "text": "Beo",
+     "ko": "마을",
+     "rx": "(?:^|[\\s-])BEO\\b"
+    },
+    {
+     "text": "Cunca",
+     "ko": "폭포 (뜻 미확인)",
+     "rx": "(?:^|[\\s-])CUNCA"
+    }
+   ],
+   "regions": [
+    "flores"
+   ],
+   "pct": 99,
+   "tier": "strong",
+   "names": 51
+  },
+  {
+   "id": "dawan",
+   "lang": "다완어 (티모르)",
+   "words": [
+    {
+     "text": "Noe-",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])NOE"
+    },
+    {
+     "text": "Nai-",
+     "ko": "주인·존칭 (붙여 쓴 것)",
+     "rx": "(?:^|[\\s-])NAI(?=[A-Z])"
+    },
+    {
+     "text": "Nifu-",
+     "ko": "호수 (뜻 미확인)",
+     "rx": "(?:^|[\\s-])NIFU"
+    },
+    {
+     "text": "Nun-",
+     "ko": "(뜻 미확인; 자음 B·H·K·M·S 앞)",
+     "rx": "(?:^|[\\s-])NUN(?=[BHKMS])"
+    },
+    {
+     "text": "Hau-",
+     "ko": "나무 (뜻 미확인; Haur 제외)",
+     "rx": "(?:^|[\\s-])HAU(?=[BKLMNT])"
+    }
+   ],
+   "regions": [
+    "timor"
+   ],
+   "pct": 97,
+   "tier": "strong",
+   "names": 65
+  },
+  {
+   "id": "sumba",
+   "lang": "숨바어",
+   "words": [
+    {
+     "text": "Prai",
+     "ko": "마을",
+     "rx": "(?:^|[\\s-])PRAI"
+    },
+    {
+     "text": "Wano",
+     "ko": "마을 (Wanogara·Wanoja 제외)",
+     "rx": "(?:^|[\\s-])WANO(?![GJ])"
+    },
+    {
+     "text": "Loko",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])LOKO\\b"
+    },
+    {
+     "text": "Luku",
+     "ko": "강",
+     "rx": "(?:^|[\\s-])LUKU\\b"
+    },
+    {
+     "text": "Lete",
+     "ko": "언덕",
+     "rx": "(?:^|[\\s-])LETE\\b"
+    },
+    {
+     "text": "Umbu",
+     "ko": "남자 귀족 존칭",
+     "rx": "(?:^|[\\s-])UMBU\\b"
+    }
+   ],
+   "regions": [
+    "sumba"
+   ],
+   "pct": 94,
+   "tier": "strong",
+   "names": 42
+  },
+  {
+   "id": "sulteng_water",
+   "lang": "중부 술라웨시 여러 언어",
+   "words": [
+    {
+     "text": "Ogo-",
+     "ko": "물 (톨리톨리)",
+     "rx": "(?:^|[\\s-])OGO"
+    },
+    {
+     "text": "Ue- · Uwe-",
+     "ko": "물 (파모나·모리)",
+     "rx": "(?:^|[\\s-])(UE|UWE)"
+    },
+    {
+     "text": "Baho-",
+     "ko": "물 (붕쿠)",
+     "rx": "(?:^|[\\s-])BAHO"
+    },
+    {
+     "text": "Paisu-",
+     "ko": "물 (방가이)",
+     "rx": "(?:^|[\\s-])PAISU"
+    }
+   ],
+   "regions": [
+    "sulteng"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 69
+  },
+  {
+   "id": "gor_ilo",
+   "lang": "고론탈로·몽온도우어",
+   "words": [
+    {
+     "text": "Ilo- · Pilo- · Ino- · Pino-",
+     "ko": "과거형 접사 첫소리 (붙여 쓴 것만)",
+     "rx": "(?:^|[\\s-])P?(ILO|INO)(?=[A-Z])"
+    }
+   ],
+   "regions": [
+    "gorontalo",
+    "sulut"
+   ],
+   "pct": 90,
+   "tier": "strong",
+   "names": 57
+  },
+  {
+   "id": "gor_words",
+   "lang": "고론탈로어",
+   "words": [
+    {
+     "text": "Botu",
+     "ko": "돌 (Botuh·Botun 제외)",
+     "rx": "(?:^|[\\s-])BOTU(?![HN])"
+    },
+    {
+     "text": "Bongo",
+     "ko": "코코야자",
+     "rx": "(?:^|[\\s-])BONGO"
+    },
+    {
+     "text": "Huidu",
+     "ko": "산",
+     "rx": "(?:^|[\\s-])HUIDU"
+    },
+    {
+     "text": "Bulalo",
+     "ko": "호수",
+     "rx": "(?:^|[\\s-])BULALO"
+    }
+   ],
+   "regions": [
+    "gorontalo"
+   ],
+   "pct": 91,
+   "tier": "strong",
+   "names": 26
+  },
+  {
+   "id": "sulut_ow",
+   "lang": "미나하사·몽온도우 지명 철자",
+   "words": [
+    {
+     "text": "-ow · -ey",
+     "ko": "끝소리 철자 (Ci- 낱말 제외)",
+     "rx": "(?:^|[\\s-])(?!CI)[A-Z]*(OW|EY)\\b"
+    }
+   ],
+   "regions": [
+    "sulut"
+   ],
+   "pct": 87,
+   "tier": "strong",
+   "names": 34
+  },
+  {
+   "id": "minahasa",
+   "lang": "미나하사어",
+   "words": [
+    {
+     "text": "Wangko",
+     "ko": "큰",
+     "rx": "WANGKO"
+    },
+    {
+     "text": "Weru",
+     "ko": "새 (이름 맨 앞 제외)",
+     "rx": "[A-Z\\s]WERU\\b"
+    },
+    {
+     "text": "Amian",
+     "ko": "북",
+     "rx": "(?:^|[\\s-])AMIAN\\b"
+    }
+   ],
+   "regions": [
+    "sulut"
+   ],
+   "pct": 88,
+   "tier": "strong",
+   "names": 26
+  },
+  {
+   "id": "nr",
+   "lang": "마카사르·부기스어 소리",
+   "words": [
+    {
+     "text": "-nr-",
+     "ko": "모음 사이 n+r (-nrejo 제외)",
+     "rx": "(?<=[AEIOU])NR(?!EJO)(?=[AEIOU])"
+    }
+   ],
+   "regions": [
+    "sulsel"
+   ],
+   "pct": 86,
+   "tier": "strong",
+   "names": 138
+  },
+  {
+   "id": "bugis_e",
+   "lang": "부기스어",
+   "words": [
+    {
+     "text": "-oe · -ie",
+     "ko": "정관사 -e (다섯 글자 이상 단어 끝)",
+     "rx": "[A-Z]{3,}(OE|IE)\\b"
+    }
+   ],
+   "regions": [
+    "sulsel",
+    "sultra"
+   ],
+   "pct": 87,
+   "tier": "strong",
+   "names": 108
+  },
+  {
+   "id": "bugis_ri",
+   "lang": "부기스어",
+   "words": [
+    {
+     "text": "Riaja · Rilau · Riase · Riawa · Riattang",
+     "ko": "방향어 (ri = ~에)",
+     "rx": "(?:^|[\\s-])RI(AJA|LAU|ASE|AWA|T?TENGNGA|ATTANG)\\b"
+    }
+   ],
+   "regions": [
+    "sulsel"
+   ],
+   "pct": 99,
+   "tier": "strong",
+   "names": 30
+  },
+  {
+   "id": "salu",
+   "lang": "토라자·마마사·카일리어",
+   "words": [
+    {
+     "text": "Salu-",
+     "ko": "강·개울 (Salun·Salut 제외)",
+     "rx": "(?:^|[\\s-])SALU(?![NT])"
+    }
+   ],
+   "regions": [
+    "sulbar",
+    "sulteng",
+    "sulsel"
+   ],
+   "pct": 89,
+   "tier": "strong",
+   "names": 47
+  },
+  {
+   "id": "glottal",
+   "lang": "토라자·마카사르·만다르어 소리",
+   "words": [
+    {
+     "text": "a'b · ka'do",
+     "ko": "' 뒤에 자음 (성문 폐쇄음)",
+     "rx": "[AEIOU]['`][B-DF-HJ-NP-TV-Z]"
+    }
+   ],
+   "regions": [
+    "sulsel",
+    "sulbar"
+   ],
+   "pct": 99,
+   "tier": "strong",
+   "names": 36
+  },
+  {
+   "id": "jawa_arah",
+   "lang": "자와·순다어",
+   "words": [
+    {
+     "text": "Kulon",
+     "ko": "서",
+     "rx": "(?:^|[\\s-])KULON\\b"
+    },
+    {
+     "text": "Wetan",
+     "ko": "동",
+     "rx": "(?:^|[\\s-])WETAN\\b"
+    },
+    {
+     "text": "Lor",
+     "ko": "북",
+     "rx": "(?:^|[\\s-])LOR\\b"
+    },
+    {
+     "text": "Kidul",
+     "ko": "남",
+     "rx": "(?:^|[\\s-])KIDUL\\b"
+    }
+   ],
+   "regions": [
+    "jatim",
+    "jateng",
+    "jabar"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 629
+  },
+  {
+   "id": "jawa_desa",
+   "lang": "자와어",
+   "words": [
+    {
+     "text": "Kauman",
+     "ko": "모스크 마을",
+     "rx": "(?:^|[\\s-])KAUMAN\\b"
+    },
+    {
+     "text": "Krajan",
+     "ko": "마을 중심",
+     "rx": "(?:^|[\\s-])KRAJAN\\b"
+    },
+    {
+     "text": "Kepatihan",
+     "ko": "파티 관저 마을",
+     "rx": "(?:^|[\\s-])KEPATIHAN\\b"
+    },
+    {
+     "text": "Wates",
+     "ko": "경계",
+     "rx": "(?:^|[\\s-])WATES\\b"
+    },
+    {
+     "text": "Jetis",
+     "ko": "마을 이름",
+     "rx": "(?:^|[\\s-])JETIS\\b"
+    },
+    {
+     "text": "Banaran",
+     "ko": "마을 이름",
+     "rx": "(?:^|[\\s-])BANARAN\\b"
+    },
+    {
+     "text": "Dawuhan",
+     "ko": "보·둑",
+     "rx": "(?:^|[\\s-])DAWUHAN\\b"
+    },
+    {
+     "text": "Babadan",
+     "ko": "개간지",
+     "rx": "(?:^|[\\s-])BABADAN\\b"
+    },
+    {
+     "text": "Gedangan",
+     "ko": "바나나 마을",
+     "rx": "(?:^|[\\s-])GEDANGAN\\b"
+    }
+   ],
+   "regions": [
+    "jatim",
+    "jateng",
+    "diy"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 163
+  },
+  {
+   "id": "jawa_cl",
+   "lang": "자와어",
+   "words": [
+    {
+     "text": "Gl- · Wr- · Jr- · Cl- · Jl-",
+     "ko": "자음+l·r 첫소리",
+     "rx": "(?:^|[\\s-])(GL|WR|JR|CL|JL)(?=[AEIOU])"
+    }
+   ],
+   "regions": [
+    "jatim",
+    "jateng"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 129
+  },
+  {
+   "id": "curah",
+   "lang": "동부 자와 지명",
+   "words": [
+    {
+     "text": "Curah",
+     "ko": "쏟아지는 물",
+     "rx": "(?:^|[\\s-])CURAH"
+    }
+   ],
+   "regions": [
+    "jatim"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 22
+  },
+  {
+   "id": "sunda2",
+   "lang": "순다어",
+   "words": [
+    {
+     "text": "Babakan",
+     "ko": "새 분촌",
+     "rx": "(?:^|[\\s-])BABAKAN"
+    },
+    {
+     "text": "Parakan",
+     "ko": "완만한 여울",
+     "rx": "(?:^|[\\s-])PARAKAN"
+    },
+    {
+     "text": "Bantar",
+     "ko": "평탄한 여울",
+     "rx": "(?:^|[\\s-])BANTAR"
+    },
+    {
+     "text": "Negla",
+     "ko": "탁 트인 곳",
+     "rx": "(?:^|[\\s-])NEGLA"
+    },
+    {
+     "text": "Pabuaran",
+     "ko": "마을 이름",
+     "rx": "(?:^|[\\s-])PABUARAN"
+    }
+   ],
+   "regions": [
+    "jabar",
+    "banten",
+    "jateng"
+   ],
+   "pct": 93,
+   "tier": "strong",
+   "names": 171
+  },
+  {
+   "id": "sunda_end",
+   "lang": "순다어",
+   "words": [
+    {
+     "text": "-manah · -luyu · -mekar",
+     "ko": "마음 · 어울림 · 피어남 (붙여 쓴 것만)",
+     "rx": "(?<=[A-Z])(MANAH|LUYU|MEKAR)\\b"
+    }
+   ],
+   "regions": [
+    "jabar",
+    "banten"
+   ],
+   "pct": 97,
+   "tier": "strong",
+   "names": 140
+  },
+  {
+   "id": "reja",
+   "lang": "반유마스·순다어",
+   "words": [
+    {
+     "text": "-reja",
+     "ko": "번영 (붙여 쓴 것만)",
+     "rx": "(?<=[A-Z])REJA\\b"
+    }
+   ],
+   "regions": [
+    "jateng",
+    "jabar"
+   ],
+   "pct": 95,
+   "tier": "strong",
+   "names": 51
+  },
+  {
+   "id": "udik",
+   "lang": "람풍·순다 지명",
+   "words": [
+    {
+     "text": "Udik",
+     "ko": "상류",
+     "rx": "(?:^|[\\s-])UDIK\\b"
+    }
+   ],
+   "regions": [
+    "lampung",
+    "jabar",
+    "banten"
+   ],
+   "pct": 100,
+   "tier": "strong",
+   "names": 28
+  },
+  {
+   "id": "mudik",
+   "lang": "미낭·잠비 말레이어",
+   "words": [
+    {
+     "text": "Mudik",
+     "ko": "상류 쪽",
+     "rx": "(?:^|[\\s-])MUDIK\\b"
+    },
+    {
+     "text": "Mudiak",
+     "ko": "상류 쪽",
+     "rx": "(?:^|[\\s-])MUDIAK\\b"
+    }
+   ],
+   "regions": [
+    "sumbar",
+    "jambi",
+    "bengkulu"
+   ],
+   "pct": 92,
+   "tier": "strong",
+   "names": 31
+  },
+  {
+   "id": "minang_o",
+   "lang": "미낭·잠비 말레이어",
+   "words": [
+    {
+     "text": "Muaro",
+     "ko": "강어귀",
+     "rx": "(?:^|[\\s-])MUARO\\b"
+    },
+    {
+     "text": "Tuo",
+     "ko": "옛",
+     "rx": "(?:^|[\\s-])TUO\\b"
+    },
+    {
+     "text": "Mudo",
+     "ko": "새",
+     "rx": "(?:^|[\\s-])MUDO\\b"
+    },
+    {
+     "text": "Duo",
+     "ko": "2",
+     "rx": "(?:^|[\\s-])DUO\\b"
+    },
+    {
+     "text": "Tigo",
+     "ko": "3",
+     "rx": "(?:^|[\\s-])TIGO\\b"
+    },
+    {
+     "text": "Ampek",
+     "ko": "4",
+     "rx": "(?:^|[\\s-])AMPEK\\b"
+    },
+    {
+     "text": "Limo",
+     "ko": "5",
+     "rx": "(?:^|[\\s-])LIMO\\b"
+    },
+    {
+     "text": "Anam",
+     "ko": "6",
+     "rx": "(?:^|[\\s-])ANAM\\b"
+    },
+    {
+     "text": "Tujuah",
+     "ko": "7",
+     "rx": "(?:^|[\\s-])TUJUAH\\b"
+    },
+    {
+     "text": "Salapan",
+     "ko": "8",
+     "rx": "(?:^|[\\s-])SALAPAN\\b"
+    },
+    {
+     "text": "Nan",
+     "ko": "~인 (관계사)",
+     "rx": "(?:^|[\\s-])NAN\\b"
+    }
+   ],
+   "regions": [
+    "sumbar",
+    "jambi"
+   ],
+   "pct": 91,
+   "tier": "strong",
+   "names": 113
+  },
+  {
+   "id": "taba",
+   "lang": "븡쿨루·남수마트라 고지대어",
+   "words": [
+    {
+     "text": "Taba",
+     "ko": "마을",
+     "rx": "(?:^|[\\s-])TABA\\b"
+    },
+    {
+     "text": "Tebat",
+     "ko": "둑·양어 못",
+     "rx": "(?:^|[\\s-])TEBAT\\b"
+    },
+    {
+     "text": "Keban",
+     "ko": "마을 이름",
+     "rx": "(?:^|[\\s-])KEBAN\\b"
+    },
+    {
+     "text": "Bingin",
+     "ko": "반얀나무",
+     "rx": "(?:^|[\\s-])BINGIN\\b"
+    }
+   ],
+   "regions": [
+    "bengkulu",
+    "sumsel",
+    "sumbar"
+   ],
+   "pct": 91,
+   "tier": "strong",
+   "names": 81
+  },
+  {
+   "id": "riau_bagan",
+   "lang": "리아우 말레이어",
+   "words": [
+    {
+     "text": "Bagan",
+     "ko": "어로 기지",
+     "rx": "(?:^|[\\s-])BAGAN\\b"
+    },
+    {
+     "text": "Sialang",
+     "ko": "꿀벌 나무",
+     "rx": "(?:^|[\\s-])SIALANG\\b"
+    }
+   ],
+   "regions": [
+    "riau",
+    "jambi",
+    "sumut"
+   ],
+   "pct": 89,
+   "tier": "strong",
+   "names": 83
+  },
+  {
+   "id": "batak_par",
+   "lang": "바탁어",
+   "words": [
+    {
+     "text": "Par-",
+     "ko": "접두사 (자음 앞)",
+     "rx": "(?:^|[\\s-])PAR(?=[BCDFGHJKLMNPSTW])"
+    }
+   ],
+   "regions": [
+    "sumut"
+   ],
+   "pct": 88,
+   "tier": "strong",
+   "names": 145
+  },
+  {
+   "id": "pakpak",
+   "lang": "팍팍·싱킬어",
+   "words": [
+    {
+     "text": "Lae",
+     "ko": "물·강 (뒤에 이름이 이어질 때)",
+     "rx": "(?:^|[\\s-])LAE\\s"
+    }
+   ],
+   "regions": [
+    "aceh",
+    "sumut"
+   ],
+   "pct": 96,
+   "tier": "strong",
+   "names": 29
   },
   {
    "id": "w_air",

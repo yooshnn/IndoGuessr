@@ -193,7 +193,8 @@ python3 tools/build.py --sources SOURCES
 ```
 
 `tools/reference.py` holds the hand-kept tables (regions, provinces, religion, village words);
-`tools/hints.py` holds the pattern list. Types in `src/data/types.ts` follow the files they write.
+`tools/hints.py` holds the pattern list. `tools/score_pattern.py REGEX` scores a candidate the same way;
+`research/metas/` has the second round of mining, with what was rejected and why. Types in `src/data/types.ts` follow the files they write.
 
 ## Data and licenses
 

@@ -31,29 +31,42 @@ def stem(text, ko, rx):                  # written joined to what follows: "Ciba
 PATTERNS = [  # id, language, words
     ('batak', '바탁어', [word('Aek', '물'), word('Dolok', '산'), word('Huta', '마을'), word('Lumban', '마을')]),
     ('batak2', '바탁어', [word('Julu', '위쪽'), word('Jae', '아래쪽'), word('Nauli', '아름다운'),
-                         word('Tonga', '가운데'), word('Pardomuan', '만나는 곳')]),
-    ('karo', '카로·시말룽운어', [word('Lau', '물'), word('Bah', '물')]),
-    ('nias', '니아스어', [('Hili-', '언덕 (Hilir 제외)', r'^HILI(?!R)')]),
+                         word('Tonga', '가운데'), word('Pardomuan', '만나는 곳'),
+                         word('Janji', '약속'), word('Pagaran', '마을'), word('Onan', '장터')]),
+    ('karo', '카로·시말룽운어', [word('Lau', '물'), word('Bah', '물'), word('Namo', '깊은 웅덩이')]),
+    ('nias', '니아스어', [('Hili', '언덕 (Hilir·Hilia·Hilie 제외)', r'HILI(?![RAE])'),
+                        stem('Ono-', '자손', r'ONO(?=[A-Z])'), stem('Bawo-', '언덕', r'BAWO')]),
     ('aceh', '아체어', [word('Alue', '개울'), word('Blang', '들판'), word('Buket', '언덕'), word('Seuneubok', '개간지'),
-                      word('Lhok', '만·깊은 곳'), word('Krueng', '강'), word('Cot', '언덕'), word('Meunasah', '마을 기도소')]),
+                      word('Lhok', '만·깊은 곳'), word('Krueng', '강'), word('Cot', '언덕'), word('Meunasah', '마을 기도소'),
+                      word('Keude', '시장'), word('Teungoh', '가운데'), word('Rayeuk', '큰'), word('Baro', '새'),
+                      word('Baroh', '해안 쪽'), word('Tunong', '내륙 쪽'), word('Teupin', '나루'), word('Ie', '물'),
+                      word('Lhee', '3'), word('Drien', '두리안'), word('Tanoh', '땅'), word('Buloh', '대나무'),
+                      word('Ujong', '끝')]),
     ('minang', '미낭어', [word('Koto', '마을'), word('Gadang', '큰'), word('Kampuang', '마을')]),
     ('talang', '남부 수마트라 말레이어', [word('Talang', '개간 마을'), word('Lubuk', '깊은 웅덩이'), word('Dusun', '마을')]),
     ('renah', '잠비 말레이어', [word('Renah', '강가 단구')]),   # KBBI: a terrace a few metres high along a river
     ('pematang', '말레이어', [word('Pematang', '둔덕·논둑'), word('Tebing', '벼랑')]),
     ('way', '람풍어', [word('Way', '강')]),
-    ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 (지명 맨 앞일 때)', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁')]),
+    ('lampung', '람풍 지명에 흔한 말', [('Negara', '나라 (지명 맨 앞일 때)', r'^NEGARA\s'), word('Ratu', '왕·여왕'), word('Gedung', '건물·궁'),
+                                     word('Balak', '큰'), word('Lunik', '작은')]),
     ('ci', '순다어', [stem('Ci-', '물', r'(CI|TJI)(?=[A-Z])')]),
     ('sunda', '순다어', [stem('Bojong', '곶·돌출지', r'BOJONG'), stem('Ranca', '늪', r'RANCA'), stem('Curug', '폭포', r'CURUG'),
                        stem('Leuwi', '깊은 웅덩이', r'LEUWI'),
                        stem('Sirna-', '사라진', r'SIRNA')]),
     ('jawa_ng', '자와어', [stem('Ng-', '비음 첫소리 (Ngg·Ngk 제외)', r'NG(?![GK])(?=[A-Z])'), stem('Tl- · Ml-', '자음 겹친 첫소리', r'(TL|ML)'),
                          stem('Kedung', '깊은 웅덩이', r'KEDUNG')]),
-    ('jawa_o', '자와어', [stem('Suko-', '기쁨', r'SUKO'), stem('Wono-', '숲', r'WONO'), stem('Mojo-', '마자나무 열매', r'MOJO'),
-                        stem('Purwo-', '처음', r'PURWO'), ('-rejo · -harjo', '번영', r'(REJO|HARJO)\b')]),
+    ('jawa_o', '자와어', [stem('Suko-', '기쁨', r'SUKO(?=[A-Z])'), stem('Wono-', '숲', r'WONO(?=[A-Z])'),
+                        stem('Mojo-', '마자나무 열매', r'MOJO(?=[A-Z])'), stem('Purwo-', '처음', r'PURWO(?=[A-Z])'),
+                        ('-rejo · -harjo', '번영 (붙여 쓴 것만)', r'(?<=[A-Z])(REJO|HARJO)\b')]),
     ('kali', '자와어', [stem('Kali-', '강', r'KALI(?=[A-Z])')]),
     ('madura', '마두라어', [word('Laok', '남'), word('Daja', '북')]),
-    ('bali', '발리어', [word('Kelod', '바다 쪽'), word('Kaja', '산 쪽'), word('Kangin', '동'), word('Kauh', '서')]),
-    ('sasak', '사삭어', [word('Dasan', '마을'), word('Lendang', '들판')]),
+    # REPLACE existing 'bali' entry
+    ('bali', '발리어', [word('Kelod', '바다 쪽'), word('Kaja', '산 쪽'), word('Kangin', '동'), word('Kauh', '서'),
+                      word('Klod', '바다 쪽'), word('Delod', '바다 쪽'), word('Dauh', '서쪽'), word('Dangin', '동쪽'),
+                      word('Dajan', '산 쪽'), stem('Tukad', '강', r'TUKAD'), word('Yeh', '물')]),
+    # REPLACE existing 'sasak' entry (group becomes lombok alone, 91%)
+    ('sasak', '사삭어', [word('Dasan', '마을'), word('Lendang', '들판'), word('Tanak', '땅'),
+                       stem('Montong', '언덕', r'MONTONG'), stem('Bagik', '(뜻 미확인)', r'BAGIK')]),
     ('golo', '망가라이어', [stem('Golo', '언덕', r'GOLO'), stem('Compang', '마을 돌제단', r'COMPANG'), stem('Wae', '물', r'WAE')]),
     ('wolo', '리오·엔데어', [stem('Wolo', '언덕', r'WOLO')]),
     ('wai', '숨바·플로레스 동부어', [stem('Wai', '물', r'WAI')]),
@@ -63,10 +76,13 @@ PATTERNS = [  # id, language, words
     ('tumbang', '응아주 다약어', [word('Tumbang', '강 합류점')]),
     ('long', '켄야·카얀어', [('Long', '강 합류점', r'^LONG\b')]),
     ('riam', '다약어', [word('Riam', '급류')]),
-    ('handil', '반자르어', [word('Handil', '수로'), word('Anjir', '운하')]),
+    # replace the existing 'handil' entry: Tatah = another name for handil, Antasan = another name for anjir (UNDAS 2018)
+    ('handil', '반자르어', [word('Handil', '수로'), word('Anjir', '운하'), word('Tatah', '수로'), word('Antasan', '운하')]),
     ('bonto', '마카사르어', [stem('Bonto', '언덕', r'BONTO')]),
     ('bugis', '부기스어', [('Patt- · Matt- · Pall- · Lapp-', '겹자음 접두사', r'^(PATT|MATT|PALL|LAPP)')]),
-    ('dbl', '부기스·마카사르·만다르어', [('cc · bb · pp · kk · tt', '겹자음 (단어 안)', r'(?<=[A-Z])(CC|BB|PP|KK|TT)')]),
+    # replaces the existing 'dbl' entry (all consonants geminate in Makassarese/Bugis; nn/mm/ngng keep 87%)
+    ('dbl', '부기스·마카사르·만다르어', [('cc · bb · pp · kk · tt · nn · mm · ngng', '겹자음 (단어 안)',
+                                     r'(?<=[A-Z])(CC|BB|PP|KK|TT|NN|MM|NGNG)')]),
     ('tanete', '부기스어', [word('Tanete', '언덕 지대')]),
     ('toraja', '토라자어', [('Lembang', '마을 (뒤에 이름이 이어질 때)', W + r'LEMBANG\s'), stem('Rante', '평지·의례장', r'RANTE')]),
     # Gorontalo: old final consonants gained -o and b before u became h, so words with Hu that end in o
@@ -81,12 +97,96 @@ PATTERNS = [  # id, language, words
     ('sultra', '톨라키·무나어', [stem('Puu-', '밑동·근원', r'PUU'), stem('Wawo-', '위쪽', r'WAWO')]),
     ('wonua', '톨라키어', [('Wonua', '땅·마을', r'WONUA')]),
     ('tou', '미나하사어', [stem('Tou-', '사람들', r'TOU(?=[A-Z])')]),
-    ('ake', '테르나테·할마헤라어', [stem('Ake', '물', r'AKE')]),
+    # replaces the existing ake line: Ternate gam 'village, land' (Kie Gam Lamo), soa 'ward, hamlet'
+    ('ake', '테르나테·할마헤라어', [stem('Ake', '물', r'AKE'), stem('Gam-', '마을·나라 (Gam 뒤 모음·b·p 제외)', r'GAM(?![AEIOUBP])'),
+                                 stem('Soa', '마을 구역 (Soak·Soal 제외)', r'SOA(?![KL])')]),
     ('wee', '숨바어 (서부)', [stem('Wee', '물', r'WEE')]),
-    ('lewo', '라마홀롯어 (플로레스 동부)', [stem('Lewo', '마을', r'LEWO')]),
+    # REPLACE existing 'lewo' entry
+    ('lewo', '라마홀롯어 (플로레스 동부)', [stem('Lewo', '마을', r'LEWO'), stem('Ile', '산', r'ILE')]),
     # Sumba, Flores and Bima languages have prenasalised stops, written Mb, Nd, Ngg at the start
     ('prenasal', '숨바·플로레스·비마어 소리', [stem('Mb-', '비음 붙은 첫소리', r'MB(?=[AEIOU])'), stem('Nd-', '비음 붙은 첫소리', r'ND(?=[AEIOU])'),
                                        stem('Ngg-', '비음 붙은 첫소리', r'NGG(?=[AEIOU])')]),
+    # ---- round 2 (2026-12): mined per region by name, kept at >= 85% with spread over >= 8 districts
+    # and 3 regencies; meanings sourced where noted, otherwise the concentration is the evidence ----
+    # Banjar: Hanyar "new", Guntung "side stream", Lok "bay", Murung "point of a river bend"
+    # (BRIN Naditira Widya, Banjar toponymy; Hapip 1993)
+    ('banjar', '반자르어', [word('Hanyar', '새로운'), word('Guntung', '샛강'), word('Lok', '만'),
+                          word('Murung', '강굽이 곶')]),
+    # Ngaju place words, meaning unconfirmed; concentrated in Kalteng (18 districts, 8 regencies)
+    ('ngaju', '응아주 다약어', [word('Tewang', '응아주 지명 말'), word('Natai', '응아주 지명 말'), word('Dirung', '응아주 지명 말'),
+                              word('Hurung', '응아주 지명 말'), word('Kereng', '응아주 지명 말')]),
+    # Benuaq, Tunjung and Paser write the final glottal stop as q (Sasak in Lombok does too)
+    ('dayak_q', '브누아크·툰중·파세르어 소리', [('-q', '끝소리 q (성문 폐쇄음)', r'Q\b')]),
+    # Kutai Malay (Mahakam): Tepian "riverbank landing"; Loa, Rapak meaning unconfirmed
+    ('kutai', '쿠타이 말레이어', [word('Loa', '쿠타이 지명 말'), word('Tepian', '강가 나루터'), word('Rapak', '쿠타이 지명 말')]),
+    # West Kalimantan Dayak/Malay: Tapang (Koompassia tree), Tembawang (forest garden on an old village site)
+    ('kalbar_dayak', '서칼리만탄 다약어', [word('Tapang', '나무 이름'), word('Landau', '서칼리만탄 지명 말'),
+                                        word('Tembawang', '옛 마을 숲밭'), word('Mungguk', '서칼리만탄 지명 말')]),
+    # Ibanic names starting en-/eng- (Entikong, Engkadu, Entabuk); concentration is the evidence
+    ('iban_en', '이반계 다약어', [stem('Engk- · Ent-', '첫소리', r'(ENGK|ENT)')]),
+    # NEW: Sumbawa island (Samawa in the west, Mbojo/Bima in the east)
+    ('sumbawa', '숨바와·비마어', [word('Brang', '강'), word('Ai', '물'), word('Olat', '산'), word('Nae', '큰'),
+                              ('Oi', '물 (Oin- 제외)', W + r'OI(?:\b|(?!N)(?=[A-Z]))'),
+                              stem('Sori', '강 (Sorik 제외)', r'SORI(?!K)'),
+                              ('-bou', '새로운 (끝에 붙음)', r'BOU\b'),
+                              stem('Rasa', '마을 (Rasau·Rasan 제외)', r'RASA(?![UN])'),
+                              stem('Wadu', '돌 (Waduk·Wadung 제외)', r'WADU(?![KN])')]),
+    # NEW: more Manggarai words (kept apart from 'golo' so the Wae leaks to Bugis names do not drag it down)
+    ('manggarai', '망가라이어', [word('Satar', '평지 (뜻 미확인)'), word('Poco', '산'), word('Pong', '(뜻 미확인)'),
+                               word('Rana', '호수'), word('Mese', '큰'), word('Beo', '마을'), stem('Cunca', '폭포 (뜻 미확인)', r'CUNCA')]),
+    # NEW: Dawan (Uab Meto), West Timor
+    ('dawan', '다완어 (티모르)', [stem('Noe-', '강', r'NOE'), stem('Nai-', '주인·존칭 (붙여 쓴 것)', r'NAI(?=[A-Z])'),
+                              stem('Nifu-', '호수 (뜻 미확인)', r'NIFU'),
+                              stem('Nun-', '(뜻 미확인; 자음 B·H·K·M·S 앞)', r'NUN(?=[BHKMS])'),
+                              stem('Hau-', '나무 (뜻 미확인; Haur 제외)', r'HAU(?=[BKLMNT])')]),
+    # NEW: Sumba
+    ('sumba', '숨바어', [stem('Prai', '마을', r'PRAI'), stem('Wano', '마을 (Wanogara·Wanoja 제외)', r'WANO(?![GJ])'),
+                       word('Loko', '강'), word('Luku', '강'), word('Lete', '언덕'), word('Umbu', '남자 귀족 존칭')]),
+    # Central Sulawesi: the word for water in four languages (Totoli ogo, Pamona uwe, Bungku baho, Banggai paisu)
+    ('sulteng_water', '중부 술라웨시 여러 언어', [stem('Ogo-', '물 (톨리톨리)', r'OGO'), stem('Ue- · Uwe-', '물 (파모나·모리)', r'(UE|UWE)'),
+                                            stem('Baho-', '물 (붕쿠)', r'BAHO'), stem('Paisu-', '물 (방가이)', r'PAISU')]),
+    # Gorontalo -il- / Mongondow -in- past forms at the start of joined names
+    ('gor_ilo', '고론탈로·몽온도우어', [stem('Ilo- · Pilo- · Ino- · Pino-', '과거형 접사 첫소리 (붙여 쓴 것만)', r'P?(ILO|INO)(?=[A-Z])')]),
+    ('gor_words', '고론탈로어', [stem('Botu', '돌 (Botuh·Botun 제외)', r'BOTU(?![HN])'), stem('Bongo', '코코야자', r'BONGO'),
+                                stem('Huidu', '산', r'HUIDU'), stem('Bulalo', '호수', r'BULALO')]),
+    # final diphthongs spelt the Dutch way in Minahasa and Bolaang Mongondow names (Mongondow, Kinilow, Kalasey)
+    ('sulut_ow', '미나하사·몽온도우 지명 철자', [('-ow · -ey', '끝소리 철자 (Ci- 낱말 제외)', W + r'(?!CI)[A-Z]*(OW|EY)\b')]),
+    ('minahasa', '미나하사어', [('Wangko', '큰', r'WANGKO'), ('Weru', '새 (이름 맨 앞 제외)', r'[A-Z\s]WERU\b'), word('Amian', '북')]),
+    # Makassarese/Bugis n+r cluster (Anrong, Enrekang, Cenrana); Javanese -nrejo (Mangunrejo) is excluded
+    ('nr', '마카사르·부기스어 소리', [('-nr-', '모음 사이 n+r (-nrejo 제외)', r'(?<=[AEIOU])NR(?!EJO)(?=[AEIOU])')]),
+    # Bugis definite marker -e after a stem in -o/-i (Bululoe, Dua Boccoe, Bulie)
+    ('bugis_e', '부기스어', [('-oe · -ie', '정관사 -e (다섯 글자 이상 단어 끝)', r'[A-Z]{3,}(OE|IE)\b')]),
+    # Bugis ri- + direction, standing as its own word (Lalabata Riaja / Rilau, Pitu Riase / Riawa)
+    ('bugis_ri', '부기스어', [('Riaja · Rilau · Riase · Riawa · Riattang', '방향어 (ri = ~에)',
+                             W + r'RI(AJA|LAU|ASE|AWA|T?TENGNGA|ATTANG)\b')]),
+    ('salu', '토라자·마마사·카일리어', [stem('Salu-', '강·개울 (Salun·Salut 제외)', r'SALU(?![NT])')]),
+    # glottal stop written as an apostrophe before a consonant (Toraja, Makassar, Mandar)
+    ('glottal', '토라자·마카사르·만다르어 소리', [("a'b · ka'do", "' 뒤에 자음 (성문 폐쇄음)", r"[AEIOU]['`][B-DF-HJ-NP-TV-Z]")]),
+    # Javanese/Sundanese cardinal directions as the last word of a village name: Ajibarang Kulon, Bantar Kidul
+    ('jawa_arah', '자와·순다어', [word('Kulon', '서'), word('Wetan', '동'), word('Lor', '북'), word('Kidul', '남')]),
+    # Javanese hamlet/quarter names (Kauman = mosque quarter; https://wikiwand.com/en/Kauman)
+    ('jawa_desa', '자와어', [word('Kauman', '모스크 마을'), word('Krajan', '마을 중심'), word('Kepatihan', '파티 관저 마을'),
+                           word('Wates', '경계'), word('Jetis', '마을 이름'), word('Banaran', '마을 이름'),
+                           word('Dawuhan', '보·둑'), word('Babadan', '개간지'), word('Gedangan', '바나나 마을')]),
+    # Javanese stop + l/r onsets. Option: move Tl-/Ml- here from jawa_ng (combined 92%, 284 names), but jawa_ng then drops 76% -> 73%
+    ('jawa_cl', '자와어', [stem('Gl- · Wr- · Jr- · Cl- · Jl-', '자음+l·r 첫소리', r'(GL|WR|JR|CL|JL)(?=[AEIOU])')]),
+    ('curah', '동부 자와 지명', [stem('Curah', '쏟아지는 물', r'CURAH')]),
+    ('sunda2', '순다어', [stem('Babakan', '새 분촌', r'BABAKAN'), stem('Parakan', '완만한 여울', r'PARAKAN'),
+                        stem('Bantar', '평탄한 여울', r'BANTAR'), stem('Negla', '탁 트인 곳', r'NEGLA'),
+                        stem('Pabuaran', '마을 이름', r'PABUARAN')]),
+    ('sunda_end', '순다어', [('-manah · -luyu · -mekar', '마음 · 어울림 · 피어남 (붙여 쓴 것만)', r'(?<=[A-Z])(MANAH|LUYU|MEKAR)\b')]),
+    ('reja', '반유마스·순다어', [('-reja', '번영 (붙여 쓴 것만)', r'(?<=[A-Z])REJA\b')]),
+    ('udik', '람풍·순다 지명', [word('Udik', '상류')]),
+    ('mudik', '미낭·잠비 말레이어', [word('Mudik', '상류 쪽'), word('Mudiak', '상류 쪽')]),
+    # Minang/Jambi Malay: final -a became -o (muara > muaro); Minang numerals
+    ('minang_o', '미낭·잠비 말레이어', [word('Muaro', '강어귀'), word('Tuo', '옛'), word('Mudo', '새'), word('Duo', '2'),
+                                    word('Tigo', '3'), word('Ampek', '4'), word('Limo', '5'), word('Anam', '6'),
+                                    word('Tujuah', '7'), word('Salapan', '8'), word('Nan', '~인 (관계사)')]),
+    ('taba', '븡쿨루·남수마트라 고지대어', [word('Taba', '마을'), word('Tebat', '둑·양어 못'), word('Keban', '마을 이름'),
+                                        word('Bingin', '반얀나무')]),
+    ('riau_bagan', '리아우 말레이어', [word('Bagan', '어로 기지'), word('Sialang', '꿀벌 나무')]),
+    ('batak_par', '바탁어', [stem('Par-', '접두사 (자음 앞)', r'PAR(?=[BCDFGHJKLMNPSTW])')]),
+    ('pakpak', '팍팍·싱킬어', [('Lae', '물·강 (뒤에 이름이 이어질 때)', W + r'LAE\s')]),
 ]
 # everyday words; most are spread everywhere and get dropped by the score, which is the point
 GENERIC = [('Air', '물·개울', '말레이어'), ('Lebak', '저지대', '순다·자와어'), ('Padang', '들판', '말레이어'),
