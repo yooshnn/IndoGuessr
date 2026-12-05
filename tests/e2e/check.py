@@ -152,15 +152,18 @@ async def lessons(p, dist, w, h, shots):
         problems.append('lessons scroll sideways')
     if shots:
         await pg.screenshot(path=f'{shots}/lessons_{w}x{h}.png')
-    # a row is chosen with one tap, opened with the second
-    await pg.click('#lessons .crow[data-c="9"]')
+    # a row is chosen with one tap, opened with the second (Javanese Sounds: two lessons)
+    ci, n = await pg.evaluate(f"()=>{{const c={L}.data.chapters,i=c.findIndex(x=>x.name==='Javanese Sounds');return [i,c[i].lessons.length]}}")
+    row = f'#lessons .crow[data-c="{ci}"]'
+    await pg.locator(row).scroll_into_view_if_needed()
+    await pg.click(row)
     await pg.wait_for_timeout(800)
-    if not await pg.locator('#lessons .crow[data-c="9"].on').count():
+    if not await pg.locator(f'{row}.on').count():
         problems.append('tapping a chapter did not choose it')
-    await pg.click('#lessons .crow[data-c="9"]')
+    await pg.click(row)
     await pg.wait_for_timeout(1200)
-    if await pg.locator('#lmap .node').count() != 3:
-        problems.append('chapter 10 does not show its 2 lessons and the final')
+    if await pg.locator('#lmap .node').count() != n + 1:
+        problems.append(f'the chapter does not show its {n} lessons and the final')
     if shots:
         await pg.screenshot(path=f'{shots}/chapter_{w}x{h}.png')
     sheet = '#lessons .sheet.on'
@@ -204,7 +207,7 @@ async def lessons(p, dist, w, h, shots):
         problems.append('all right did not give three pips')
     await pg.click(f'{sheet} .out')
     await pg.wait_for_timeout(1000)
-    if not await pg.locator('#lessons .crow[data-c="9"] .pg i.on').count():
+    if not await pg.locator(f'{row} .pg i.on').count():
         problems.append('the list does not show the lesson done')
     await pg.click('#lessons .home')
     await pg.wait_for_timeout(500)

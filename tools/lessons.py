@@ -6,8 +6,11 @@ whole island / the Malay pair when no small group holds 85%). Words holding at l
 least MIN_NAMES names make the cut. Village words fixed by law (Gampong, Nagari ...) are words too.
 
 Chapters are hand-made themes (CHAPTERS below), grouped by island for the big picture; the Malay
-words shared by Sumatra and Kalimantan are one chapter of their own. Within a chapter the most useful
-pattern comes first, its words together, cut into lessons of at most four words.
+words shared by Sumatra and Kalimantan are one chapter of their own. Inside, everything goes by how
+useful it is: a word's use is how often it shows up in the game (its names, weighted by game
+locations, as in the scoring) times how sure it is, over the square root of how many regions it
+points to. Words are ordered by use and cut into lessons of at most four, so a chapter's first lesson
+holds its most useful words; within an island group the chapters go by the use of their first lesson.
 
 Each word carries the real names that have it (up to MAX_POINTS), each placed inside its own district
 outline: the lesson shows them on the map and draws its questions from them. Names that would read
@@ -103,7 +106,8 @@ def build():
     for code, n in count.items():
         d = places['districts'][code]
         names = d['villages'] + [d['name']]
-        rows += [(nm.upper(), places['regencies'][str(d['regency'])]['region'], n / len(names)) for nm in names]
+        reg = places['regencies'][str(d['regency'])]
+        rows += [(nm.upper(), reg['region'], n / len(names), reg['unit'] if nm != d['name'] else None) for nm in names]
 
     langs = {pid: lang for pid, lang, _ in PATTERNS}
     words = defaultdict(list)   # pattern id -> scored words
@@ -111,7 +115,7 @@ def build():
         for w in p['words']:
             rx = re.compile(w['rx'])
             weights, n = Counter(), 0
-            for name, region, wt in rows:
+            for name, region, wt, _ in rows:
                 if rx.search(name):
                     weights[region] += wt
                     n += 1
@@ -127,12 +131,18 @@ def build():
             total = sum(weights.values())
             dist = {g: round(v / total * 100) for g, v in weights.most_common() if v / total >= .005}
             words[p['id']].append(dict(text=w['text'], ko=w['ko'], lang=langs.get(p['id'], p['lang']), pct=round(share * 100),
-                                       regions=list(group), islands=list(islands) if islands else None, dist=dist, names=n, rx=[w['rx']]))
+                                       regions=list(group), islands=list(islands) if islands else None, dist=dist, names=n, seen=total, rx=[w['rx']]))
     for uid, u in hints['units'].items():
         if u.get('regions'):
-            rs = u['regions']
-            words['u_' + uid].append(dict(text=u['village'], ko=u.get('ko', '마을 명칭'), lang='마을 명칭', pct=100, regions=rs, islands=None,
-                                          dist={r: round(100 / len(rs)) for r in rs}, names=40, rx=[], unit=True))
+            # a village word is on every village name of its regencies
+            weights = Counter()
+            for _, region, wt, unit in rows:
+                if unit == uid:
+                    weights[region] += wt
+            total = sum(weights.values()) or 1
+            words['u_' + uid].append(dict(text=u['village'], ko=u.get('ko', '마을 명칭'), lang='마을 명칭', pct=100, regions=u['regions'], islands=None,
+                                          dist={g: round(v / total * 100) for g, v in weights.most_common() if v / total >= .005},
+                                          names=sum(1 for row in rows if row[3] == uid), seen=total, rx=[], unit=True))
 
     # every village and district name, for the points on the map
     kec = outlines()
@@ -160,6 +170,10 @@ def build():
         xy = [tuple(map(float, p.split(','))) for p in re.findall(r'-?[\d.]+,-?[\d.]+', d)]
         region_box[r] = [min(x for x, _ in xy), min(y for _, y in xy), max(x for x, _ in xy), max(y for _, y in xy)]
 
+    def use(w):
+        reach = [r for r, v in w['dist'].items() if v >= 10] if w['islands'] else w['regions']
+        return w['seen'] * w['pct'] / 100 / math.sqrt(max(1, len(reach)))
+
     chapters, used = [], set()
     for isl, name, pids in CHAPTERS:
         ws = []
@@ -168,19 +182,17 @@ def build():
                 if w['pct'] >= MIN_PCT and w['names'] >= MIN_NAMES and w['text'] not in {x['text'] for x in ws}:
                     ws.append(dict(w, pid=pid))
             used.add(pid)
-        use = lambda x: x['names'] * x['pct'] / 100 / math.sqrt(len(x['regions']))
-        puse = defaultdict(float)
-        for x in ws:
-            puse[x['pid']] += use(x)
-        ws.sort(key=lambda x: (-puse[x['pid']], x['pid'], -use(x)))
+        ws.sort(key=lambda x: -use(x))
         k = max(1, math.ceil(len(ws) / PER_LESSON))
         sizes = [len(ws) // k + (1 if j < len(ws) % k else 0) for j in range(k)]
         lessons, at = [], 0
         for sz in sizes:
             lessons.append(ws[at:at + sz])
             at += sz
+        first = sum(use(w) for w in lessons[0])
         for w in ws:
             w.pop('pid')
+            w.pop('seen')
             w['pts'] = points(w)
         # the chapter's box: the regions its own words point to; island-wide words only when it has no others
         # (then where 10%+ of their names are)
@@ -188,7 +200,11 @@ def build():
         cover = {r for w in own for r in (w['regions'] if not w['islands'] else [r for r, v in w['dist'].items() if v >= 10])}
         bs = [region_box[r] for r in cover if r in region_box]
         box = [min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)]
-        chapters.append(dict(island=isl, name=name, box=[round(v, 1) for v in box], lessons=lessons))
+        chapters.append((first, dict(island=isl, name=name, box=[round(v, 1) for v in box], lessons=lessons)))
+
+    # island groups stay in their place (west to east); inside one, the chapters go by their first lesson
+    group = {'sumatra': 0, 'malay': 1, 'kalimantan': 2, 'java': 3, 'bali': 4, 'nusa': 4, 'sulawesi': 5, 'maluku': 5}
+    chapters = [c for _, c in sorted(chapters, key=lambda fc: (group[fc[1]['island']], -fc[0]))]
 
     out = dict(chapters=chapters, regionIsland=island_of, regionBox={r: [round(v, 1) for v in b] for r, b in region_box.items()})
     json.dump(out, open(os.path.join(DATA, 'lessons.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

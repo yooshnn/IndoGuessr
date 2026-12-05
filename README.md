@@ -163,7 +163,9 @@ regionBox     {region: [x0, y0, x1, y1]}
 
 Built by `tools/lessons.py` from hints.json, places.json, geo.json and bnd/: each pattern word scored on
 its own the way hints.py scores a pattern (kept from 70%, 5 names); chapters are hand-made themes listed
-there; up to 160 real names per word, each placed at a random point inside its own district's outline
+there, kept with their island, and inside them everything goes by use (how often a word shows up in the
+game, times how sure it is, over the square root of the regions it points to): the words of a chapter
+in that order, four to a lesson, and the chapters of an island by their first lesson; up to 160 real names per word, each placed at a random point inside its own district's outline
 (districts at their middle). Names with abbreviations, slashes or single letters are left out.
 Loaded only when Study is opened (about 760 kB).
 
