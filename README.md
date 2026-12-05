@@ -13,6 +13,10 @@ Play: https://yooshnn.github.io/indoguessr/
   1,000 HP (up to −2,000), every 10x closer heals up to 1,000. Outlines are simplified to about
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Study**: no HP, no timer, clues shown up front. 5,000 points inside the answer area.
+- **GAME OVER** is the run's breakdown: HP round by round; by island, what was won and lost there
+  and which island was taken for which (Mix-ups); a replay of every round; the clues as a
+  dictionary, missed first; the regency names that were on the sign while the pin went outside them,
+  as cards; the meta to watch for next run. Any round opens over the page.
 - **Where**: the tag at the top left of the title opens the island list (All Indonesia first); the
   camera moves to the pick. The map can also be tapped and dragged. Land without Street View coverage is drawn darker.
 
@@ -34,6 +38,14 @@ and sends that; it never decides a score. A `Deck` draws the run's signs. Compon
 state and send events; they hold nothing of their own beyond what is on screen (an open list, a
 running count).
 
+GAME OVER keeps the run's log (`Stats.log`: every round's sign, pin and result) and takes it apart in
+`game/breakdown.ts`, pure: each clue on a sign is judged by where the answer and the pin lie against
+the clue's own area (the regency, the province, the regions a meta points to). Answer inside and pin
+inside is *used*, answer inside and pin outside is *missed*, answer outside and pin inside is
+*fooled* (a meta that was wrong this time, and was believed); both outside says nothing. The region
+and regency lookups come from the outlines (`map/where.ts`). The round opened over the breakdown is
+the machine's `inspect`.
+
 Effects belong to the state that started them. Every round phase the machine enters gets the next
 `seq` number; the `RoundDirector` (ui/round-director.ts) runs a phase's effects on an `AbortSignal`
 for as long as that number is on screen, and aborts them when it changes. The clock, loading the answer area, the reveal
@@ -53,11 +65,12 @@ src/
   data/                 types of the data files, World (loading and lookups)
   game/                 rules, no DOM: hints.ts reads names, question.ts builds a sign and its
                         clues, sign.ts holds the made-up wording, session.ts (Deck, Stats,
-                        scoreRound), scoring.ts, area.ts, difficulty.ts, settings.ts
+                        scoreRound), breakdown.ts, scoring.ts, area.ts, difficulty.ts, settings.ts
   map/                  map-view.ts the SVG map (pan, pinch, pins, answer animation);
-                        outlines.ts loads district and regency outlines
+                        outlines.ts loads district and regency outlines; where.ts
+                        finds the region or regency a point lies in
   ui/                   Lit components: ig-app, ig-title (+ title-map.ts), ig-dialogs, ig-game
-                        (+ round-director.ts), ig-result, ig-game-over; fx.ts one-shot effects; text.ts renders signs,
+                        (+ round-director.ts), ig-result, ig-game-over (+ replay.ts, breakdown-text.ts); fx.ts one-shot effects; text.ts renders signs,
                         Korean readings and clue chips
   lib/                  anim.ts (cancellable animation), gestures.ts, hangul.ts, geo.ts,
                         random.ts, format.ts

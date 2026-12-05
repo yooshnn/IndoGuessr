@@ -76,6 +76,15 @@ function crossings(a: Point, b: Point, rings: Ring[]): number[] {
   return out.sort((x, y) => x - y);
 }
 
+/** How far p lies outside an outline, map units: 0 inside. */
+export function outside(p: Point, d: string): number {
+  const rings = ringsOf(d);
+  if (!rings.length) return Infinity;
+  if (inside(p, rings)) return 0;
+  const e = nearestEdge(p, rings);
+  return Math.hypot(e[0] - p[0], e[1] - p[1]);
+}
+
 const at = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const kmOf = (a: Point, b: Point) => km(unproject(...a), unproject(...b));
 

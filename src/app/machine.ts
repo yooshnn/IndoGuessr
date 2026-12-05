@@ -22,15 +22,16 @@ export type Round = { seq: number } & (
   | { phase: 'reveal'; q: Question; pin: Point | null; result: RoundResult }
   | { phase: 'done'; q: Question; pin: Point | null; result: RoundResult });
 
-/** The whole app. Licenses is an overlay on the title; GAME OVER is a state of its own that keeps
- * the last round on screen under its dialog. A run's stats live here, and only here. */
+/** The whole app. Licenses is an overlay on the title; GAME OVER is a state of its own: the run's
+ * breakdown, with one round opened over it (`inspect`, its number) or none. A run's stats live
+ * here, and only here. */
 export type App =
   | { at: 'loading' }
   | { at: 'failed' }
   | { at: 'title'; licenses: boolean }
   | { at: 'starting'; req: StartRequest; deck: Deck }
   | { at: 'run'; req: StartRequest; deck: Deck; stats: Stats; round: Round }
-  | { at: 'over'; req: StartRequest; deck: Deck; stats: Stats; round: Round };
+  | { at: 'over'; req: StartRequest; deck: Deck; stats: Stats; round: Round; inspect: number | null };
 
 export type Event =
   | { type: 'loaded' } | { type: 'failed' }
@@ -43,6 +44,7 @@ export type Event =
   | { type: 'measured'; area: Measure | null }   // where the pin lies against the answer area
   | { type: 'landed' }
   | { type: 'next' }
+  | { type: 'inspect'; n: number | null }   // open a round of the breakdown, or close it
   | { type: 'home' };
 
 type Body = Round extends infer R ? R extends Round ? Omit<R, 'seq'> : never : never;
@@ -56,6 +58,7 @@ export function step(s: App, e: Event): App {
     case 'start': return s.at === 'title' || s.at === 'over' ? { at: 'starting', req: e.req, deck: e.deck } : s;
     case 'ready': return s.at === 'starting' ? { at: 'run', req: s.req, deck: s.deck, stats: FRESH, round: { seq: 1, phase: 'loading' } } : s;
     case 'home': return s.at === 'run' || s.at === 'over' ? { at: 'title', licenses: false } : s;
+    case 'inspect': return s.at === 'over' && s.inspect !== e.n && (e.n === null || (e.n >= 1 && e.n <= s.stats.log.length)) ? { ...s, inspect: e.n } : s;
   }
   if (s.at !== 'run') return s;
   const r = s.round, enter = (body: Body, stats = s.stats): App => ({ ...s, stats, round: { ...body, seq: r.seq + 1 } as Round });
@@ -73,14 +76,14 @@ export function step(s: App, e: Event): App {
     // NEXT may cut the reveal short; after the last round of a lost run it leads to GAME OVER
     case 'next':
       if (r.phase !== 'reveal' && r.phase !== 'done') return s;
-      return r.result.over ? { at: 'over', req: s.req, deck: s.deck, stats: s.stats, round: r } : enter({ phase: 'loading' });
+      return r.result.over ? { at: 'over', req: s.req, deck: s.deck, stats: s.stats, round: r, inspect: null } : enter({ phase: 'loading' });
   }
   return s;
 }
 
 /** What a key means in a state, if anything. */
 export function keyEvent(s: App, key: string): Event | null {
-  if (key === 'Escape') return s.at === 'title' && s.licenses ? { type: 'licenses', open: false } : null;
+  if (key === 'Escape') return s.at === 'title' && s.licenses ? { type: 'licenses', open: false } : s.at === 'over' && s.inspect ? { type: 'inspect', n: null } : null;
   if (key !== 'Enter' || s.at !== 'run') return null;
   const p = s.round.phase;
   return p === 'aiming' ? { type: 'guess' } : p === 'reveal' || p === 'done' ? { type: 'next' } : null;

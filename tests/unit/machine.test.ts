@@ -79,6 +79,22 @@ describe('app machine', () => {
     expect(at(run(...aiming(study), ...timeout, ...next, ...timeout, ...next, ...timeout, { type: 'next' }))).toBe('run:loading');
   });
 
+  it('keeps every play round for the breakdown, and opens one round of it at a time', () => {
+    const over = run(...aiming(), ...guess(out(300)), ...next, ...timeout, ...next, ...timeout, ...next, ...timeout, { type: 'next' });
+    if (over.at !== 'over') throw new Error(over.at);
+    expect(over.stats.log.map(r => [r.pin, r.result.delta < 0])).toEqual([[[1, 2], true], [null, true], [null, true], [null, true]]);
+    expect(over.inspect).toBeNull();
+    const open = step(over, { type: 'inspect', n: 2 });
+    expect(open.at === 'over' && open.inspect).toBe(2);
+    expect(step(open, { type: 'inspect', n: 2 })).toBe(open);
+    expect(step(over, { type: 'inspect', n: 9 })).toBe(over);   // no such round
+    expect(keyEvent(open, 'Escape')).toEqual({ type: 'inspect', n: null });
+    expect(keyEvent(over, 'Escape')).toBeNull();
+    expect(step(open, { type: 'inspect', n: null })).toEqual(over);
+    // study keeps no log
+    expect(stats(run(...aiming(study), ...guess(inside))).log).toEqual([]);
+  });
+
   it('opens licenses only over the title', () => {
     expect(run({ type: 'loaded' }, { type: 'licenses', open: true })).toEqual({ at: 'title', licenses: true });
     const a = run(...aiming());

@@ -155,10 +155,60 @@ async def play(p, dist, w, h, shots):
         await pg.wait_for_timeout(400)
     if not await pg.locator('#overOv:not([hidden])').count():
         problems.append('play mode never reached GAME OVER')
-    elif 'Platinum' not in (await pg.locator('#overOv .om').text_content() or ''):
+        await b.close()
+        return report(f'play {w}x{h}', problems, errors)
+    if 'Platinum' not in (await pg.locator('#overOv .om').text_content() or ''):
         problems.append('GAME OVER does not show the medal')
-    elif shots:
+    # the breakdown: HP per round, the islands, the dictionary
+    try:
+        await pg.wait_for_selector('#overOv .hpc', timeout=8000)
+    except Exception:
+        problems.append('the breakdown never came up')
+        await b.close()
+        return report(f'play {w}x{h}', problems, errors)
+    rounds = int(await pg.locator('#overOv .bstats dd').first.text_content())
+    if await pg.locator('#overOv .hpc .pt').count() != rounds:
+        problems.append('HP chart does not have a point per round')
+    if not await pg.locator('#overOv .imap .il:not(.none)').count():
+        problems.append('no island is coloured')
+    if not await pg.locator('#overOv .dict').count():
+        problems.append('no clue dictionary')
+    if shots:
         await pg.screenshot(path=f'{shots}/over_{w}x{h}.png')
+        await pg.screenshot(path=f'{shots}/over_full_{w}x{h}.png', full_page=False)
+    # a round opens over the page and Escape closes it
+    await pg.locator('#overOv .hpc .pt').first.click()
+    await pg.wait_for_timeout(400)
+    if not await pg.locator('.bov.on .bsheet').count():
+        problems.append('tapping a round did not open it')
+    elif shots:
+        await pg.screenshot(path=f'{shots}/over_round_{w}x{h}.png')
+    await pg.keyboard.press('Escape')
+    await pg.wait_for_timeout(300)
+    if await pg.locator('.bov.on').count():
+        problems.append('Escape did not close the round')
+    # mix-ups, then the replay plays and can be paused and jumped
+    await pg.click('#overOv .tabs button:nth-child(2)')
+    if not await pg.locator('#overOv .mix tbody tr').count():
+        problems.append('mix-ups table is empty')
+    await pg.click('#overOv .tabs button:nth-child(3)')
+    await pg.wait_for_timeout(5200)
+    if not (await pg.locator('#overOv .rboard p').text_content() or '').strip():
+        problems.append('replay shows no sign')
+    if shots:
+        await pg.locator('#overOv .rstage').scroll_into_view_if_needed()
+        await pg.screenshot(path=f'{shots}/over_replay_{w}x{h}.png')
+    await pg.locator('#overOv .tl button').last.click()
+    await pg.wait_for_timeout(300)
+    if (await pg.locator('#overOv .ctl .play').text_content()).strip() != '▶':
+        problems.append('jumping to a round did not pause the replay')
+    if not await pg.locator('#overOv .rstage .ans').count():
+        problems.append('a jumped-to round does not show its answer')
+    # AGAIN starts a new run and the breakdown goes away
+    await pg.click('#again')
+    await pg.wait_for_selector('#guess:not([hidden])', timeout=8000)
+    if await pg.locator('#overOv:not([hidden])').count():
+        problems.append('the breakdown stayed after AGAIN')
     await b.close()
     return report(f'play {w}x{h}', problems, errors)
 

@@ -9,11 +9,13 @@ import { loadChoices, saveChoices, type Choices } from '../game/settings';
 import { effect, Slot, wait } from '../lib/anim';
 import { WHOLE_MAP, type ViewBox } from '../lib/geo';
 import { viewAround } from '../map/map-view';
+import { OutlineStore } from '../map/outlines';
 import { LightElement } from './base';
 import './ig-dialogs';
 import './ig-game';
 import type { IgGame, RunView } from './ig-game';
 import './ig-game-over';
+import type { OverView } from './ig-game-over';
 import './ig-title';
 
 /** The slabs cover the screen and the name stamps in, then it holds a moment (see .wipe in
@@ -33,6 +35,7 @@ export class IgApp extends LightElement {
   private reader: HintReader | null = null;
   /** app-level effects of the state on screen */
   private effects = new Slot();
+  private outlines = new OutlineStore();
 
   constructor() {
     super();
@@ -98,6 +101,7 @@ export class IgApp extends LightElement {
     const s = this.state, w = this.world, send = this.machine.send;
     if (s.at === 'failed') return html`<section class="scene" id="title"><div class="launch"><p class="note">COULD NOT LOAD</p></div></section>`;
     const run: RunView | null = s.at === 'run' ? { ...s, over: false } : s.at === 'over' ? { ...s, over: true } : null;
+    const over: OverView | null = s.at === 'over' ? { req: s.req, stats: s.stats, inspect: s.inspect } : null;
     const req = s.at === 'starting' || s.at === 'run' || s.at === 'over' ? s.req : null;
     return html`
       <ig-title .world=${w} .choices=${this.choices} .starting=${s.at === 'starting' ? s.req : null}
@@ -105,10 +109,9 @@ export class IgApp extends LightElement {
         @pick=${(e: CustomEvent<IslandId | null>) => this.setChoices({ island: e.detail })}
         @open-licenses=${() => send({ type: 'licenses', open: true })}
         @start=${(e: CustomEvent<StartRequest>) => this.start(e.detail)}></ig-title>
-      ${w ? html`<ig-game .world=${w} .run=${run} .send=${send}></ig-game>` : null}
+      ${w ? html`<ig-game .world=${w} .outlines=${this.outlines} .run=${run} .send=${send}></ig-game>` : null}
       <ig-licenses ?open=${s.at === 'title' && s.licenses} @close=${() => send({ type: 'licenses', open: false })}></ig-licenses>
-      <ig-game-over ?open=${s.at === 'over'} .rounds=${s.at === 'over' ? s.stats.rounds : 0} .medal=${req?.medal ?? 'gold'}
-        .distances=${s.at === 'over' ? s.stats.distances : []}
+      <ig-game-over .world=${w} .outlines=${this.outlines} .over=${over} .send=${send}
         @again=${() => req && this.start(req)} @home=${() => send({ type: 'home' })}></ig-game-over>
       <div class="wipe ${s.at === 'starting' ? 'in' : this.wipeOut ? 'out' : ''} ${req?.mode === 'game' ? req.medal : ''}" aria-hidden="true"
         @animationend=${(e: AnimationEvent) => { if (this.wipeOut && e.animationName === 'wipeout' && e.target === (e.currentTarget as Element).firstElementChild) this.wipeOut = false }}>

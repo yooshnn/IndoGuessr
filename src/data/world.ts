@@ -47,6 +47,11 @@ export class World {
   regionsOn(i: IslandId): RegionId[] { return this.regionIds.filter(r => this.islandOf(r) === i) }
   districtName(code: DistrictCode): string { return this.places.districts[code].name }
 
+  /** The regions a province's regencies lie in (NTT is Flores, Sumba and Timor). */
+  regionsOfProvince(code: number): RegionId[] {
+    return [...new Set(Object.entries(this.places.regencies).filter(([c]) => Math.floor(+c / 100) === code).map(([, r]) => r.region))];
+  }
+
   regionOfRow(row: LocationRow): RegionId {
     return this.places.regencies[this.places.districts[row[4]].regency].region;
   }

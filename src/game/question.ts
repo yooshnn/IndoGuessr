@@ -25,6 +25,8 @@ export interface Clue {
   pct?: number;
   /** metas counted by whole islands: shown by island names */
   islands?: string[];
+  /** facts: which name it is */
+  fact?: 'regency' | 'province';
   /** metas: where on the sign it is */
   marks?: Mark[];
   /** true when text is a list of pattern words (read word by word) */
@@ -211,7 +213,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
   const signText = [...q.pre, ...q.main].map(x => x[0]).join(' ');
 
   if (s.regency) {
-    facts.push({ kind: 'fact', text: `${city ? 'Kota' : 'Kab.'} ${kab}`, ko: `${prov.ko}의 ${city ? '시' : '군'}` });
+    facts.push({ kind: 'fact', fact: 'regency', text: `${city ? 'Kota' : 'Kab.'} ${kab}`, ko: `${prov.ko}의 ${city ? '시' : '군'}` });
     // words a pattern row explains are not glossed again
     const kabPatterns = reader.patternsIn(kab);
     for (const [w, m] of reader.glossOf(kab)) {
@@ -221,7 +223,7 @@ export function cluesOf(world: World, reader: HintReader, q: Question): Clue[] {
   // the province is its own line: on the sign it is a separate name (Bank NTT, Kab. Kupang)
   if (s.province) {
     const short = s.province === prov.short;
-    facts.push({ kind: 'fact', text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)` });
+    facts.push({ kind: 'fact', fact: 'province', text: s.province, ko: short ? `${prov.name} 줄임말 → ${prov.ko}` : `${prov.ko} (도 이름)` });
   }
 
   // village words fixed by regional law name the region outright

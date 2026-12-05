@@ -21,9 +21,14 @@ export interface Stats {
   readonly score: number;
   /** km to the answer area per answered round (no pin, no entry) */
   readonly distances: readonly number[];
+  /** play mode: every round as it was played, for the breakdown at GAME OVER */
+  readonly log: readonly RoundRecord[];
 }
 
-export const FRESH: Stats = { hp: HP_MAX, rounds: 0, score: 0, distances: [] };
+/** A played round: the sign, the pin (null on a timeout) and how it scored. */
+export interface RoundRecord { readonly q: Question; readonly pin: Point | null; readonly result: RoundResult }
+
+export const FRESH: Stats = { hp: HP_MAX, rounds: 0, score: 0, distances: [], log: [] };
 export const average = (s: Stats): number => s.rounds ? s.score / s.rounds : 0;
 
 export interface RoundResult {
@@ -52,14 +57,13 @@ export function scoreRound(stats: Stats, rules: Rules, q: Question, pin: Point |
   const inside = !!m?.inside;
   const delta = m ? hpDelta(m.km, inside, rules.medal) : HP_TIMEOUT, pts = m ? points(m.km, inside) : 0;
   const hp = learn ? stats.hp : Math.min(HP_MAX, stats.hp + delta);
+  const result: RoundResult = { km: m?.km ?? null, inside, legs: m?.legs ?? [], delta, points: pts, hpBefore: stats.hp, hpAfter: hp, over: !learn && hp <= 0 };
   const next: Stats = {
     hp, rounds: stats.rounds + 1, score: stats.score + (learn ? pts : 0),
     distances: m ? [...stats.distances, m.km] : stats.distances,
+    log: learn ? stats.log : [...stats.log, { q, pin, result }],
   };
-  return {
-    stats: next,
-    result: { km: m?.km ?? null, inside, legs: m?.legs ?? [], delta, points: pts, hpBefore: stats.hp, hpAfter: hp, over: !learn && hp <= 0 },
-  };
+  return { stats: next, result };
 }
 
 const TRIES = 40;

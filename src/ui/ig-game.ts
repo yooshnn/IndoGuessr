@@ -7,7 +7,7 @@ import type { Deck } from '../game/session';
 import { fmt } from '../lib/format';
 import type { ViewBox } from '../lib/geo';
 import { MapView } from '../map/map-view';
-import { OutlineStore } from '../map/outlines';
+import type { OutlineStore } from '../map/outlines';
 import { LightElement } from './base';
 import { land, stamp } from './fx';
 import type { IgResult, ZoomTarget } from './ig-result';
@@ -26,10 +26,12 @@ const mono = (t: string) => [...t].map(c => `<span class="${/\d/.test(c) ? 'dg' 
  * the round the app machine is in and sends events back; the round's effects are the director's. */
 export class IgGame extends LightElement {
   static properties = {
-    world: { attribute: false }, run: { attribute: false }, send: { attribute: false },
+    world: { attribute: false }, outlines: { attribute: false }, run: { attribute: false }, send: { attribute: false },
     average: { state: true }, photo: { state: true },
   };
   declare world: World;
+  /** district and regency outlines, shared with GAME OVER */
+  declare outlines: OutlineStore;
   declare run: RunView | null;
   declare send: (e: Event) => void;
   /** study mode: the average on the pill as it counts to the run's */
@@ -57,7 +59,7 @@ export class IgGame extends LightElement {
   firstUpdated() {
     const map = new MapView(this.$<SVGSVGElement>('#map'), this.world.geo);
     map.onTap = at => this.send({ type: 'pin', at });
-    this.director = new RoundDirector(this.stage(map), new OutlineStore(), e => this.send(e));
+    this.director = new RoundDirector(this.stage(map), this.outlines, e => this.send(e));
     addEventListener('resize', () => {
       if (!this.q) return;
       if (!this.result) map.set(map.fit(map.view));
