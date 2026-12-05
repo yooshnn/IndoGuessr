@@ -173,6 +173,8 @@ async def play(p, dist, w, h, shots):
         problems.append('no island is coloured')
     if not await pg.locator('#overOv .dict').count():
         problems.append('no clue dictionary')
+    if await pg.evaluate("()=>{const b=document.getElementById('overOv');return b.scrollWidth>b.clientWidth}"):
+        problems.append('GAME OVER scrolls sideways')
     if shots:
         await pg.screenshot(path=f'{shots}/over_{w}x{h}.png')
         await pg.screenshot(path=f'{shots}/over_full_{w}x{h}.png', full_page=False)

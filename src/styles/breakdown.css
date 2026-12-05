@@ -1,10 +1,10 @@
 /* GAME OVER: the run's breakdown, a page of its own over the game, and a round sheet over that */
-.bd{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;max-width:620px;margin:0 auto;
+.bd{position:fixed;inset:0;z-index:20;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-width:620px;margin:0 auto;
   background:var(--red) radial-gradient(rgb(0 0 0/.16) 1.2px,transparent 1.6px) 0 0/9px 9px;color:var(--ink);
   font:14px/1.45 'Gothic A1',system-ui,sans-serif;padding:0 0 calc(110px + env(safe-area-inset-bottom))}
 .bd[hidden]{display:none}
 .bd .defs{position:absolute}
-.bd h2#overH{font:400 64px/.9 Anton,sans-serif;color:#fff;text-transform:uppercase;transform:rotate(-3deg);padding:calc(26px + env(safe-area-inset-top)) 20px 0;text-shadow:0 5px 0 var(--deep);animation:slam .35s ease-out}
+.bd h2#overH{width:fit-content;font:400 64px/.9 Anton,sans-serif;color:#fff;text-transform:uppercase;transform:rotate(-3deg);padding:calc(26px + env(safe-area-inset-top)) 20px 0;text-shadow:0 5px 0 var(--deep);animation:slam .35s ease-out}
 .bd .om{position:relative;isolation:isolate;display:inline-flex;gap:8px;align-items:center;margin:14px 0 0 22px;padding:7px 16px;color:#fff;font:400 18px/1 Anton,sans-serif;text-transform:uppercase;transform:rotate(-2deg)}
 .tslab::before,.bd .om::before{content:'';position:absolute;inset:0;background:var(--ink);transform:skewX(-12deg);z-index:-1;box-shadow:6px 6px 0 var(--deep)}
 .bd .om i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--c)}
