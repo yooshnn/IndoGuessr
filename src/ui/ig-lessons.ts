@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import type { BBox, Chapter, Lessons, LessonWord, NamePoint } from '../data/types';
 import type { World } from '../data/world';
-import { atLeast, cover, groupScores, GROUPS, makeLesson, odds, oddsAlpha, parts, pips, recommended, spread, union, type Lesson } from '../game/lessons';
+import { atLeast, cover, GROUPS, makeLesson, odds, oddsAlpha, parts, pips, recommended, spread, union, type Lesson } from '../game/lessons';
 import { LessonMap } from '../map/lesson-map';
 import { LightElement } from './base';
 
@@ -336,14 +336,14 @@ export class IgLessons extends LightElement {
   }
 
   private list() {
-    const d = this.data!, scores = d.chapters.map(c => c.score), groups = groupScores(d.chapters), gs = [...groups.values()];
+    const d = this.data!, scores = d.chapters.map(c => c.score);
     let last = '';
     return d.chapters.map((c, i) => {
       const grp = GROUPS[c.island], head = grp !== last;
       last = grp;
       const n = c.lessons.length, done = this.passed(i), on = this.chosen === i;
       return html`
-        ${head ? html`<div class="grp"><b>${grp}</b>${recommended(groups.get(grp)!, gs) ? rec : nothing}</div>` : nothing}
+        ${head ? html`<div class="grp"><b>${grp}</b></div>` : nothing}
         <button class="crow ${on ? 'on' : ''}" data-c=${i} @click=${() => this.choose(i)}>
           <span class="num ${done >= n ? 'all' : done ? 'some' : ''}">${i + 1}</span>
           <span class="nm">${c.name}</span>${recommended(c.score, scores) ? rec : nothing}
@@ -405,7 +405,7 @@ export class IgLessons extends LightElement {
   }
 }
 
-/** On the chapters (and island groups) most worth learning: their words show up in the game the most. */
+/** On the chapters most worth learning: their words show up in the game the most. */
 const rec = html`<span class="rec">Recommended</span>`;
 
 /** A rounded box with a tail toward (dx, dy), all one outline. */

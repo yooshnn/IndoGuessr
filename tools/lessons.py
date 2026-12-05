@@ -11,7 +11,7 @@ useful it is: a word's use is how often it shows up in the game (its names, weig
 locations, as in the scoring) times how sure it is, over the square root of how many regions it
 points to. Words are ordered by use and cut into lessons of at most four, so a chapter's first lesson
 holds its most useful words. A chapter's score is the use of all its words; within an island group the
-chapters go by score, and the list recommends the top 40% of chapters and of island groups.
+chapters go by score, and the list recommends the top 40% of chapters.
 
 Each word carries the real names that have it (up to MAX_POINTS), each placed inside its own district
 outline: the lesson shows them on the map and draws its questions from them. Names that would read

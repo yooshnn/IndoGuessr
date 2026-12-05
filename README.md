@@ -14,8 +14,8 @@ Play: https://yooshnn.github.io/indoguessr/
   300 m, so a pin within 1.5 km of the edge counts as inside. 15 seconds per round.
 - **Lessons** (the title's second button) open over slabs like a run starts: the word stamps in over all of
   Indonesia lighting up, then the camera flies to the first chapter as the list rises. 20 chapters, 67 lessons of up to four words each, grouped by island.
-  The chapters and island groups most worth learning are marked Recommended: the top 40% by score (the use
-  of their words), so never more than half; inside an island they come first. The list
+  The chapters most worth learning are marked Recommended: the top 40% by score (the use of their words),
+  so never more than half; inside an island they come first. The list
   shows on a map strip what the chosen chapter covers; a chapter shows its lessons as a road over its area
   and the chosen lesson's words below (tap one to shade where it points). A lesson teaches each word on
   the map: its real names where they really are (dots, and a few as small signs), with how likely each

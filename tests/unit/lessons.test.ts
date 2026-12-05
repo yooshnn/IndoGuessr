@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Lessons } from '../../src/data/types';
-import { area, groupScores, makeLesson, parts, pips, recommended } from '../../src/game/lessons';
+import { area, makeLesson, parts, pips, recommended } from '../../src/game/lessons';
 import { seeded } from '../../src/lib/random';
 
 const data: Lessons = JSON.parse(readFileSync(new URL('../../public/data/lessons.json', import.meta.url), 'utf8'));
 const all = data.chapters.flatMap((c, ci) => [...c.lessons.keys(), c.lessons.length].map(k => makeLesson(data, ci, k, seeded(ci * 100 + k))));
 
 describe('lessons', () => {
-  it('recommends the most worth, fewer than half, of chapters and of island groups', () => {
-    for (const all of [data.chapters.map(c => c.score), [...groupScores(data.chapters).values()]]) {
+  it('recommends the chapters most worth learning, fewer than half', () => {
+    for (const all of [data.chapters.map(c => c.score)]) {
       const rec = all.filter(x => recommended(x, all));
       expect(rec.length).toBeGreaterThan(0);
       expect(rec.length * 2).toBeLessThan(all.length);

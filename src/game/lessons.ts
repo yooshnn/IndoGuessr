@@ -61,19 +61,11 @@ export function spread(w: LessonWord, boxes: Record<RegionId, BBox>): BBox {
   return atLeast([q(xs, .075), q(ys, .075), q(xs, .925), q(ys, .925)], 150, 75);
 }
 
-/** Recommended: the scores in the top 40% of their kind (chapters among chapters, island groups among
- * groups), so fewer than half ever are. */
+/** Recommended: the scores in the top 40% of all, so fewer than half ever are. */
 export const RECOMMENDED = .4;
 export function recommended(score: number, all: readonly number[]): boolean {
   const n = Math.floor(all.length * RECOMMENDED);
   return n > 0 && score >= [...all].sort((a, b) => b - a)[n - 1];
-}
-
-/** Each island group's score: its chapters' summed. */
-export function groupScores(chapters: readonly Chapter[]): Map<string, number> {
-  const out = new Map<string, number>();
-  for (const c of chapters) out.set(GROUPS[c.island], (out.get(GROUPS[c.island]) ?? 0) + c.score);
-  return out;
 }
 
 /** Pips for a lesson's best: a third right, two thirds right, all right. */
